@@ -1,0 +1,10 @@
+name: 100MW_200MWh
+power_mw: 100.0
+energy_mwh: 200.0
+soc_min_frac: 0.0
+soc_max_frac: 1.0
+charge_eff: 0.93
+discharge_eff: 0.93
+initial_soc_frac: 0.5
+degradation_cost_per_mwh: 10.0
+max_cycles_per_day: null

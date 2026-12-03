@@ -1,0 +1,21 @@
+# Python / uv
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Secrets: course API credentials live here, never commit
+.env
+.env.*
+!.env.example
+
+# Downloaded data is reproducible with scripts/fetch_data.py
+data/raw/
+data/processed/
+
+# Large raw run outputs (summaries and figure data are committed)
+results/runs/**/ledger.parquet
+results/fetch_log.txt
+
+.DS_Store
