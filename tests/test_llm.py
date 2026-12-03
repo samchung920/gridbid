@@ -162,3 +162,10 @@ def test_rate_limit_errors_are_retried(monkeypatch):
 
     with pytest.raises(ValueError):
         Broken(lambda m: "").complete([{"role": "user", "content": "hi"}])
+
+
+def test_empty_replies_are_rerequested():
+    replies = iter(["", "", '{"submit": {"default": null}}'])
+    c = MockClient(lambda m: next(replies))
+    assert c.complete([{"role": "user", "content": "hi"}]).text.startswith("{")
+    assert c.empty_replies == 2

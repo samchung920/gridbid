@@ -389,3 +389,224 @@
 {"time": 1796274681.6618822, "model": "gpt-6.2-sol", "tag": "chat", "input_tokens": 896, "output_tokens": 799, "cost_usd": 0.01023, "seconds": 41.21534585952759}
 {"time": 1796274689.096692, "model": "claude-sonnet-5.5", "tag": "chat", "input_tokens": 850, "output_tokens": 5811, "cost_usd": 0.05981, "seconds": 48.65174221992493}
 {"time": 1796274701.1289442, "model": "gpt-6-luna", "tag": "chat", "input_tokens": 896, "output_tokens": 3649, "cost_usd": 0.0019141, "seconds": 28.509632110595703}
+{"time": 1796274703.716059, "model": "gpt-6-luna", "tag": "chat", "input_tokens": 896, "output_tokens": 3309, "cost_usd": 0.0017441, "seconds": 27.915425062179565}
+{"time": 1796274704.9605749, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 1320, "output_tokens": 2989, "cost_usd": 0.0016265, "seconds": 24.319370985031128}
+{"time": 1796274705.246496, "model": "claude-sonnet-5.5", "tag": "chat", "input_tokens": 820, "output_tokens": 3491, "cost_usd": 0.036550000000000006, "seconds": 38.33663892745972}
+{"time": 1796274707.162712, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 828, "output_tokens": 6917, "cost_usd": 0.0035413000000000003, "seconds": 66.71539807319641}
+{"time": 1796274720.3807502, "model": "gpt-6.2-sol", "tag": "chat", "input_tokens": 896, "output_tokens": 1040, "cost_usd": 0.012639999999999998, "seconds": 38.70163083076477}
+{"time": 1796274723.552823, "model": "gpt-6-luna", "tag": "chat", "input_tokens": 896, "output_tokens": 6502, "cost_usd": 0.0033406, "seconds": 48.44327902793884}
+{"time": 1796274729.688606, "model": "gpt-6-luna", "tag": "chat", "input_tokens": 896, "output_tokens": 3483, "cost_usd": 0.0018311, "seconds": 28.552316904067993}
+{"time": 1796274743.540376, "model": "gpt-6.2-sol", "tag": "chat", "input_tokens": 896, "output_tokens": 651, "cost_usd": 0.00875, "seconds": 23.14100193977356}
+{"time": 1796274744.768636, "model": "claude-sonnet-5.5", "tag": "chat", "input_tokens": 849, "output_tokens": 4877, "cost_usd": 0.050468, "seconds": 55.649823904037476}
+{"time": 1796274746.484908, "model": "gpt-6-luna", "tag": "chat", "input_tokens": 896, "output_tokens": 5691, "cost_usd": 0.0029351, "seconds": 42.75308585166931}
+{"time": 1796274747.373694, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 849, "output_tokens": 8192, "cost_usd": 0.0041808999999999995, "seconds": 42.39300608634949}
+{"time": 1796274754.1314628, "model": "claude-sonnet-5.5", "tag": "chat", "input_tokens": 819, "output_tokens": 3838, "cost_usd": 0.040018, "seconds": 48.87612700462341}
+{"time": 1796274757.9099698, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 829, "output_tokens": 7195, "cost_usd": 0.0036804, "seconds": 50.73209190368652}
+{"time": 1796274760.751422, "model": "gpt-6.2-sol", "tag": "chat", "input_tokens": 896, "output_tokens": 792, "cost_usd": 0.010159999999999999, "seconds": 17.191510915756226}
+{"time": 1796274761.9263182, "model": "gpt-6-luna", "tag": "chat", "input_tokens": 896, "output_tokens": 2594, "cost_usd": 0.0013866, "seconds": 32.22045612335205}
+{"time": 1796274767.8836422, "model": "claude-sonnet-5.5", "tag": "chat", "input_tokens": 856, "output_tokens": 2336, "cost_usd": 0.025071999999999997, "seconds": 23.09965705871582}
+{"time": 1796274773.092573, "model": "gpt-6-luna", "tag": "chat", "input_tokens": 896, "output_tokens": 4303, "cost_usd": 0.0022411, "seconds": 49.52391600608826}
+{"time": 1796274775.9128032, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 950, "output_tokens": 3510, "cost_usd": 0.00185, "seconds": 28.53487801551819}
+{"time": 1796274778.75365, "model": "gpt-6-luna", "tag": "chat", "input_tokens": 896, "output_tokens": 3512, "cost_usd": 0.0018456, "seconds": 32.25221395492554}
+{"time": 1796274781.305286, "model": "gpt-6.2-sol", "tag": "chat", "input_tokens": 896, "output_tokens": 721, "cost_usd": 0.00945, "seconds": 20.53730010986328}
+{"time": 1796274789.6967502, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 828, "output_tokens": 5727, "cost_usd": 0.0029463000000000002, "seconds": 31.76877188682556}
+{"time": 1796274802.4959831, "model": "claude-sonnet-5.5", "tag": "chat", "input_tokens": 842, "output_tokens": 3154, "cost_usd": 0.033224, "seconds": 34.59585404396057}
+{"time": 1796274807.141409, "model": "gpt-6-luna", "tag": "chat", "input_tokens": 896, "output_tokens": 4160, "cost_usd": 0.0021696, "seconds": 34.032451152801514}
+{"time": 1796274807.818443, "model": "gpt-6-luna", "tag": "chat", "input_tokens": 896, "output_tokens": 5500, "cost_usd": 0.0028396, "seconds": 45.8757050037384}
+{"time": 1796274810.653789, "model": "claude-sonnet-5.5", "tag": "chat", "input_tokens": 817, "output_tokens": 5991, "cost_usd": 0.061544, "seconds": 56.5038058757782}
+{"time": 1796274812.542303, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 856, "output_tokens": 6533, "cost_usd": 0.0033521, "seconds": 36.57640290260315}
+{"time": 1796274817.035599, "model": "gpt-6.2-sol", "tag": "chat", "input_tokens": 896, "output_tokens": 807, "cost_usd": 0.01031, "seconds": 35.703421115875244}
+{"time": 1796274831.7577229, "model": "gpt-6-luna", "tag": "chat", "input_tokens": 896, "output_tokens": 6280, "cost_usd": 0.0032296, "seconds": 52.97243905067444}
+{"time": 1796274843.832267, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 827, "output_tokens": 7486, "cost_usd": 0.0038256999999999996, "seconds": 54.11765193939209}
+{"time": 1796274843.832839, "model": "gpt-6-luna", "tag": "chat", "input_tokens": 896, "output_tokens": 4454, "cost_usd": 0.0023166, "seconds": 35.99742007255554}
+{"time": 1796274844.0738611, "model": "claude-sonnet-5.5", "tag": "chat", "input_tokens": 844, "output_tokens": 4299, "cost_usd": 0.044678, "seconds": 41.558119773864746}
+{"time": 1796274848.473244, "model": "gpt-6-luna", "tag": "chat", "input_tokens": 896, "output_tokens": 5243, "cost_usd": 0.0027111, "seconds": 41.31387972831726}
+{"time": 1796274855.721328, "model": "claude-sonnet-5.5", "tag": "chat", "input_tokens": 815, "output_tokens": 4625, "cost_usd": 0.04788, "seconds": 45.050472021102905}
+{"time": 1796274858.461735, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 842, "output_tokens": 5889, "cost_usd": 0.0030287, "seconds": 45.90419101715088}
+{"time": 1796274862.305311, "model": "gpt-6.2-sol", "tag": "chat", "input_tokens": 896, "output_tokens": 970, "cost_usd": 0.01194, "seconds": 45.25269412994385}
+{"time": 1796274863.930131, "model": "gpt-6-luna", "tag": "chat", "input_tokens": 896, "output_tokens": 2894, "cost_usd": 0.0015366, "seconds": 20.06891894340515}
+{"time": 1796274869.4758122, "model": "gpt-6-luna", "tag": "chat", "input_tokens": 896, "output_tokens": 3761, "cost_usd": 0.0019701, "seconds": 37.69651198387146}
+{"time": 1796274880.6073658, "model": "gpt-6-luna", "tag": "chat", "input_tokens": 896, "output_tokens": 2997, "cost_usd": 0.0015881, "seconds": 32.11724901199341}
+{"time": 1796274880.978605, "model": "claude-sonnet-5.5", "tag": "chat", "input_tokens": 847, "output_tokens": 2871, "cost_usd": 0.030404, "seconds": 36.88765525817871}
+{"time": 1796274884.839372, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 832, "output_tokens": 7550, "cost_usd": 0.0038582, "seconds": 40.97891402244568}
+{"time": 1796274887.894837, "model": "gpt-6-luna", "tag": "chat", "input_tokens": 896, "output_tokens": 2589, "cost_usd": 0.0013841, "seconds": 25.49981117248535}
+{"time": 1796274892.404116, "model": "claude-sonnet-5.5", "tag": "chat", "input_tokens": 815, "output_tokens": 3573, "cost_usd": 0.03736, "seconds": 36.664698123931885}
+{"time": 1796274898.751775, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 844, "output_tokens": 7272, "cost_usd": 0.0037204, "seconds": 40.27329206466675}
+{"time": 1796274909.915912, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 823, "output_tokens": 6153, "cost_usd": 0.0031588, "seconds": 45.94803190231323}
+{"time": 1796274910.835768, "model": "gpt-6-luna", "tag": "chat", "input_tokens": 896, "output_tokens": 1702, "cost_usd": 0.0009406, "seconds": 22.923941135406494}
+{"time": 1796274911.08217, "model": "gpt-6-luna", "tag": "chat", "input_tokens": 896, "output_tokens": 3709, "cost_usd": 0.0019441, "seconds": 30.455107927322388}
+{"time": 1796274911.5924811, "model": "claude-sonnet-5.5", "tag": "chat", "input_tokens": 835, "output_tokens": 2820, "cost_usd": 0.02987, "seconds": 30.59645414352417}
+{"time": 1796274923.92964, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 823, "output_tokens": 6541, "cost_usd": 0.0033528, "seconds": 39.071573972702026}
+{"time": 1796274934.066037, "model": "gpt-6-luna", "tag": "chat", "input_tokens": 896, "output_tokens": 7685, "cost_usd": 0.0039321, "seconds": 64.57338380813599}
+{"time": 1796274935.6161358, "model": "gpt-6-luna", "tag": "chat", "input_tokens": 896, "output_tokens": 3538, "cost_usd": 0.0018586, "seconds": 24.76479697227478}
+{"time": 1796274936.640547, "model": "claude-sonnet-5.5", "tag": "chat", "input_tokens": 815, "output_tokens": 3107, "cost_usd": 0.0327, "seconds": 44.21929407119751}
+{"time": 1796274942.8861818, "model": "gpt-6.2-sol", "tag": "chat", "input_tokens": 896, "output_tokens": 1026, "cost_usd": 0.0125, "seconds": 31.764934062957764}
+{"time": 1796274948.9286551, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 820, "output_tokens": 8164, "cost_usd": 0.004163999999999999, "seconds": 38.99611282348633}
+{"time": 1796274953.227851, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 847, "output_tokens": 8192, "cost_usd": 0.0041807, "seconds": 54.45896911621094}
+{"time": 1796274955.070566, "model": "gpt-6-luna", "tag": "chat", "input_tokens": 896, "output_tokens": 2741, "cost_usd": 0.0014601, "seconds": 20.96689486503601}
+{"time": 1796274964.630152, "model": "claude-sonnet-5.5", "tag": "chat", "input_tokens": 823, "output_tokens": 3528, "cost_usd": 0.036926, "seconds": 53.002371072769165}
+{"time": 1796274964.9958389, "model": "gpt-6.2-sol", "tag": "chat", "input_tokens": 896, "output_tokens": 665, "cost_usd": 0.008889999999999999, "seconds": 22.094232082366943}
+{"time": 1796274973.997675, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 827, "output_tokens": 8192, "cost_usd": 0.0041787, "seconds": 50.04466223716736}
+{"time": 1796274985.792846, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 819, "output_tokens": 6440, "cost_usd": 0.0033019000000000004, "seconds": 36.848000049591064}
+{"time": 1796274993.678299, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 823, "output_tokens": 8192, "cost_usd": 0.004178299999999999, "seconds": 56.999472856521606}
+{"time": 1796274997.9374988, "model": "gpt-6.2-sol", "tag": "chat", "input_tokens": 896, "output_tokens": 621, "cost_usd": 0.00845, "seconds": 32.92574691772461}
+{"time": 1796274999.013201, "model": "gpt-6-luna", "tag": "chat", "input_tokens": 896, "output_tokens": 7507, "cost_usd": 0.0038431, "seconds": 63.38032102584839}
+{"time": 1796275006.724556, "model": "claude-sonnet-5.5", "tag": "chat", "input_tokens": 824, "output_tokens": 4076, "cost_usd": 0.042407999999999994, "seconds": 42.07625126838684}
+{"time": 1796275010.9442492, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 864, "output_tokens": 8192, "cost_usd": 0.0041824, "seconds": 57.71116805076599}
+{"time": 1796275019.899925, "model": "gpt-6.2-sol", "tag": "chat", "input_tokens": 896, "output_tokens": 781, "cost_usd": 0.01005, "seconds": 21.944035053253174}
+{"time": 1796275021.209783, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 817, "output_tokens": 4574, "cost_usd": 0.0023687, "seconds": 35.399110078811646}
+{"time": 1796275022.0483341, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 1464, "output_tokens": 5888, "cost_usd": 0.0030904, "seconds": 48.04403114318848}
+{"time": 1796275024.772822, "model": "gpt-6-luna", "tag": "chat", "input_tokens": 896, "output_tokens": 8438, "cost_usd": 0.004308599999999999, "seconds": 69.6862120628357}
+{"time": 1796275027.2696462, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 840, "output_tokens": 6028, "cost_usd": 0.003098, "seconds": 33.58372616767883}
+{"time": 1796275035.840103, "model": "gpt-6.2-sol", "tag": "chat", "input_tokens": 896, "output_tokens": 733, "cost_usd": 0.00957, "seconds": 15.911589860916138}
+{"time": 1796275037.812321, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 835, "output_tokens": 3368, "cost_usd": 0.0017675, "seconds": 26.850808143615723}
+{"time": 1796275043.0360131, "model": "gpt-6.2-sol", "tag": "chat", "input_tokens": 896, "output_tokens": 816, "cost_usd": 0.0104, "seconds": 20.946922063827515}
+{"time": 1796275052.662227, "model": "claude-sonnet-5.5", "tag": "chat", "input_tokens": 823, "output_tokens": 3747, "cost_usd": 0.039116, "seconds": 45.91812777519226}
+{"time": 1796275056.992158, "model": "gpt-6.2-sol", "tag": "chat", "input_tokens": 896, "output_tokens": 700, "cost_usd": 0.00924, "seconds": 21.13285183906555}
+{"time": 1796275066.0984168, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 824, "output_tokens": 5912, "cost_usd": 0.0030383999999999997, "seconds": 38.812309980392456}
+{"time": 1796275066.584245, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 815, "output_tokens": 8192, "cost_usd": 0.0041775, "seconds": 45.357056856155396}
+{"time": 1796275069.122165, "model": "gpt-6-luna", "tag": "chat", "input_tokens": 896, "output_tokens": 7941, "cost_usd": 0.0040601000000000005, "seconds": 70.09107899665833}
+{"time": 1796275074.5735848, "model": "gpt-6.2-sol", "tag": "chat", "input_tokens": 896, "output_tokens": 1144, "cost_usd": 0.013680000000000001, "seconds": 31.514465808868408}
+{"time": 1796275078.8749151, "model": "gpt-6-luna", "tag": "chat", "input_tokens": 896, "output_tokens": 6026, "cost_usd": 0.0031026, "seconds": 54.08591294288635}
+{"time": 1796275085.4291682, "model": "gpt-6.2-sol", "tag": "chat", "input_tokens": 896, "output_tokens": 991, "cost_usd": 0.012149999999999998, "seconds": 28.42025876045227}
+{"time": 1796275088.091706, "model": "claude-sonnet-5.5", "tag": "chat", "input_tokens": 819, "output_tokens": 4069, "cost_usd": 0.042328, "seconds": 50.241727113723755}
+{"time": 1796275098.412757, "model": "gpt-6.2-sol", "tag": "chat", "input_tokens": 896, "output_tokens": 841, "cost_usd": 0.01065, "seconds": 23.822659254074097}
+{"time": 1796275107.034509, "model": "claude-sonnet-5.5", "tag": "chat", "input_tokens": 821, "output_tokens": 4666, "cost_usd": 0.048302, "seconds": 54.354947090148926}
+{"time": 1796275109.206938, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 823, "output_tokens": 8192, "cost_usd": 0.004178299999999999, "seconds": 43.08750915527344}
+{"time": 1796275111.540865, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 832, "output_tokens": 7523, "cost_usd": 0.0038447, "seconds": 44.95127606391907}
+{"time": 1796275112.868053, "model": "gpt-6-luna", "tag": "chat", "input_tokens": 896, "output_tokens": 3263, "cost_usd": 0.0017211, "seconds": 33.975545167922974}
+{"time": 1796275120.858303, "model": "gpt-6-luna", "tag": "chat", "input_tokens": 896, "output_tokens": 2818, "cost_usd": 0.0014986, "seconds": 35.38464593887329}
+{"time": 1796275121.270643, "model": "gpt-6.2-sol", "tag": "chat", "input_tokens": 896, "output_tokens": 666, "cost_usd": 0.0089, "seconds": 22.83799982070923}
+{"time": 1796275131.302882, "model": "gpt-6-luna", "tag": "chat", "input_tokens": 896, "output_tokens": 7926, "cost_usd": 0.0040526, "seconds": 62.160505056381226}
+{"time": 1796275133.8643498, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 840, "output_tokens": 4281, "cost_usd": 0.0022245, "seconds": 24.651612997055054}
+{"time": 1796275133.8803542, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 815, "output_tokens": 2539, "cost_usd": 0.001351, "seconds": 22.319162130355835}
+{"time": 1796275140.5784929, "model": "gpt-6-luna", "tag": "chat", "input_tokens": 896, "output_tokens": 2749, "cost_usd": 0.0014641, "seconds": 27.693339109420776}
+{"time": 1796275147.366729, "model": "claude-sonnet-5.5", "tag": "chat", "input_tokens": 815, "output_tokens": 4233, "cost_usd": 0.04396, "seconds": 40.311562061309814}
+{"time": 1796275147.406829, "model": "claude-sonnet-5.5", "tag": "chat", "input_tokens": 820, "output_tokens": 4675, "cost_usd": 0.04839, "seconds": 59.298609256744385}
+{"time": 1796275150.2863328, "model": "gpt-6.2-sol", "tag": "chat", "input_tokens": 896, "output_tokens": 910, "cost_usd": 0.01134, "seconds": 28.998754739761353}
+{"time": 1796275165.598845, "model": "gpt-6-luna", "tag": "chat", "input_tokens": 896, "output_tokens": 2546, "cost_usd": 0.0013626, "seconds": 25.00349497795105}
+{"time": 1796275173.392803, "model": "gpt-6-luna", "tag": "chat", "input_tokens": 896, "output_tokens": 5544, "cost_usd": 0.0028616, "seconds": 42.07298517227173}
+{"time": 1796275179.0243149, "model": "gpt-6-luna", "tag": "chat", "input_tokens": 896, "output_tokens": 6335, "cost_usd": 0.0032571, "seconds": 58.14973306655884}
+{"time": 1796275180.975859, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 821, "output_tokens": 8192, "cost_usd": 0.0041781, "seconds": 47.092453956604004}
+{"time": 1796275187.100068, "model": "claude-sonnet-5.5", "tag": "chat", "input_tokens": 815, "output_tokens": 4308, "cost_usd": 0.04471, "seconds": 39.713568925857544}
+{"time": 1796275189.67261, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 815, "output_tokens": 8192, "cost_usd": 0.0041775, "seconds": 55.78285098075867}
+{"time": 1796275192.4380999, "model": "gpt-6.2-sol", "tag": "chat", "input_tokens": 896, "output_tokens": 940, "cost_usd": 0.011640000000000001, "seconds": 42.139368772506714}
+{"time": 1796275198.3221471, "model": "claude-sonnet-5.5", "tag": "chat", "input_tokens": 819, "output_tokens": 3903, "cost_usd": 0.040667999999999996, "seconds": 50.90709209442139}
+{"time": 1796275206.5803452, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 1249, "output_tokens": 3045, "cost_usd": 0.0016474, "seconds": 25.596651077270508}
+{"time": 1796275221.623183, "model": "gpt-6-luna", "tag": "chat", "input_tokens": 896, "output_tokens": 4840, "cost_usd": 0.0025096, "seconds": 42.55790996551514}
+{"time": 1796275222.9018738, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 819, "output_tokens": 8192, "cost_usd": 0.0041779, "seconds": 49.45924401283264}
+{"time": 1796275226.1288278, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 832, "output_tokens": 4904, "cost_usd": 0.0025352, "seconds": 36.44895792007446}
+{"time": 1796275226.234541, "model": "gpt-6.2-sol", "tag": "chat", "input_tokens": 896, "output_tokens": 954, "cost_usd": 0.011779999999999999, "seconds": 33.76722693443298}
+{"time": 1796275229.197726, "model": "gpt-6-luna", "tag": "chat", "input_tokens": 896, "output_tokens": 7364, "cost_usd": 0.0037716, "seconds": 63.5099458694458}
+{"time": 1796275234.700118, "model": "claude-sonnet-5.5", "tag": "chat", "input_tokens": 816, "output_tokens": 4777, "cost_usd": 0.049402, "seconds": 47.58553099632263}
+{"time": 1796275242.817419, "model": "claude-sonnet-5.5", "tag": "chat", "input_tokens": 817, "output_tokens": 2481, "cost_usd": 0.026444000000000002, "seconds": 44.4852831363678}
+{"time": 1796275247.1918201, "model": "gpt-6.2-sol", "tag": "chat", "input_tokens": 896, "output_tokens": 941, "cost_usd": 0.01165, "seconds": 21.023341178894043}
+{"time": 1796275247.70524, "model": "gpt-6-luna", "tag": "chat", "input_tokens": 896, "output_tokens": 2940, "cost_usd": 0.0015596, "seconds": 26.056670904159546}
+{"time": 1796275260.229975, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 836, "output_tokens": 7103, "cost_usd": 0.0036351, "seconds": 37.32437086105347}
+{"time": 1796275264.5209448, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 815, "output_tokens": 8192, "cost_usd": 0.0041775, "seconds": 57.92124795913696}
+{"time": 1796275266.372913, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 819, "output_tokens": 4029, "cost_usd": 0.0020964, "seconds": 31.63132381439209}
+{"time": 1796275272.412411, "model": "claude-sonnet-5.5", "tag": "chat", "input_tokens": 819, "output_tokens": 4325, "cost_usd": 0.044888, "seconds": 46.150028705596924}
+{"time": 1796275277.080089, "model": "gpt-6.2-sol", "tag": "chat", "input_tokens": 896, "output_tokens": 905, "cost_usd": 0.011289999999999998, "seconds": 29.870728015899658}
+{"time": 1796275280.187117, "model": "claude-sonnet-5.5", "tag": "chat", "input_tokens": 815, "output_tokens": 3793, "cost_usd": 0.03956, "seconds": 37.35781812667847}
+{"time": 1796275298.453413, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 832, "output_tokens": 5643, "cost_usd": 0.0029046999999999996, "seconds": 33.9233980178833}
+{"time": 1796275304.5654569, "model": "gpt-6-luna", "tag": "chat", "input_tokens": 896, "output_tokens": 8439, "cost_usd": 0.0043091, "seconds": 75.3301477432251}
+{"time": 1796275308.04812, "model": "claude-sonnet-5.5", "tag": "chat", "input_tokens": 820, "output_tokens": 3419, "cost_usd": 0.03583, "seconds": 35.61858296394348}
+{"time": 1796275311.370358, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 820, "output_tokens": 8192, "cost_usd": 0.004177999999999999, "seconds": 51.08995199203491}
+{"time": 1796275317.628573, "model": "gpt-6.2-sol", "tag": "chat", "input_tokens": 896, "output_tokens": 912, "cost_usd": 0.011359999999999999, "seconds": 40.52932667732239}
+{"time": 1796275318.119242, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 820, "output_tokens": 8192, "cost_usd": 0.004177999999999999, "seconds": 51.72601008415222}
+{"time": 1796275332.3435252, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 815, "output_tokens": 4837, "cost_usd": 0.0025, "seconds": 33.868547201156616}
+{"time": 1796275332.4788532, "model": "gpt-6-luna", "tag": "chat", "input_tokens": 896, "output_tokens": 9245, "cost_usd": 0.0047121, "seconds": 84.76333904266357}
+{"time": 1796275336.7206678, "model": "claude-sonnet-5.5", "tag": "chat", "input_tokens": 815, "output_tokens": 3751, "cost_usd": 0.03914, "seconds": 56.51448202133179}
+{"time": 1796275338.992778, "model": "claude-sonnet-5.5", "tag": "chat", "input_tokens": 819, "output_tokens": 2618, "cost_usd": 0.027818000000000002, "seconds": 30.926789045333862}
+{"time": 1796275345.6279738, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 837, "output_tokens": 5731, "cost_usd": 0.0029492, "seconds": 34.25175499916077}
+{"time": 1796275347.9234931, "model": "gpt-6.2-sol", "tag": "chat", "input_tokens": 896, "output_tokens": 821, "cost_usd": 0.010450000000000001, "seconds": 30.273963689804077}
+{"time": 1796275355.502613, "model": "gpt-6-luna", "tag": "chat", "input_tokens": 896, "output_tokens": 6223, "cost_usd": 0.0032011, "seconds": 50.92048215866089}
+{"time": 1796275356.811723, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 1445, "output_tokens": 4903, "cost_usd": 0.0025960000000000002, "seconds": 38.68912672996521}
+{"time": 1796275371.655232, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 816, "output_tokens": 7284, "cost_usd": 0.0037235999999999997, "seconds": 39.288655281066895}
+{"time": 1796275371.8463302, "model": "gpt-6-luna", "tag": "chat", "input_tokens": 896, "output_tokens": 4344, "cost_usd": 0.0022616, "seconds": 39.3504900932312}
+{"time": 1796275372.0963469, "model": "gpt-6.2-sol", "tag": "chat", "input_tokens": 896, "output_tokens": 808, "cost_usd": 0.01032, "seconds": 24.161921739578247}
+{"time": 1796275375.6311948, "model": "claude-sonnet-5.5", "tag": "chat", "input_tokens": 817, "output_tokens": 3198, "cost_usd": 0.033614000000000005, "seconds": 36.621533155441284}
+{"time": 1796275386.16187, "model": "gpt-6.2-sol", "tag": "chat", "input_tokens": 896, "output_tokens": 724, "cost_usd": 0.009479999999999999, "seconds": 14.398051023483276}
+{"time": 1796275396.827163, "model": "claude-sonnet-5.5", "tag": "chat", "input_tokens": 814, "output_tokens": 6009, "cost_usd": 0.061717999999999995, "seconds": 60.08760690689087}
+{"time": 1796275397.091391, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 819, "output_tokens": 8192, "cost_usd": 0.0041779, "seconds": 51.44697618484497}
+{"time": 1796275403.370933, "model": "gpt-6.2-sol", "tag": "chat", "input_tokens": 896, "output_tokens": 871, "cost_usd": 0.010950000000000001, "seconds": 31.256958961486816}
+{"time": 1796275411.841283, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 819, "output_tokens": 8192, "cost_usd": 0.0041779, "seconds": 55.01985001564026}
+{"time": 1796275413.520849, "model": "gpt-6-luna", "tag": "chat", "input_tokens": 896, "output_tokens": 6265, "cost_usd": 0.0032221, "seconds": 58.00247502326965}
+{"time": 1796275414.4764102, "model": "gpt-6-luna", "tag": "chat", "input_tokens": 896, "output_tokens": 5786, "cost_usd": 0.0029826, "seconds": 42.62153768539429}
+{"time": 1796275419.218225, "model": "gpt-6.2-sol", "tag": "chat", "input_tokens": 896, "output_tokens": 1086, "cost_usd": 0.0131, "seconds": 33.03449606895447}
+{"time": 1796275427.2955148, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 1501, "output_tokens": 2538, "cost_usd": 0.0014191, "seconds": 15.446738958358765}
+{"time": 1796275431.5649438, "model": "gpt-6.2-sol", "tag": "chat", "input_tokens": 896, "output_tokens": 938, "cost_usd": 0.011619999999999998, "seconds": 28.171853065490723}
+{"time": 1796275450.8998342, "model": "gpt-6.2-sol", "tag": "chat", "input_tokens": 896, "output_tokens": 1013, "cost_usd": 0.012369999999999999, "seconds": 31.66445279121399}
+{"time": 1796275451.613438, "model": "claude-sonnet-5.5", "tag": "chat", "input_tokens": 815, "output_tokens": 6559, "cost_usd": 0.06722, "seconds": 75.96638011932373}
+{"time": 1796275452.736895, "model": "gpt-6-luna", "tag": "chat", "input_tokens": 896, "output_tokens": 4614, "cost_usd": 0.0023966, "seconds": 39.192546129226685}
+{"time": 1796275454.266573, "model": "claude-sonnet-5.5", "tag": "chat", "input_tokens": 843, "output_tokens": 6261, "cost_usd": 0.06429599999999999, "seconds": 57.39592385292053}
+{"time": 1796275454.99174, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 836, "output_tokens": 8192, "cost_usd": 0.0041795999999999995, "seconds": 57.89410996437073}
+{"time": 1796275455.7963321, "model": "gpt-6-luna", "tag": "chat", "input_tokens": 896, "output_tokens": 3802, "cost_usd": 0.0019906, "seconds": 41.27695417404175}
+{"time": 1796275465.5079849, "model": "gpt-6.2-sol", "tag": "chat", "input_tokens": 896, "output_tokens": 728, "cost_usd": 0.00952, "seconds": 14.585594892501831}
+{"time": 1796275478.5491562, "model": "claude-sonnet-5.5", "tag": "chat", "input_tokens": 851, "output_tokens": 2653, "cost_usd": 0.028231999999999997, "seconds": 24.275755882263184}
+{"time": 1796275480.058357, "model": "claude-sonnet-5.5", "tag": "chat", "input_tokens": 815, "output_tokens": 2939, "cost_usd": 0.031020000000000002, "seconds": 28.428239107131958}
+{"time": 1796275486.3275342, "model": "gpt-6-luna", "tag": "chat", "input_tokens": 896, "output_tokens": 4284, "cost_usd": 0.0022316, "seconds": 33.58200430870056}
+{"time": 1796275486.403295, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 817, "output_tokens": 4248, "cost_usd": 0.0022057, "seconds": 31.394511938095093}
+{"time": 1796275492.336716, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 843, "output_tokens": 8192, "cost_usd": 0.0041803, "seconds": 60.731101751327515}
+{"time": 1796275494.561764, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 817, "output_tokens": 8192, "cost_usd": 0.0041776999999999995, "seconds": 67.24926614761353}
+{"time": 1796275500.970241, "model": "gpt-6.2-sol", "tag": "chat", "input_tokens": 896, "output_tokens": 1045, "cost_usd": 0.01269, "seconds": 35.43693804740906}
+{"time": 1796275511.618753, "model": "gpt-6-luna", "tag": "chat", "input_tokens": 896, "output_tokens": 4710, "cost_usd": 0.0024446, "seconds": 55.80580711364746}
+{"time": 1796275511.982265, "model": "claude-sonnet-5.5", "tag": "chat", "input_tokens": 841, "output_tokens": 2930, "cost_usd": 0.030982, "seconds": 33.413012981414795}
+{"time": 1796275512.8982358, "model": "claude-sonnet-5.5", "tag": "chat", "input_tokens": 816, "output_tokens": 3159, "cost_usd": 0.033222, "seconds": 32.82231092453003}
+{"time": 1796275523.536479, "model": "gpt-6.2-sol", "tag": "chat", "input_tokens": 896, "output_tokens": 584, "cost_usd": 0.00808, "seconds": 22.545583724975586}
+{"time": 1796275532.0614378, "model": "gpt-6-luna", "tag": "chat", "input_tokens": 896, "output_tokens": 2658, "cost_usd": 0.0014186000000000001, "seconds": 20.424646854400635}
+{"time": 1796275532.5085068, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 815, "output_tokens": 7329, "cost_usd": 0.0037459999999999998, "seconds": 46.09593105316162}
+{"time": 1796275535.7361972, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 860, "output_tokens": 7690, "cost_usd": 0.003931, "seconds": 43.39313793182373}
+{"time": 1796275542.379561, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 834, "output_tokens": 6364, "cost_usd": 0.0032654, "seconds": 47.8113169670105}
+{"time": 1796275554.728483, "model": "gpt-6.2-sol", "tag": "chat", "input_tokens": 896, "output_tokens": 1241, "cost_usd": 0.01465, "seconds": 31.172123193740845}
+{"time": 1796275558.9290712, "model": "claude-sonnet-5.5", "tag": "chat", "input_tokens": 841, "output_tokens": 4033, "cost_usd": 0.04201200000000001, "seconds": 46.929126262664795}
+{"time": 1796275565.8918242, "model": "gpt-6-luna", "tag": "chat", "input_tokens": 896, "output_tokens": 5008, "cost_usd": 0.0025936, "seconds": 33.81193399429321}
+{"time": 1796275569.331323, "model": "gpt-6-luna", "tag": "chat", "input_tokens": 896, "output_tokens": 11297, "cost_usd": 0.0057380999999999995, "seconds": 82.98380279541016}
+{"time": 1796275572.2034209, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 815, "output_tokens": 7584, "cost_usd": 0.0038734999999999998, "seconds": 39.67659378051758}
+{"time": 1796275581.146348, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 851, "output_tokens": 8192, "cost_usd": 0.0041811, "seconds": 45.39320111274719}
+{"time": 1796275593.029788, "model": "claude-sonnet-5.5", "tag": "chat", "input_tokens": 839, "output_tokens": 3930, "cost_usd": 0.040978, "seconds": 34.08426785469055}
+{"time": 1796275596.3945699, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 1565, "output_tokens": 2785, "cost_usd": 0.001549, "seconds": 15.243906021118164}
+{"time": 1796275597.840032, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 815, "output_tokens": 8192, "cost_usd": 0.0041775, "seconds": 55.44076490402222}
+{"time": 1796275600.0432389, "model": "gpt-6-luna", "tag": "chat", "input_tokens": 896, "output_tokens": 4786, "cost_usd": 0.0024826, "seconds": 34.128941774368286}
+{"time": 1796275601.48705, "model": "gpt-6-luna", "tag": "chat", "input_tokens": 896, "output_tokens": 4713, "cost_usd": 0.0024461, "seconds": 32.12707304954529}
+{"time": 1796275609.995237, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 814, "output_tokens": 7846, "cost_usd": 0.0040044, "seconds": 37.78244972229004}
+{"time": 1796275619.351236, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 841, "output_tokens": 4848, "cost_usd": 0.0025081, "seconds": 22.94244623184204}
+{"time": 1796275622.4429498, "model": "gpt-6-luna", "tag": "chat", "input_tokens": 896, "output_tokens": 3327, "cost_usd": 0.0017531, "seconds": 22.381128787994385}
+{"time": 1796275630.611927, "model": "claude-sonnet-5.5", "tag": "chat", "input_tokens": 841, "output_tokens": 4260, "cost_usd": 0.044282, "seconds": 37.56042194366455}
+{"time": 1796275639.723326, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 832, "output_tokens": 8192, "cost_usd": 0.0041792, "seconds": 41.88179898262024}
+{"time": 1796275649.429931, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 841, "output_tokens": 6155, "cost_usd": 0.0031616, "seconds": 30.057687044143677}
+{"time": 1796275658.666633, "model": "gpt-6-luna", "tag": "chat", "input_tokens": 896, "output_tokens": 5239, "cost_usd": 0.0027091, "seconds": 36.19493818283081}
+{"time": 1796275662.188284, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 815, "output_tokens": 4692, "cost_usd": 0.0024275, "seconds": 22.440618991851807}
+{"time": 1796275666.14204, "model": "claude-sonnet-5.5", "tag": "chat", "input_tokens": 843, "output_tokens": 4201, "cost_usd": 0.043696, "seconds": 35.50395107269287}
+{"time": 1796275684.37313, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 816, "output_tokens": 4717, "cost_usd": 0.0024400999999999997, "seconds": 22.166150093078613}
+{"time": 1796275686.785861, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 839, "output_tokens": 7547, "cost_usd": 0.0038574, "seconds": 37.33846092224121}
+{"time": 1796275702.326786, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 841, "output_tokens": 3302, "cost_usd": 0.0017350999999999998, "seconds": 15.523762941360474}
+{"time": 1796275746.4271119, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 843, "output_tokens": 8192, "cost_usd": 0.0041803, "seconds": 44.07146596908569}
+{"time": 1796275775.543891, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 860, "output_tokens": 5386, "cost_usd": 0.0027790000000000002, "seconds": 29.112663984298706}
+{"time": 1796276054.35824, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 850, "output_tokens": 6433, "cost_usd": 0.0033015, "seconds": 32.02386713027954, "empty": false}
+{"time": 1796276062.1262789, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 819, "output_tokens": 8049, "cost_usd": 0.0041064000000000005, "seconds": 39.7926230430603, "empty": false}
+{"time": 1796276064.179467, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 819, "output_tokens": 8192, "cost_usd": 0.0041779, "seconds": 41.84445309638977, "empty": true}
+{"time": 1796276085.33432, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 849, "output_tokens": 6365, "cost_usd": 0.0032674, "seconds": 30.957839250564575, "empty": false}
+{"time": 1796276095.925968, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 819, "output_tokens": 6461, "cost_usd": 0.0033124, "seconds": 73.59095811843872, "empty": false}
+{"time": 1796276100.080205, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 820, "output_tokens": 7536, "cost_usd": 0.00385, "seconds": 37.93868684768677, "empty": false}
+{"time": 1796276106.689352, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 856, "output_tokens": 4393, "cost_usd": 0.0022821, "seconds": 21.338846921920776, "empty": false}
+{"time": 1796276130.094079, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 820, "output_tokens": 6236, "cost_usd": 0.0032, "seconds": 34.150278091430664, "empty": false}
+{"time": 1796276132.781736, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 819, "output_tokens": 6684, "cost_usd": 0.0034239, "seconds": 32.69570183753967, "empty": false}
+{"time": 1796276137.9015858, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 842, "output_tokens": 6264, "cost_usd": 0.0032162, "seconds": 31.195652961730957, "empty": false}
+{"time": 1796276159.100138, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 819, "output_tokens": 6036, "cost_usd": 0.0030999, "seconds": 28.989723205566406, "empty": false}
+{"time": 1796276168.5307589, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 817, "output_tokens": 7350, "cost_usd": 0.0037567, "seconds": 35.7335479259491, "empty": false}
+{"time": 1796276181.730315, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 844, "output_tokens": 8192, "cost_usd": 0.0041804, "seconds": 43.81500697135925, "empty": true}
+{"time": 1796276196.220368, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 815, "output_tokens": 5701, "cost_usd": 0.002932, "seconds": 27.668447017669678, "empty": false}
+{"time": 1796276200.162634, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 817, "output_tokens": 8192, "cost_usd": 0.0041776999999999995, "seconds": 41.053155183792114, "empty": true}
+{"time": 1796276208.8674061, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 844, "output_tokens": 5750, "cost_usd": 0.0029594, "seconds": 70.95209693908691, "empty": false}
+{"time": 1796276226.378127, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 847, "output_tokens": 3295, "cost_usd": 0.0017322000000000001, "seconds": 17.495156049728394, "empty": false}
+{"time": 1796276237.734302, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 815, "output_tokens": 8192, "cost_usd": 0.0041775, "seconds": 41.498952865600586, "empty": false}
+{"time": 1796276240.302451, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 817, "output_tokens": 8192, "cost_usd": 0.0041776999999999995, "seconds": 81.19297194480896, "empty": false}
+{"time": 1796276249.49718, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 835, "output_tokens": 4521, "cost_usd": 0.0023439999999999997, "seconds": 23.10198402404785, "empty": false}
+{"time": 1796276252.4977548, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 1518, "output_tokens": 2168, "cost_usd": 0.0012358, "seconds": 12.193325757980347, "empty": false}
+{"time": 1796276258.632122, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 1230, "output_tokens": 3574, "cost_usd": 0.00191, "seconds": 20.896960020065308, "empty": false}
+{"time": 1796276281.446381, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 814, "output_tokens": 4473, "cost_usd": 0.0023179000000000003, "seconds": 22.795981645584106, "empty": false}
+{"time": 1796276294.367465, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 815, "output_tokens": 8192, "cost_usd": 0.0041775, "seconds": 41.854042291641235, "empty": false}
+{"time": 1796276315.985883, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 981, "output_tokens": 3641, "cost_usd": 0.0019186000000000001, "seconds": 21.615978002548218, "empty": false}
+{"time": 1796276332.4387121, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 815, "output_tokens": 3127, "cost_usd": 0.001645, "seconds": 16.376983880996704, "empty": false}
+{"time": 1796276353.8710048, "model": "claude-haiku-5.5", "tag": "chat", "input_tokens": 816, "output_tokens": 4113, "cost_usd": 0.0021381, "seconds": 21.33501410484314, "empty": false}

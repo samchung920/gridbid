@@ -59,8 +59,11 @@ class ChatBaselineOperator(Operator):
 
     def usage(self) -> dict:
         s = self.stats
-        return {k: getattr(s, k) for k in ("calls", "input_tokens", "output_tokens", "cost_usd", "seconds",
-                                           "invalid_replies", "fallbacks", "api_errors")}
+        out = {k: getattr(s, k) for k in ("calls", "input_tokens", "output_tokens", "cost_usd", "seconds",
+                                          "invalid_replies", "fallbacks", "api_errors")}
+        out["empty_replies"] = getattr(self.client, "empty_replies", 0)
+        out["api_retries"] = getattr(self.client, "retries", 0)
+        return out
 
     def rt_bids(self, obs):
         s, c = obs.spec, self.clock

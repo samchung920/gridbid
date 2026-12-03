@@ -246,6 +246,8 @@ class LLMOperator(Operator):
         out["override_rate"] = s.override_hours / s.optimizer_hours if s.optimizer_hours else None
         out["tools_by_name"] = json.dumps(s.by_tool)
         out["strategies"] = json.dumps(s.by_strategy)
+        out["empty_replies"] = getattr(self.client, "empty_replies", 0)
+        out["api_retries"] = getattr(self.client, "retries", 0)
         return out
 
     def dam_bids(self, obs):

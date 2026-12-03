@@ -33,6 +33,7 @@ _LOCK = threading.Lock()
 _SEM: threading.BoundedSemaphore | None = None
 RETRYABLE_STATUS = {408, 409, 429, 500, 502, 503, 504, 529}
 MAX_ATTEMPTS = 8
+EMPTY_RETRIES = 2
 
 
 def _semaphore() -> threading.BoundedSemaphore:
@@ -112,32 +113,46 @@ class ChatClient:
         load_env()
         self.cap = float(os.environ.get("SPEND_CAP_USD", "1.0"))
         self.retries = 0
+        self.empty_replies = 0
 
     def complete(self, messages: list[dict]) -> Completion:
-        with _LOCK:
-            already = spent_so_far()
-        if already >= self.cap:
-            raise SpendCapExceeded(f"spent ${already:.4f} >= cap ${self.cap:.2f}")
+        """One model reply. Rate-limit/server errors are retried with backoff. An empty reply
+        (the router caps some models' output, e.g. 8,192 tokens for Haiku, and long hidden
+        reasoning can use all of it) is re-requested up to EMPTY_RETRIES times; every attempt
+        is billed and logged."""
         t = time.time()
-        for attempt in range(MAX_ATTEMPTS):
-            try:
-                with _semaphore():
-                    text, tin, tout = self._call(messages)
-                break
-            except Exception as exc:
-                if not _retryable(exc) or attempt == MAX_ATTEMPTS - 1:
-                    raise
-                self.retries += 1
-                time.sleep(min(60.0, 2.0 ** attempt) * (0.5 + random.random()))
-        cost = tin / 1e6 * self.price.input_per_m + tout / 1e6 * self.price.output_per_m
-        rec = {"time": time.time(), "model": self.model, "tag": self.tag, "input_tokens": tin,
-               "output_tokens": tout, "cost_usd": cost, "seconds": time.time() - t}
-        if cost > 0:
+        tin_all = tout_all = 0
+        cost_all = 0.0
+        for empty_try in range(EMPTY_RETRIES + 1):
             with _LOCK:
-                SPEND_FILE.parent.mkdir(parents=True, exist_ok=True)
-                with SPEND_FILE.open("a") as f:
-                    f.write(json.dumps(rec) + "\n")
-        return Completion(text, tin, tout, cost, time.time() - t)
+                already = spent_so_far()
+            if already >= self.cap:
+                raise SpendCapExceeded(f"spent ${already:.4f} >= cap ${self.cap:.2f}")
+            for attempt in range(MAX_ATTEMPTS):
+                try:
+                    with _semaphore():
+                        text, tin, tout = self._call(messages)
+                    break
+                except Exception as exc:
+                    if not _retryable(exc) or attempt == MAX_ATTEMPTS - 1:
+                        raise
+                    self.retries += 1
+                    time.sleep(min(60.0, 2.0 ** attempt) * (0.5 + random.random()))
+            cost = tin / 1e6 * self.price.input_per_m + tout / 1e6 * self.price.output_per_m
+            rec = {"time": time.time(), "model": self.model, "tag": self.tag, "input_tokens": tin,
+                   "output_tokens": tout, "cost_usd": cost, "seconds": time.time() - t, "empty": not text.strip()}
+            if cost > 0:
+                with _LOCK:
+                    SPEND_FILE.parent.mkdir(parents=True, exist_ok=True)
+                    with SPEND_FILE.open("a") as f:
+                        f.write(json.dumps(rec) + "\n")
+            tin_all += tin
+            tout_all += tout
+            cost_all += cost
+            if text.strip():
+                break
+            self.empty_replies += 1
+        return Completion(text, tin_all, tout_all, cost_all, time.time() - t)
 
     def _call(self, messages):  # pragma: no cover - abstract
         raise NotImplementedError
