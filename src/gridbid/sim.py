@@ -110,6 +110,7 @@ class Observation:
     rt_curves: dict[pd.Timestamp, BidCurve]  # own curves on file for future hours
     pnl_to_date: float
     last_error: str | None = None
+    daily_net: dict = field(default_factory=dict)  # own net profit per completed local day
 
     @property
     def now_local(self) -> pd.Timestamp:
@@ -194,6 +195,7 @@ class Simulator:
         decisions: list[dict] = []
         rows = []
         pnl = 0.0
+        daily: dict = {}
         last_error: str | None = None
         op.on_start(self)
         events = self._events()
@@ -225,6 +227,7 @@ class Simulator:
                 spec=spec, data=DataView(self.store, now), dam_awards=visible_awards(now),
                 rt_curves={h: c for h, c in rt_curves.items() if h >= now}, pnl_to_date=pnl,
                 last_error=last_error,
+                daily_net={d: v for d, v in daily.items() if d < now.tz_convert(TZ).date()},
             )
             t = time.time()
             hook = {"dam": op.dam_bids, "rt": op.rt_bids, "rt_update": op.rt_update}[kind]
@@ -292,6 +295,7 @@ class Simulator:
             wear = spec.degradation_cost_per_mwh * r.discharge_mw * DT_H
             net = rev_da + rev_rt - wear
             pnl += net
+            daily[local_dates[i]] = daily.get(local_dates[i], 0.0) + net
             rows.append((t, price, float(damp[i]), award, requested, r.charge_mw, r.discharge_mw,
                          r.soc_start, r.soc_end, r.curtailed_mw, rev_da, rev_rt, wear, net))
         while until is not None and ei < len(events) and events[ei][0] <= until:

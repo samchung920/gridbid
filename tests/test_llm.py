@@ -11,7 +11,11 @@ from gridbid.llm.client import MockClient
 from gridbid.llm.mock import mock_policy
 from gridbid.sim import Simulator, local_ts
 
-from test_sim import scramble_after
+from gridbid.backtest import SelectOperator
+from gridbid.llm.chat import ChatBaselineOperator, parse_schedule
+from gridbid.llm.mock import mock_chat
+
+from test_sim import leak_check, scramble_after, T_CHECK
 
 SPEC = BatterySpec()
 START, END = date(2025, 6, 28), date(2025, 7, 1)
@@ -29,7 +33,7 @@ def run(level, prices=None, bad_first=False):
     return op, res
 
 
-@pytest.mark.parametrize("level", [0, 1, 2, 3])
+@pytest.mark.parametrize("level", [0, 1, 2, 3, 4])
 def test_levels_run_cleanly(level):
     op, res = run(level)
     s = res.summary
@@ -42,6 +46,8 @@ def test_levels_run_cleanly(level):
     if level == 3:
         assert op.stats.optimizer_submits == s["decisions"]
         assert s["usage_override_rate"] == 0.0
+    if level == 4:
+        assert op.stats.strategy_submits == s["decisions"]
     assert abs(s["net_profit"]) > 0  # it actually traded
 
 
@@ -84,3 +90,46 @@ def test_parse_json_reply_variants():
     assert parse_json_reply('Sure! {"tool": "forecast", "args": {}} done')["tool"] == "forecast"
     with pytest.raises(ValueError):
         parse_json_reply("no json here")
+    assert parse_json_reply('{"submit": {"default": null, "hours": {}}, "note": "x"')["note"] == "x"
+
+
+@pytest.mark.parametrize("level", [1, 3, 4])
+def test_every_message_before_T_unchanged_by_future_data(level):
+    """Stronger than prompt hashes: every message the model sees (tool outputs, backtests,
+    replays, daily feedback) up to time T is identical when unpublished prices are scrambled."""
+    prices = make_prices(date(2025, 6, 18), 14, seed=7)
+    T = local_ts(date(2025, 6, 29), 14, 30)
+
+    def seen_messages(px):
+        seen = []
+
+        def spy(messages):
+            seen.append([m["content"] for m in messages])
+            return mock_policy(level)(messages)
+
+        op = LLMOperator(MockClient(spy), level)
+        res = Simulator(px, SPEC, START, END).run(op)
+        per_decision = len(seen) // res.summary["decisions"]
+        return seen, per_decision
+
+    a, k = seen_messages(prices)
+    b, _ = seen_messages(scramble_after(prices, T))
+    n_before = 6 * k  # six decisions happen at or before T
+    assert a[:n_before] == b[:n_before]
+    assert a != b
+
+
+def test_select_and_chat_baselines_do_not_leak():
+    for factory in (SelectOperator, lambda: ChatBaselineOperator(MockClient(mock_chat))):
+        a, b = leak_check(factory, T_CHECK)
+        assert len(a) > 3
+        assert a == b
+
+
+def test_chat_baseline_runs_and_parses():
+    prices = make_prices(date(2025, 6, 18), 14, seed=7)
+    op = ChatBaselineOperator(MockClient(mock_chat))
+    res = Simulator(prices, SPEC, START, END).run(op)
+    assert res.summary["operator_errors"] == 0 and res.summary["rejected_bids"] == 0
+    assert op.stats.fallbacks == 0 and abs(res.summary["net_profit"]) > 0
+    assert parse_schedule("blah [1, 2] then " + str([0] * 24)) == [0.0] * 24

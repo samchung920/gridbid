@@ -15,8 +15,9 @@ from .sim import Simulator
 
 ROOT = Path(__file__).resolve().parents[2]
 RUNS = ROOT / "results" / "runs"
-BASELINES = ["idle", "rule", "opt_rt", "opt", "oracle_rt", "oracle"]
-LLM_LEVELS = {"llm0": 0, "llm1": 1, "llm2": 2, "llm3": 3}
+BASELINES = ["idle", "rule", "opt_rt", "opt", "select", "oracle_rt", "oracle"]
+# Operators that call a model (need --models). "chat" is the plain-chat frontier baseline.
+LLM_LEVELS = {"llm0": 0, "llm1": 1, "llm2": 2, "llm3": 3, "llm4": 4, "chat": None}
 
 
 def second_monday(year: int, month: int) -> date:
@@ -60,6 +61,16 @@ def make_operator(kind: str, model: str | None = None, transcript=None):
         return OracleOperator(use_dam=False)
     if kind == "oracle":
         return OracleOperator(use_dam=True)
+    if kind == "select":
+        from .backtest import SelectOperator
+        return SelectOperator()
+    if kind == "chat":
+        from .llm.chat import ChatBaselineOperator
+        from .llm.client import MockClient, make_client
+        from .llm.mock import mock_chat
+        client = (MockClient(mock_chat, model=model, max_tokens=4000, tag=kind) if model and model.startswith("mock")
+                  else make_client(model, max_tokens=16000, tag=kind))
+        return ChatBaselineOperator(client, transcript_path=transcript)
     if kind in LLM_LEVELS:
         from .llm.agent import LLMOperator
         from .llm.client import MockClient, make_client

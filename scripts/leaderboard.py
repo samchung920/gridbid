@@ -23,8 +23,9 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-ORDER = ["rule_threshold", "rolling_optimizer_rt_only", "rolling_optimizer", "llm_direct", "llm_data",
-         "llm_forecast", "llm_optimizer", "oracle_rt_only", "oracle_two_settlement"]
+SPIKE_DAY = "2025-01-15"  # RT max $2,259/MWh vs DAM max $78; see docs/experiment_plan.md
+ORDER = ["rule_threshold", "rolling_optimizer_rt_only", "rolling_optimizer", "select_backtest", "chat_baseline", "llm_direct", "llm_data",
+         "llm_forecast", "llm_optimizer", "llm_strategist", "oracle_rt_only", "oracle_two_settlement"]
 
 
 def load(tags):
@@ -60,6 +61,17 @@ def main():
     if len(violations):
         print("WARNING: runs beat the two-settlement oracle:\n", violations[["run_id", "net_profit", "oracle2"]])
 
+    # Sensitivity (pre-registered): drop the 2025-01-15 real-time spike day from runs and oracles.
+    def ex_spike(r):
+        f = Path(r["dir"]) / "daily_profit.csv"
+        if not f.exists():
+            return r["net_profit"]
+        d = pd.read_csv(f, index_col=0)["net"]
+        return float(d.drop(SPIKE_DAY, errors="ignore").sum())
+    df["net_ex_spike"] = df.apply(ex_spike, axis=1)
+    orc_ex = df[df.family == "oracle_rt_only"].set_index(key)["net_ex_spike"]
+    df["pct_rt_oracle_ex_spike"] = 100 * df["net_ex_spike"] / df.set_index(key).index.map(orc_ex).to_numpy()
+
     cost = df.get("usage_cost_usd", pd.Series(0.0, index=df.index)).fillna(0.0)
     df["api_cost"] = cost
     df["profit_after_api"] = df["net_profit"] - cost
@@ -69,6 +81,8 @@ def main():
         mean_profit=("net_profit", "mean"),
         pct_rt_oracle=("pct_rt_oracle", "mean"),
         pct_rt_oracle_std=("pct_rt_oracle", "std"),
+        pct_rt_oracle_median=("pct_rt_oracle", "median"),
+        pct_rt_oracle_ex_spike=("pct_rt_oracle_ex_spike", "mean"),
         per_kw_year=("profit_per_kw_year", "mean"),
         cycles_per_day=("cycles_per_day", "mean"),
         api_cost_total=("api_cost", "sum"),
@@ -80,8 +94,8 @@ def main():
     agg.to_csv(out / "leaderboard.csv", index=False)
     df.drop(columns=["dir"]).to_csv(out / "per_window.csv", index=False)
     with pd.option_context("display.width", 200, "display.max_columns", 20):
-        print(agg[["label", "battery", "runs", "windows", "pct_rt_oracle", "pct_rt_oracle_std", "per_kw_year",
-                   "api_cost_total"]].to_string(index=False, float_format=lambda x: f"{x:,.1f}"))
+        print(agg[["label", "battery", "runs", "windows", "pct_rt_oracle", "pct_rt_oracle_std", "pct_rt_oracle_median",
+                   "pct_rt_oracle_ex_spike", "per_kw_year", "api_cost_total"]].to_string(index=False, float_format=lambda x: f"{x:,.1f}"))
 
     # % of oracle bar chart (excluding oracles themselves)
     a = agg[~agg.label.str.startswith("oracle") & (agg.label != "idle")].sort_values("pct_rt_oracle")

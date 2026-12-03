@@ -31,6 +31,17 @@ def mock_policy(level: int, bad_first: bool = False):
             return json.dumps({"submit": {"default": DEFAULT_CURVE}, "note": f"mock L{level}"})
         if not any(r.startswith("Result of run_optimizer") for r in done):
             return json.dumps({"tool": "run_optimizer", "args": {"forecast": "p50"}})
-        return json.dumps({"submit": "optimizer", "overrides": {}, "note": "mock L3"})
+        if level == 3:
+            return json.dumps({"submit": "optimizer", "overrides": {}, "note": "mock L3"})
+        if not any(r.startswith("Result of backtest") for r in done):
+            return json.dumps({"tool": "backtest", "args": {"strategy": "threshold", "params": {"lo_q": 0.2, "hi_q": 0.8}}})
+        return json.dumps({"submit": {"strategy": "threshold", "params": {"lo_q": 0.2, "hi_q": 0.8}},
+                           "overrides": {}, "note": "mock L4"})
 
     return policy
+
+
+def mock_chat(messages):
+    """Plain-chat baseline mock: charge overnight, discharge in the evening peak."""
+    sched = [-100 if h in (2, 3) else 90 if h in (19, 20) else 0 for h in range(24)]
+    return "Charge overnight when prices are low and sell into the evening peak.\n" + json.dumps(sched)

@@ -89,7 +89,7 @@ def _same_hour_forecast(hist: pd.Series, target_hours: list[pd.Timestamp], days:
 
 
 def curves_from_plan(plan_mw: np.ndarray, forecast: np.ndarray, spec, hours: list[pd.Timestamp],
-                     opportunistic: bool = True) -> dict:
+                     opportunistic: bool = True, margin: float = 0.0) -> dict:
     """Turn an hourly MW plan into price-responsive bid curves.
 
     Planned discharge is offered at a break-even price (what the stored energy
@@ -105,8 +105,8 @@ def curves_from_plan(plan_mw: np.ndarray, forecast: np.ndarray, spec, hours: lis
     f = np.asarray(forecast, float)
     buy_ref = f[charge_h].mean() if charge_h.any() else np.quantile(f, 0.25)
     sell_ref = f[dis_h].mean() if dis_h.any() else np.quantile(f, 0.75)
-    be_sell = buy_ref / rte + wear  # don't sell for less than the energy cost
-    be_buy = sell_ref * rte - wear  # don't buy for more than it will sell for
+    be_sell = buy_ref / rte + wear + margin  # don't sell for less than the energy cost
+    be_buy = sell_ref * rte - wear - margin  # don't buy for more than it will sell for
     if be_buy >= be_sell:
         mid = 0.5 * (be_buy + be_sell)
         be_buy, be_sell = mid - 1.0, mid + 1.0
@@ -154,9 +154,10 @@ class RollingOptimizerOperator(Operator):
 
     name = "rolling_optimizer"
 
-    def __init__(self, use_dam: bool = True, terminal_frac: float = 0.5):
+    def __init__(self, use_dam: bool = True, terminal_frac: float = 0.5, margin: float = 0.0):
         self.use_dam = use_dam
         self.terminal_frac = terminal_frac
+        self.margin = margin  # extra $/MWh required beyond break-even before trading
 
     def _plan(self, obs: Observation, hours: list[pd.Timestamp], hourly_forecast: np.ndarray):
         rt_f = np.repeat(hourly_forecast, 4)
@@ -170,7 +171,8 @@ class RollingOptimizerOperator(Operator):
         hist = obs.data.dam_prices(pd.Timedelta(days=7))
         f = _same_hour_forecast(hist, obs.target_hours)
         plan = self._plan(obs, obs.target_hours, f)
-        return curves_from_plan(plan, f, obs.spec, obs.target_hours, opportunistic=False) if len(plan) else {}
+        return curves_from_plan(plan, f, obs.spec, obs.target_hours, opportunistic=False,
+                                margin=self.margin) if len(plan) else {}
 
     def rt_bids(self, obs):
         hours = obs.target_hours
@@ -181,4 +183,4 @@ class RollingOptimizerOperator(Operator):
         f = np.array([float(dam.get(h, np.nan)) for h in hours])
         f = np.where(np.isnan(f), fallback, f)
         plan = self._plan(obs, hours, f)
-        return curves_from_plan(plan, f, obs.spec, hours)
+        return curves_from_plan(plan, f, obs.spec, hours, margin=self.margin)
