@@ -1,18 +1,35 @@
-# Prices (USD per 1M tokens, input / output) from https://cs2680.seas.harvard.edu/computing/api,
-# as published 2026-08-22. A model ID from Canvas is priced by the first entry whose `match`
-# substrings all appear in the lowercased ID. Unknown IDs fall back to `default` (priced high
-# on purpose so the spend cap stays conservative).
+# Prices (USD per 1M tokens, input / output) from the course router's model list, 2026-12-02.
+# A model ID is priced by the first entry whose `match` substrings all appear in the
+# lowercased ID, so more specific IDs come first. Unknown IDs fall back to `default`
+# (priced high on purpose so the spend cap stays conservative).
 models:
-  - {name: GPT-5.6 Luna,          match: [luna],                  in: 0.20, out: 1.20, tier: cheap}
-  - {name: GPT-5.6 Terra,         match: [terra],                 in: 2.00, out: 12.00, tier: frontier}
-  - {name: GPT-5.6 Sol,           match: [sol],                   in: 4.00, out: 20.00, tier: frontier}
-  - {name: GPT-5.5,               match: [gpt-5.5],               in: 5.00, out: 30.00, tier: frontier}
-  - {name: Claude Haiku 4.5,      match: [haiku],                 in: 1.00, out: 5.00, tier: cheap}
-  - {name: Claude Sonnet 5,       match: [sonnet],                in: 2.00, out: 10.00, tier: frontier}
-  - {name: Claude Opus 5,         match: [opus],                  in: 5.00, out: 25.00, tier: frontier}
-  - {name: Claude Fable 5,        match: [fable],                 in: 10.00, out: 50.00, tier: excluded}
-  - {name: Gemini 3.5 Flash-Lite, match: [flash-lite],            in: 0.30, out: 2.50, tier: cheap}
-  - {name: Gemini 3.7 Flash,      match: [flash],                 in: 0.75, out: 3.75, tier: cheap}
-  - {name: Gemini 3.1 Pro,        match: [gemini, pro],           in: 2.00, out: 12.00, tier: frontier}
+  - {name: GPT-6 Luna,            match: [gpt-6-luna],            in: 0.10, out: 0.50, tier: cheap}
+  - {name: GPT-5.6 Luna,          match: [gpt-5.6-luna],          in: 0.20, out: 1.20, tier: cheap}
+  - {name: GPT-6.1 Sol,           match: [gpt-6.1-sol],           in: 2.50, out: 10.00, tier: frontier}
+  - {name: GPT-6.2 Sol,           match: [gpt-6.2-sol],           in: 2.50, out: 10.00, tier: frontier}
+  - {name: GPT-6 Sol,             match: [gpt-6-sol],             in: 2.00, out: 10.00, tier: frontier}
+  - {name: GPT-6.1 Terra,         match: [gpt-6.1-terra],         in: 1.25, out: 5.00, tier: mid}
+  - {name: GPT-5.6 Terra,         match: [gpt-5.6-terra],         in: 2.00, out: 12.00, tier: frontier}
+  - {name: GPT-6.2 Astra,         match: [gpt-6.2-astra],         in: 10.00, out: 40.00, tier: excluded}
+  - {name: GPT-6 Astra,           match: [gpt-6-astra],           in: 10.00, out: 50.00, tier: excluded}
+  - {name: GPT-5 mini,            match: [gpt-5-mini],            in: 0.25, out: 2.00, tier: cheap}
+  - {name: Claude Haiku 5.5,      match: [claude-haiku-5.5],      in: 0.10, out: 0.50, tier: cheap}
+  - {name: Claude Haiku 4.5,      match: [claude-haiku-4.5],      in: 1.00, out: 5.00, tier: cheap}
+  - {name: Claude Sonnet 5.5,     match: [claude-sonnet-5.5],     in: 2.00, out: 10.00, tier: frontier}
+  - {name: Claude Sonnet 5,       match: [claude-sonnet-5],       in: 2.00, out: 10.00, tier: frontier}
+  - {name: Claude Opus 5.5,       match: [claude-opus-5.5],       in: 4.00, out: 20.00, tier: frontier}
+  - {name: Claude Opus 5,         match: [claude-opus-5],         in: 5.00, out: 25.00, tier: frontier}
+  - {name: Claude Fable 5.1,      match: [claude-fable-5.1],      in: 10.00, out: 50.00, tier: excluded}
+  - {name: Grok 4.7,              match: [grok-4.7],              in: 2.00, out: 6.00, tier: frontier}
+  - {name: Gemini 3.5 Flash-Lite, match: [gemini-3.5-flash-lite], in: 0.30, out: 2.50, tier: cheap}
+  - {name: Gemini 3.8 Flash,      match: [gemini-3.8-flash],      in: 0.75, out: 3.75, tier: cheap}
+  - {name: Gemini 3.1 Pro,        match: [gemini-3.1-pro],        in: 2.00, out: 12.00, tier: frontier}
+  - {name: Gemini 4 Hydrogen,     match: [gemini-4-hydrogen],     in: 1.50, out: 7.50, tier: mid}
+  - {name: Gemini 4 Carbon,       match: [gemini-4-carbon],       in: 2.00, out: 10.00, tier: frontier}
+  - {name: Gemini 4 Neon,         match: [gemini-4-neon],         in: 3.00, out: 15.00, tier: frontier}
+  - {name: Gemini 4 Argon,        match: [gemini-4-argon],        in: 2.00, out: 10.00, tier: frontier}
+  - {name: Router expert,         match: [expert],                in: 2.00, out: 10.00, tier: other}
+  - {name: Router standard,       match: [standard],              in: 0.08, out: 0.28, tier: other}
+  - {name: Router starter,        match: [starter],               in: 0.01, out: 0.04, tier: other}
   - {name: mock,                  match: [mock],                  in: 0.0, out: 0.0, tier: test}
 default: {name: unknown, in: 10.00, out: 50.00}
