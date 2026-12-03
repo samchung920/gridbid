@@ -248,6 +248,8 @@ class LLMOperator(Operator):
         out["strategies"] = json.dumps(s.by_strategy)
         out["empty_replies"] = getattr(self.client, "empty_replies", 0)
         out["api_retries"] = getattr(self.client, "retries", 0)
+        out["cached_input_tokens"] = getattr(self.client, "cached_tokens", 0)
+        out["list_cost_usd"] = round(getattr(self.client, "list_cost", 0.0), 6)
         return out
 
     def dam_bids(self, obs):

@@ -169,3 +169,21 @@ def test_empty_replies_are_rerequested():
     c = MockClient(lambda m: next(replies))
     assert c.complete([{"role": "user", "content": "hi"}]).text.startswith("{")
     assert c.empty_replies == 2
+
+
+def test_router_billed_cost_and_cache(tmp_path, monkeypatch):
+    """When the router reports the billed cost (cache discounts included), it is used for the
+    spend cap; the list-price estimate and cached tokens are tracked alongside."""
+    from gridbid.llm import client as cl
+
+    monkeypatch.setattr(cl, "SPEND_FILE", tmp_path / "spend.jsonl")
+
+    class Billed(cl.ChatClient):
+        def _call(self, messages):
+            return "ok", 1_000_000, 0, 0.01, 900_000
+
+    c = Billed("gpt-6-luna")
+    comp = c.complete([{"role": "user", "content": "hi"}])
+    assert comp.cost_usd == 0.01 and c.cached_tokens == 900_000
+    assert abs(c.list_cost - 0.10) < 1e-9
+    assert abs(cl.spent_so_far() - 0.01) < 1e-9

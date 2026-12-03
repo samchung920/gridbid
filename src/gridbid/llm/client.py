@@ -114,6 +114,8 @@ class ChatClient:
         self.cap = float(os.environ.get("SPEND_CAP_USD", "1.0"))
         self.retries = 0
         self.empty_replies = 0
+        self.cached_tokens = 0  # prompt tokens the router served from its cache
+        self.list_cost = 0.0  # cost at list prices, without cache discounts (for comparison)
 
     def complete(self, messages: list[dict]) -> Completion:
         """One model reply. Rate-limit/server errors are retried with backoff. An empty reply
@@ -131,16 +133,25 @@ class ChatClient:
             for attempt in range(MAX_ATTEMPTS):
                 try:
                     with _semaphore():
-                        text, tin, tout = self._call(messages)
+                        res = self._call(messages)
+                    text, tin, tout = res[:3]
+                    billed, cached = (res[3], res[4]) if len(res) > 3 else (None, 0)
                     break
                 except Exception as exc:
                     if not _retryable(exc) or attempt == MAX_ATTEMPTS - 1:
                         raise
                     self.retries += 1
                     time.sleep(min(60.0, 2.0 ** attempt) * (0.5 + random.random()))
-            cost = tin / 1e6 * self.price.input_per_m + tout / 1e6 * self.price.output_per_m
+            list_cost = tin / 1e6 * self.price.input_per_m + tout / 1e6 * self.price.output_per_m
+            # The router caches repeated prompt prefixes automatically and reports what it bills
+            # (`usage.cost`); use that when present, else the list-price estimate.
+            cost = float(billed) if billed is not None else list_cost
+            self.cached_tokens += int(cached or 0)
+            self.list_cost += list_cost
             rec = {"time": time.time(), "model": self.model, "tag": self.tag, "input_tokens": tin,
-                   "output_tokens": tout, "cost_usd": cost, "seconds": time.time() - t, "empty": not text.strip()}
+                   "output_tokens": tout, "cached_tokens": int(cached or 0), "cost_usd": cost,
+                   "list_cost_usd": list_cost, "billed": billed is not None,
+                   "seconds": time.time() - t, "empty": not text.strip()}
             if cost > 0:
                 with _LOCK:
                     SPEND_FILE.parent.mkdir(parents=True, exist_ok=True)
@@ -172,7 +183,12 @@ class OpenAICompatClient(ChatClient):
         r = self.client.chat.completions.create(model=self.model, messages=messages, max_completion_tokens=self.max_tokens)
         u = r.usage
         text = r.choices[0].message.content or ""
-        return text, int(getattr(u, "prompt_tokens", 0) or 0), int(getattr(u, "completion_tokens", 0) or 0)
+        extra = getattr(u, "model_extra", None) or {}
+        details = getattr(u, "prompt_tokens_details", None)
+        cached = extra.get("cached_tokens") or (getattr(details, "cached_tokens", 0) if details else 0) or 0
+        billed = extra.get("cost")
+        return (text, int(getattr(u, "prompt_tokens", 0) or 0), int(getattr(u, "completion_tokens", 0) or 0),
+                float(billed) if isinstance(billed, (int, float)) else None, int(cached))
 
 
 class AnthropicCompatClient(ChatClient):

@@ -96,18 +96,47 @@ shared limit of 6 in-flight requests per process, retries with backoff for 429/5
 so only one experiment process runs at a time, and an `api_errors` count per run. Runs that
 hit API errors before the fix were deleted and are re-run.
 
-Overnight batch (`CAP=65 bash scripts/overnight.sh`):
+Clean cheap-model runs so far take 220–380 s of wall time per 7-day run (14 decisions,
+7–40 s per call). The dev-week L4 runs were hit by the 429 problem and never submitted a
+strategy, so L4 has no clean run yet: step 0 checks it before anything is spent on 2025.
 
-| Step | Runs | Model-days | Est. cost |
-|---|---|---|---|
-| 1. cheap × L0–L4 × 3 repeats, test weeks | 240 | 1,680 | ~$8 |
-| 2. sol + sonnet × L0, L3, L4 × 1 repeat, test weeks | 48 | 336 | ~$35–50 |
-| 3. cheap × L0–L4 + chat, dev weeks | 72 | 504 | ~$2 |
-| 4. re-do runs with API errors | – | – | ~$1 |
-| 5. battery sizes 1/2/4 h, full 2025, baselines | free | – | $0 |
-| **Total** | | | **~$45–60**, hard cap $65 all-time |
+Cost accounting (found 2026-12-03): the course router caches repeated prompt prefixes
+automatically and reports the billed cost of each call (`usage.cost`); a probe showed a repeated
+2.7k-token prompt billed at about 10% of list price on the second call (Luna, Haiku, Sol; Haiku
+pays about 25% extra on the first, cache-writing call). The client now uses the billed cost for
+the spend cap and records cached tokens and the list-price cost separately. Runs before this
+were charged at list price, so the $5.49 spent so far is an overestimate. The leaderboard reports
+both billed cost and list-price cost (`api_list_cost_total`, comparable across all runs).
+Within a decision, 45–60% of prompt tokens repeat the previous call's prefix, so caching cuts
+cost by roughly 5–10% for Haiku, ~20% for Luna, and ~35% for Sol (input is ~2/3 of Sol's cost).
 
-Expected wall time 4–6 h (bounded by the 6-request limit, not the laptop).
+Overnight batch (`BUDGET=75 bash scripts/overnight.sh`): $75 of new spend, one frontier model
+(gpt-6.2-sol: best chat-baseline result and about ¼ of Sonnet's cost on the same days; Sonnet
+stays in the chat baseline only). Each step has an all-time cap of (spend before the batch) +
+(its share below); frontier steps run last, so running out can only cut frontier repeats.
+
+| Step | Runs | Model-days | Est. cost | Usable by end of step | Est. time |
+|---|---|---|---|---|---|
+| 0. preflight: L4 cheap on dev week; L3/L4 Sol on pilot day | 2 + 2 | 16 | ~$0.5 | $3 | 10 min |
+| 1. cheap × L0–L4 × 3 repeats, test weeks | 240 | 1,680 | ~$7 | $20 | 2.5–3.5 h |
+| 2. cheap × L0–L4 + chat, dev weeks | 72 | 504 | ~$2 | $24 | 45 min |
+| 3. re-do cheap runs with API errors | – | – | ~$1 | $26 | – |
+| 4. battery sizes 1/2/4 h, full 2025, baselines | 21 | – | $0 | $26 | ~1 h (CPU only) |
+| 5. Sol × L0–L4 × 1 repeat, test weeks (+ re-do) | 40 | 280 | ~$15–30 | $62 | 45–75 min |
+| 6. Sol × L3, L4 repeats 2–3, test weeks | 32 | 224 | ~$12–25 | $75 | 30–60 min |
+| **Total** | | | **~$40–65** | **$75** | **~6–7.5 h** |
+
+Already spent before the batch: $5.49 (list price). At least $219 of the $300 stays untouched.
+
+Learning over time (analysis, no extra runs). Agents have no memory across decisions: each
+decision is a fresh conversation that sees 7 days of prices (up to 14–30 via tools), its own
+profit for each earlier day of the run, yesterday's perfect-foresight profit, and the 7-day
+track record and backtests of the conventional strategies. It never sees its own earlier
+reasoning or bids. Any "learning" is therefore in-context adaptation to that feedback. Test:
+the per-day gap to the rolling optimizer by day of the run (1–7), pooled over 240 cheap runs;
+the chat baseline (no feedback) is the control for weekday effects. A memory ablation (a
+notes field carried between decisions) would be a post-freeze addition, run after the main
+results and labeled as such.
 
 ## 7. By-hand baseline (Sam, ~1 hour, before using the tool for it)
 

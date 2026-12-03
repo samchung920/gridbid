@@ -73,7 +73,9 @@ def main():
     df["pct_rt_oracle_ex_spike"] = 100 * df["net_ex_spike"] / df.set_index(key).index.map(orc_ex).to_numpy()
 
     cost = df.get("usage_cost_usd", pd.Series(0.0, index=df.index)).fillna(0.0)
-    df["api_cost"] = cost
+    df["api_cost"] = cost  # billed by the router (cache discounts included) where reported
+    # list-price cost (no cache discount): comparable across runs made before and after billing was read
+    df["api_list_cost"] = df.get("usage_list_cost_usd", pd.Series(float("nan"), index=df.index)).fillna(cost)
     df["profit_after_api"] = df["net_profit"] - cost
     agg = df.groupby(["label", "battery", "hourly"]).agg(
         runs=("net_profit", "size"),
@@ -86,6 +88,7 @@ def main():
         per_kw_year=("profit_per_kw_year", "mean"),
         cycles_per_day=("cycles_per_day", "mean"),
         api_cost_total=("api_cost", "sum"),
+        api_list_cost_total=("api_list_cost", "sum"),
         fallbacks=("usage_fallbacks", "sum") if "usage_fallbacks" in df else ("net_profit", "size"),
         invalid_replies=("usage_invalid_replies", "sum") if "usage_invalid_replies" in df else ("net_profit", "size"),
         tool_calls=("usage_tool_calls", "sum") if "usage_tool_calls" in df else ("net_profit", "size"),
