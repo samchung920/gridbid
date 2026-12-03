@@ -247,7 +247,7 @@ class Simulator:
                 hours = self._hours_of(day)
                 raw = [accepted.get(h, BidCurve()).cleared_net_mw(float(dam_hour_price.get(h, np.nan)))
                        if h in dam_hour_price.index else 0.0 for h in hours]
-                awards, trimmed = trim_dam_awards(raw, spec.power_mw, spec.energy_mwh)
+                awards, trimmed = trim_dam_awards(raw, spec.power_mw, spec.energy_mwh / spec.charge_eff)
                 pub = local_ts(day - timedelta(days=1), 14, 0)
                 for h, a in zip(hours, awards):
                     dam_awards[h] = a

@@ -54,9 +54,10 @@ sees at its next decision.
 RT curves may also be keyed to a single 15-minute interval, which overrides the hourly curve
 for that interval. The oracle uses this to replay its exact plan.
 
-**DAM deliverability rule ("no naked day-ahead positions").** The cumulative energy position
-implied by a day's DAM awards (MWh, starting at 0 at midnight) may not swing by more than the
-battery's capacity. Awards that break the rule are trimmed in hour order. This stops, for
+**DAM deliverability rule ("no naked day-ahead positions").** The cumulative grid-side energy
+position implied by a day's DAM awards (MWh, starting at 0 at midnight) may not swing by more
+than capacity ÷ charge efficiency (215 MWh for the default battery: the grid energy needed to
+fill it from empty). Awards that break the rule are trimmed in hour order. This stops, for
 example, selling 100 MW in all 24 hours with a 200 MWh battery, but still allows day-ahead
 positions that are later settled against real-time prices.
 

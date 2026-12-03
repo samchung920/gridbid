@@ -88,7 +88,8 @@ def solve_dispatch(
 
     pl = np.full(n, P) if power_limits is None else np.minimum(P, power_limits)
     bounds = [(0, x) for x in pl] + [(0, x) for x in pl] + [(spec.soc_min, spec.soc_max)] * n
-    bounds += [(-P, P)] * H + [(-E, 0)] * K
+    band = E / ec  # DAM deliverability band (grid-side MWh), same as market.trim_dam_awards caller
+    bounds += [(-P, P)] * H + [(-band, 0)] * K
 
     # SOC dynamics (equalities)
     r = np.arange(n)
@@ -112,16 +113,45 @@ def solve_dispatch(
                 prefix = hours[: m + 1]
                 # -sum a - lo <= E   and   sum a + lo <= 0
                 ub_rows += [row] * (len(prefix) + 1); ub_cols += list(ia + prefix) + [ilo + k]
-                ub_vals += [-1.0] * len(prefix) + [-1.0]; b_ub.append(E); row += 1
+                ub_vals += [-1.0] * len(prefix) + [-1.0]; b_ub.append(band); row += 1
                 ub_rows += [row] * (len(prefix) + 1); ub_cols += list(ia + prefix) + [ilo + k]
                 ub_vals += [1.0] * len(prefix) + [1.0]; b_ub.append(0.0); row += 1
-    A_ub = sp.csr_matrix((ub_vals, (ub_rows, ub_cols)), shape=(row, nv)) if row else None
+    A_ub_base = sp.csr_matrix((ub_vals, (ub_rows, ub_cols)), shape=(row, nv))
+    b_ub_base = np.array(b_ub, float)
 
-    res = linprog(cost, A_ub=A_ub, b_ub=np.array(b_ub) if row else None, A_eq=A_eq, b_eq=b_eq,
-                  bounds=bounds, method="highs")
-    if res.status != 0:
-        raise RuntimeError(f"LP failed: {res.message}")
-    x = res.x
-    c, d = x[ic:ic + n], x[id_:id_ + n]
+    # Solve as an LP first. If the solution charges and discharges in the same
+    # interval (only ever profitable at negative prices with low wear cost),
+    # add a binary z_t for those intervals (c_t <= P z_t, d_t <= P (1 - z_t))
+    # and re-solve as a MILP, repeating until no interval does both.
+    binary_t = np.zeros(0, dtype=int)
+    for _ in range(10):
+        nb = len(binary_t)
+        cost_full = np.concatenate([cost, np.zeros(nb)])
+        bounds_full = bounds + [(0, 1)] * nb
+        A_ub, b_full = A_ub_base, b_ub_base
+        A_eq_full = A_eq
+        if nb:
+            k = np.arange(nb)
+            zc = nv + k
+            rows_b = np.concatenate([2 * k, 2 * k, 2 * k + 1, 2 * k + 1])
+            cols_b = np.concatenate([ic + binary_t, zc, id_ + binary_t, zc])
+            vals_b = np.concatenate([np.ones(nb), -pl[binary_t], np.ones(nb), pl[binary_t]])
+            extra = sp.csr_matrix((vals_b, (rows_b, cols_b)), shape=(2 * nb, nv + nb))
+            A_ub = sp.vstack([sp.hstack([A_ub_base, sp.csr_matrix((row, nb))]), extra]).tocsr()
+            # row 2k: c_t - P z <= 0 ; row 2k+1: d_t + P z <= P
+            b_extra = np.column_stack([np.zeros(nb), pl[binary_t]]).ravel()
+            b_full = np.concatenate([b_ub_base, b_extra])
+            A_eq_full = sp.hstack([A_eq, sp.csr_matrix((n, nb))]).tocsr()
+        integrality = np.concatenate([np.zeros(nv), np.ones(nb)]) if nb else None
+        res = linprog(cost_full, A_ub=A_ub if A_ub.shape[0] else None, b_ub=b_full if A_ub.shape[0] else None,
+                      A_eq=A_eq_full, b_eq=b_eq, bounds=bounds_full, method="highs", integrality=integrality)
+        if res.status != 0:
+            raise RuntimeError(f"LP failed: {res.message}")
+        x = res.x
+        c, d = x[ic:ic + n], x[id_:id_ + n]
+        both = np.where((c > 1e-6) & (d > 1e-6))[0]
+        if len(both) == 0:
+            break
+        binary_t = np.union1d(binary_t, both)
     simult = int(np.sum((c > 1e-6) & (d > 1e-6)))
     return LPResult(c, d, x[is_:is_ + n], x[ia:ia + H] if use_dam else np.zeros(0), -res.fun, res.message, simult)

@@ -88,7 +88,8 @@ def _same_hour_forecast(hist: pd.Series, target_hours: list[pd.Timestamp], days:
     return np.array([float(by_hour.get(t.tz_convert(TZ).hour, overall)) for t in target_hours])
 
 
-def curves_from_plan(plan_mw: np.ndarray, forecast: np.ndarray, spec, hours: list[pd.Timestamp]) -> dict:
+def curves_from_plan(plan_mw: np.ndarray, forecast: np.ndarray, spec, hours: list[pd.Timestamp],
+                     opportunistic: bool = True) -> dict:
     """Turn an hourly MW plan into price-responsive bid curves.
 
     Planned discharge is offered at a break-even price (what the stored energy
@@ -128,6 +129,13 @@ def curves_from_plan(plan_mw: np.ndarray, forecast: np.ndarray, spec, hours: lis
         else:
             buy.append(Segment(round(low, 2), P))
             sell.append(Segment(round(spike, 2), P))
+        if not opportunistic:  # keep only the planned position (used for DAM bids)
+            if q > 1e-3:
+                sell, buy = sell[:1], []
+            elif q < -1e-3:
+                buy, sell = buy[:1], []
+            else:
+                buy, sell = [], []
         out[h] = BidCurve(buy=buy, sell=sell)
     return out
 
@@ -161,7 +169,7 @@ class RollingOptimizerOperator(Operator):
         hist = obs.data.dam_prices(pd.Timedelta(days=7))
         f = _same_hour_forecast(hist, obs.target_hours)
         plan = self._plan(obs, obs.target_hours, f)
-        return curves_from_plan(plan, f, obs.spec, obs.target_hours) if len(plan) else {}
+        return curves_from_plan(plan, f, obs.spec, obs.target_hours, opportunistic=False) if len(plan) else {}
 
     def rt_bids(self, obs):
         hours = obs.target_hours
