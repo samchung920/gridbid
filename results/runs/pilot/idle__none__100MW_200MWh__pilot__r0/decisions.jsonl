@@ -1,0 +1,2 @@
+{"time": "2024-07-07 15:00:00+00:00", "kind": "dam", "day": "2024-07-08", "n_bids": 0, "n_accepted": 0, "rejected": [], "error": null, "dam_trimmed_hours": 0, "soc": 100.0, "seconds": 0.00041604042053222656, "bids": {}}
+{"time": "2024-07-07 19:30:00+00:00", "kind": "rt", "day": "2024-07-08", "n_bids": 0, "n_accepted": 0, "rejected": [], "error": null, "dam_trimmed_hours": 0, "soc": 100.0, "seconds": 1.0967254638671875e-05, "bids": {}}

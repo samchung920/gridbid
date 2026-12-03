@@ -61,3 +61,19 @@ model ≈ $80–100.
 - Pilot first, then re-estimate before each experiment.
 - Prompt caching on Anthropic models (cache hits cost 10% of input).
 - Low reasoning effort by default; higher effort only as an explicit ablation.
+
+## Pilot results (2026-12-02, one day 2024-07-08, 100 MW / 200 MWh, HB_WEST)
+
+Benchmarks that day: perfect foresight RT-only $4,489; rolling optimizer -$277; threshold rule $3,053.
+
+| Model | L0 profit | L0 $/day | L3 profit | L3 $/day | L3 tools used | Notes |
+|---|---|---|---|---|---|---|
+| gpt-6-luna | $2,978 | 0.003 | -$494 | 0.005 | run_optimizer ×2, took it as-is | 1 invalid reply |
+| claude-haiku-5.5 | $2,078 | 0.003 | $2,287 | 0.010 | run_optimizer, price_stats | |
+| gemini-3.8-flash | $3,077 | 0.063 | -$494 | 0.052 | run_optimizer ×2, took it as-is | long hidden reasoning on L0 |
+| gpt-6.2-sol | $3,722 | 0.030 | $2,804 | 0.111 | data + forecast, never the optimizer | |
+| claude-sonnet-5.5 | $3,335 | 0.040 | $1,223 | 0.059 | price_stats, forecast | |
+| gemini-4-neon | $3,034 | 0.543 | $3,467 | 0.443 | data + forecast | 35k output tokens/day, 4–8 min/day, 8 invalid replies |
+
+Pilot total: $1.36. One day is noise; this only measures cost, speed, and that every model
+follows the protocol (0 fallbacks to idle across all 12 runs).
