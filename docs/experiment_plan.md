@@ -76,9 +76,38 @@ already spent plus the tonight total below.
 | Thu–Fri | live paper trading with the best cheap agent | < $1/day |
 | Reserve | repeats for frontier models, hourly-update ablation, blog extras | rest |
 
-## 6. Measured costs (filled in from the dev check)
+## 6. Measured costs and the overnight batch
 
-See the table appended below once the dev check finishes.
+Dev check (2024-07-08..14, harness v2), API cost per simulated day:
+
+| Operator | gpt-6-luna | claude-haiku-5.5 |
+|---|---|---|
+| chat baseline | $0.002 | $0.004 |
+| L0 | $0.003 | $0.003 |
+| L3 | $0.004 | $0.005 |
+| L4 | $0.004 | $0.005 |
+
+Frontier models cost roughly 20–25× more per token (pilot, harness v1: gpt-6.2-sol L3
+$0.11/day); planned at $0.15/day per operator to be safe.
+
+Infrastructure finding: the course API allows 8 concurrent requests per key. Exceeding it
+returned 429 errors that the harness treated as "no bids" (idle) decisions. Fixed: one
+shared limit of 6 in-flight requests per process, retries with backoff for 429/5xx, a lock
+so only one experiment process runs at a time, and an `api_errors` count per run. Runs that
+hit API errors before the fix were deleted and are re-run.
+
+Overnight batch (`CAP=65 bash scripts/overnight.sh`):
+
+| Step | Runs | Model-days | Est. cost |
+|---|---|---|---|
+| 1. cheap × L0–L4 × 3 repeats, test weeks | 240 | 1,680 | ~$8 |
+| 2. sol + sonnet × L0, L3, L4 × 1 repeat, test weeks | 48 | 336 | ~$35–50 |
+| 3. cheap × L0–L4 + chat, dev weeks | 72 | 504 | ~$2 |
+| 4. re-do runs with API errors | – | – | ~$1 |
+| 5. battery sizes 1/2/4 h, full 2025, baselines | free | – | $0 |
+| **Total** | | | **~$45–60**, hard cap $65 all-time |
+
+Expected wall time 4–6 h (bounded by the 6-request limit, not the laptop).
 
 ## 7. By-hand baseline (Sam, ~1 hour, before using the tool for it)
 

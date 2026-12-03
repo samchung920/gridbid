@@ -6,6 +6,11 @@ Configure it in `.env` (see `.env.example`):
   COURSE_API_BASE_URL, COURSE_API_KEY, COURSE_MODELS, SPEND_CAP_USD
   COURSE_API_STYLE = openai (default) | anthropic
 
+The course API allows 8 concurrent requests per key. All requests in a process share a
+semaphore (API_CONCURRENCY, default 6), and rate-limit / server errors are retried with
+exponential backoff, so a busy proxy slows runs down instead of turning into idle decisions.
+Run one experiment process at a time (scripts/run.py takes a lock).
+
 Every call is appended to results/spend/spend.jsonl. The cap applies to the total in that
 file, so it holds across runs and processes; delete or rotate the file to reset it.
 """
@@ -14,6 +19,7 @@ from __future__ import annotations
 
 import json
 import os
+import random
 import threading
 import time
 from dataclasses import dataclass
@@ -24,6 +30,24 @@ import yaml
 ROOT = Path(__file__).resolve().parents[3]
 SPEND_FILE = ROOT / "results" / "spend" / "spend.jsonl"
 _LOCK = threading.Lock()
+_SEM: threading.BoundedSemaphore | None = None
+RETRYABLE_STATUS = {408, 409, 429, 500, 502, 503, 504, 529}
+MAX_ATTEMPTS = 8
+
+
+def _semaphore() -> threading.BoundedSemaphore:
+    global _SEM
+    with _LOCK:
+        if _SEM is None:
+            _SEM = threading.BoundedSemaphore(int(os.environ.get("API_CONCURRENCY", "6")))
+    return _SEM
+
+
+def _retryable(exc: Exception) -> bool:
+    if getattr(exc, "status_code", None) in RETRYABLE_STATUS:
+        return True
+    return type(exc).__name__ in {"APITimeoutError", "APIConnectionError", "RateLimitError",
+                                  "InternalServerError", "ServiceUnavailableError", "OverloadedError"}
 
 
 def load_env():
@@ -87,6 +111,7 @@ class ChatClient:
         self.tag = tag
         load_env()
         self.cap = float(os.environ.get("SPEND_CAP_USD", "1.0"))
+        self.retries = 0
 
     def complete(self, messages: list[dict]) -> Completion:
         with _LOCK:
@@ -94,7 +119,16 @@ class ChatClient:
         if already >= self.cap:
             raise SpendCapExceeded(f"spent ${already:.4f} >= cap ${self.cap:.2f}")
         t = time.time()
-        text, tin, tout = self._call(messages)
+        for attempt in range(MAX_ATTEMPTS):
+            try:
+                with _semaphore():
+                    text, tin, tout = self._call(messages)
+                break
+            except Exception as exc:
+                if not _retryable(exc) or attempt == MAX_ATTEMPTS - 1:
+                    raise
+                self.retries += 1
+                time.sleep(min(60.0, 2.0 ** attempt) * (0.5 + random.random()))
         cost = tin / 1e6 * self.price.input_per_m + tout / 1e6 * self.price.output_per_m
         rec = {"time": time.time(), "model": self.model, "tag": self.tag, "input_tokens": tin,
                "output_tokens": tout, "cost_usd": cost, "seconds": time.time() - t}
@@ -117,7 +151,7 @@ class OpenAICompatClient(ChatClient):
         from openai import OpenAI
 
         self.client = OpenAI(base_url=os.environ["COURSE_API_BASE_URL"], api_key=os.environ["COURSE_API_KEY"],
-                             timeout=300, max_retries=3)
+                             timeout=300, max_retries=0)
 
     def _call(self, messages):
         r = self.client.chat.completions.create(model=self.model, messages=messages, max_completion_tokens=self.max_tokens)
@@ -134,7 +168,7 @@ class AnthropicCompatClient(ChatClient):
         import anthropic
 
         self.client = anthropic.Anthropic(base_url=os.environ["COURSE_API_BASE_URL"],
-                                          api_key=os.environ["COURSE_API_KEY"], max_retries=3)
+                                          api_key=os.environ["COURSE_API_KEY"], max_retries=0, timeout=300)
 
     def _call(self, messages):
         system = "\n\n".join(m["content"] for m in messages if m["role"] == "system")

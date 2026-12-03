@@ -133,3 +133,32 @@ def test_chat_baseline_runs_and_parses():
     assert res.summary["operator_errors"] == 0 and res.summary["rejected_bids"] == 0
     assert op.stats.fallbacks == 0 and abs(res.summary["net_profit"]) > 0
     assert parse_schedule("blah [1, 2] then " + str([0] * 24)) == [0.0] * 24
+
+
+def test_rate_limit_errors_are_retried(monkeypatch):
+    import gridbid.llm.client as cl
+
+    monkeypatch.setattr(cl.time, "sleep", lambda s: None)
+
+    class Busy(Exception):
+        status_code = 429
+
+    class Flaky(MockClient):
+        fails = 2
+
+        def _call(self, messages):
+            if self.fails:
+                self.fails -= 1
+                raise Busy("too many concurrent requests")
+            return super()._call(messages)
+
+    c = Flaky(lambda m: '{"submit": {"default": null}}')
+    assert c.complete([{"role": "user", "content": "hi"}]).text.startswith("{")
+    assert c.retries == 2
+
+    class Broken(MockClient):
+        def _call(self, messages):
+            raise ValueError("bad request")  # not retryable
+
+    with pytest.raises(ValueError):
+        Broken(lambda m: "").complete([{"role": "user", "content": "hi"}])

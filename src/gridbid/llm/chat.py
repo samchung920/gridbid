@@ -60,7 +60,7 @@ class ChatBaselineOperator(Operator):
     def usage(self) -> dict:
         s = self.stats
         return {k: getattr(s, k) for k in ("calls", "input_tokens", "output_tokens", "cost_usd", "seconds",
-                                           "invalid_replies", "fallbacks")}
+                                           "invalid_replies", "fallbacks", "api_errors")}
 
     def rt_bids(self, obs):
         s, c = obs.spec, self.clock
@@ -81,6 +81,7 @@ class ChatBaselineOperator(Operator):
             except SpendCapExceeded:
                 raise
             except Exception as exc:
+                self.stats.api_errors += 1
                 log["error"] = f"{type(exc).__name__}: {exc}"
                 break
             st = self.stats

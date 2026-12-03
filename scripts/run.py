@@ -49,8 +49,15 @@ def main():
     ap.add_argument("--no-dam", action="store_true")
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--overwrite", action="store_true")
+    ap.add_argument("--redo-errors", action="store_true", help="re-run finished runs that had API errors")
     args = ap.parse_args()
     load_env()
+    import fcntl  # one experiment process at a time: the course API allows 8 concurrent requests
+    lock = open(ROOT / "results" / ".run.lock", "w")
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        sys.exit("another scripts/run.py is running (results/.run.lock); wait for it to finish")
 
     ops = []
     for o in args.operators:
@@ -89,8 +96,16 @@ def main():
 
     def go(job):
         spec, kind, m, wname, a, b, r, hourly = job
+        redo = args.overwrite
+        if args.redo_errors and kind in LLM_LEVELS:
+            from gridbid.experiments import RUNS, run_id
+            f = RUNS / args.tag / run_id(kind, m, wname, r, hourly and kind in LLM_LEVELS, spec.name) / "summary.json"
+            if f.exists():
+                import json
+                s = json.loads(f.read_text())
+                redo = s.get("usage_api_errors", s.get("usage_fallbacks", 0)) > 0
         return run_one(prices, spec, kind, m, wname, a, b, r, args.tag, hourly=hourly and kind in LLM_LEVELS,
-                       dam=not args.no_dam, overwrite=args.overwrite)
+                       dam=not args.no_dam, overwrite=redo)
 
     # baselines first (fast, sequential), then LLM runs in parallel threads
     llm_jobs = [j for j in jobs if j[1] in LLM_LEVELS]
@@ -103,7 +118,7 @@ def main():
             try:
                 s = f.result()
                 print(f"  {s['run_id']}: ${s['net_profit']:,.0f}  api ${s.get('usage_cost_usd', 0):.4f}  "
-                      f"fallbacks {s.get('usage_fallbacks')}  [{time.time() - t0:.0f}s, total spent ${spent_so_far():.4f}]",
+                      f"fallbacks {s.get('usage_fallbacks')}  api_errors {s.get('usage_api_errors')}  [{time.time() - t0:.0f}s, total spent ${spent_so_far():.4f}]",
                       flush=True)
             except SpendCapExceeded as exc:
                 if not stop:

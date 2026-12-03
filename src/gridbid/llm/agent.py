@@ -152,7 +152,10 @@ def system_prompt(spec, level: int) -> str:
         if level >= 4:
             lines += ["", "SUGGESTED WORKFLOW: backtest a few candidate strategies and settings, compare them with each other "
                       "and with perfect foresight, look at today's prices and forecast for anything unusual, then submit the "
-                      "strategy you expect to do best tomorrow, overriding individual hours only where you have a reason."]
+                      "strategy you expect to do best tomorrow, overriding individual hours only where you have a reason. "
+                      'Example submit: {"submit": {"strategy": "optimizer", "params": {"use_dam": false, "margin": 5}}, '
+                      '"overrides": {}, "note": "best 7-day backtest; skipping DAM because ..."}. '
+                      "You may still submit your own curves instead if no strategy fits."]
         tool_section = "\n".join(lines)
     else:
         tool_section = "\nNo tools are available: submit directly."
@@ -209,6 +212,7 @@ class Stats:
     tool_errors: int = 0
     invalid_replies: int = 0
     fallbacks: int = 0  # decisions that ended with no valid submit
+    api_errors: int = 0  # calls that failed after all retries (run should be re-done)
     optimizer_submits: int = 0
     override_hours: int = 0
     optimizer_hours: int = 0
@@ -236,7 +240,7 @@ class LLMOperator(Operator):
     def usage(self) -> dict:
         s = self.stats
         out = {k: getattr(s, k) for k in ("calls", "input_tokens", "output_tokens", "cost_usd", "seconds",
-                                           "tool_calls", "tool_errors", "invalid_replies", "fallbacks",
+                                           "tool_calls", "tool_errors", "invalid_replies", "fallbacks", "api_errors",
                                            "optimizer_submits", "override_hours", "optimizer_hours",
                                            "strategy_submits")}
         out["override_rate"] = s.override_hours / s.optimizer_hours if s.optimizer_hours else None
@@ -504,7 +508,8 @@ class LLMOperator(Operator):
                 comp = self.client.complete(messages)
             except SpendCapExceeded:
                 raise
-            except Exception as exc:  # API failure: no bids this decision
+            except Exception as exc:  # API failure after retries: no bids this decision
+                self.stats.api_errors += 1
                 log["messages"].append({"error": f"{type(exc).__name__}: {exc}"})
                 break
             st = self.stats
@@ -522,6 +527,8 @@ class LLMOperator(Operator):
                 if "submit" in msg:
                     sub = msg["submit"]
                     if isinstance(sub, dict) and "strategy" in sub:
+                        if not isinstance(sub["strategy"], str):
+                            raise BidError('"strategy" must be "optimizer" or "threshold"')
                         if self.level < 4:
                             raise BidError("strategy submits are not available")
                         op = make_strategy(sub["strategy"], sub.get("params"))
@@ -561,6 +568,8 @@ class LLMOperator(Operator):
                     break
                 if "tool" in msg:
                     name = msg["tool"]
+                    if not isinstance(name, str):
+                        raise ValueError('"tool" must be a tool name string, e.g. {"tool": "forecast", "args": {}}')
                     st.tool_calls += 1
                     st.by_tool[name] = st.by_tool.get(name, 0) + 1
                     try:
