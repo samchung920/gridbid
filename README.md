@@ -7,8 +7,9 @@ GridBid replays ERCOT day-ahead and real-time settlement point prices and lets a
 bid curves, cleared and settled like a price-taking merchant battery. Every operator plays the
 same market under the same physics and the same as-of data access, so results are comparable.
 
-**Status:** work in progress. Simulator, data pipeline, and baseline operators run; LLM
-operators and live paper trading are being built. See [`docs/plan.md`](docs/plan.md).
+**Status:** simulator, data pipeline, baselines, LLM operator ladder (L0–L3), experiment
+runner, leaderboard and live paper trading all run; 48 tests pass. LLM results need course API
+credentials. See [`docs/runbook.md`](docs/runbook.md) for every command.
 
 ## Docs
 
@@ -16,6 +17,8 @@ operators and live paper trading are being built. See [`docs/plan.md`](docs/plan
 - [`docs/design.md`](docs/design.md): market rules, battery physics, decision clock, leakage rules
 - [`docs/related_work.md`](docs/related_work.md): closest tools and papers, and the gap
 - [`docs/plan.md`](docs/plan.md): schedule, smoke test, decisions log
+- [`docs/runbook.md`](docs/runbook.md): exact commands for pilot, dev, test weeks, full year, sizes, live
+- [`docs/model_budget.md`](docs/model_budget.md): models to test and API budget
 - [`AI_USE_LOG.md`](AI_USE_LOG.md): running log for the AI-use note
 
 ## Quick start

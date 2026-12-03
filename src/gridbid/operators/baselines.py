@@ -116,6 +116,7 @@ def curves_from_plan(plan_mw: np.ndarray, forecast: np.ndarray, spec, hours: lis
     for q, h in zip(plan_mw, hours):
         q = float(np.clip(q, -P, P))
         sell, buy = [], []
+        q = float(np.trunc(q * 10) / 10)  # 0.1 MW resolution (shorter prompts, still <= P)
         if q > 1e-3:
             sell.append(Segment(round(be_sell, 2), q))
             if P - q > 1e-3:

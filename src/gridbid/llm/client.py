@@ -1,0 +1,172 @@
+"""Chat clients for the course model API, with token/cost accounting and a hard spend cap.
+
+The course routes OpenAI, Anthropic, and Google models through one proxy with one key.
+Configure it in `.env` (see `.env.example`):
+
+  COURSE_API_BASE_URL, COURSE_API_KEY, COURSE_MODELS, SPEND_CAP_USD
+  COURSE_API_STYLE = openai (default) | anthropic
+
+Every call is appended to results/spend/spend.jsonl. The cap applies to the total in that
+file, so it holds across runs and processes; delete or rotate the file to reset it.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import threading
+import time
+from dataclasses import dataclass
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parents[3]
+SPEND_FILE = ROOT / "results" / "spend" / "spend.jsonl"
+_LOCK = threading.Lock()
+
+
+def load_env():
+    try:
+        from dotenv import load_dotenv
+
+        load_dotenv(ROOT / ".env")
+    except ImportError:
+        pass
+
+
+class SpendCapExceeded(RuntimeError):
+    pass
+
+
+@dataclass
+class Price:
+    name: str
+    input_per_m: float
+    output_per_m: float
+
+
+def price_for(model_id: str) -> Price:
+    cfg = yaml.safe_load((ROOT / "configs" / "models.yaml").read_text())
+    mid = model_id.lower()
+    for m in cfg["models"]:
+        if all(s in mid for s in m["match"]):
+            return Price(m["name"], m["in"], m["out"])
+    d = cfg["default"]
+    return Price(d["name"], d["in"], d["out"])
+
+
+def spent_so_far() -> float:
+    if not SPEND_FILE.exists():
+        return 0.0
+    total = 0.0
+    for line in SPEND_FILE.read_text().splitlines():
+        try:
+            total += json.loads(line)["cost_usd"]
+        except Exception:
+            pass
+    return total
+
+
+@dataclass
+class Completion:
+    text: str
+    input_tokens: int
+    output_tokens: int
+    cost_usd: float
+    seconds: float
+
+
+class ChatClient:
+    """Base: subclasses implement `_call(messages, max_tokens) -> (text, in_tok, out_tok)`."""
+
+    def __init__(self, model: str, max_tokens: int = 4000, tag: str = ""):
+        self.model = model
+        self.max_tokens = max_tokens
+        self.price = price_for(model)
+        self.tag = tag
+        load_env()
+        self.cap = float(os.environ.get("SPEND_CAP_USD", "1.0"))
+
+    def complete(self, messages: list[dict]) -> Completion:
+        with _LOCK:
+            already = spent_so_far()
+        if already >= self.cap:
+            raise SpendCapExceeded(f"spent ${already:.4f} >= cap ${self.cap:.2f}")
+        t = time.time()
+        text, tin, tout = self._call(messages)
+        cost = tin / 1e6 * self.price.input_per_m + tout / 1e6 * self.price.output_per_m
+        rec = {"time": time.time(), "model": self.model, "tag": self.tag, "input_tokens": tin,
+               "output_tokens": tout, "cost_usd": cost, "seconds": time.time() - t}
+        if cost > 0:
+            with _LOCK:
+                SPEND_FILE.parent.mkdir(parents=True, exist_ok=True)
+                with SPEND_FILE.open("a") as f:
+                    f.write(json.dumps(rec) + "\n")
+        return Completion(text, tin, tout, cost, time.time() - t)
+
+    def _call(self, messages):  # pragma: no cover - abstract
+        raise NotImplementedError
+
+
+class OpenAICompatClient(ChatClient):
+    """Chat Completions API (what most multi-provider proxies expose)."""
+
+    def __init__(self, model: str, **kw):
+        super().__init__(model, **kw)
+        from openai import OpenAI
+
+        self.client = OpenAI(base_url=os.environ["COURSE_API_BASE_URL"], api_key=os.environ["COURSE_API_KEY"],
+                             timeout=300, max_retries=3)
+
+    def _call(self, messages):
+        r = self.client.chat.completions.create(model=self.model, messages=messages, max_completion_tokens=self.max_tokens)
+        u = r.usage
+        text = r.choices[0].message.content or ""
+        return text, int(getattr(u, "prompt_tokens", 0) or 0), int(getattr(u, "completion_tokens", 0) or 0)
+
+
+class AnthropicCompatClient(ChatClient):
+    """Anthropic Messages API, in case the proxy exposes that style."""
+
+    def __init__(self, model: str, **kw):
+        super().__init__(model, **kw)
+        import anthropic
+
+        self.client = anthropic.Anthropic(base_url=os.environ["COURSE_API_BASE_URL"],
+                                          api_key=os.environ["COURSE_API_KEY"], max_retries=3)
+
+    def _call(self, messages):
+        system = "\n\n".join(m["content"] for m in messages if m["role"] == "system")
+        msgs = [m for m in messages if m["role"] != "system"]
+        r = self.client.messages.create(model=self.model, max_tokens=self.max_tokens, system=system,
+                                        messages=msgs)
+        if r.stop_reason == "refusal":
+            raise RuntimeError("model refused")
+        text = "".join(b.text for b in r.content if getattr(b, "type", "") == "text")
+        return text, r.usage.input_tokens, r.usage.output_tokens
+
+
+class MockClient(ChatClient):
+    """Deterministic stand-in for tests: `policy(messages) -> reply text`."""
+
+    def __init__(self, policy, model: str = "mock", **kw):
+        super().__init__(model, **kw)
+        self.policy = policy
+        self.calls = 0
+
+    def _call(self, messages):
+        self.calls += 1
+        text = self.policy(messages)
+        tin = sum(len(m["content"]) for m in messages) // 4
+        return text, tin, len(text) // 4
+
+
+def make_client(model: str, **kw) -> ChatClient:
+    load_env()
+    if model.startswith("mock"):
+        raise ValueError("use MockClient directly for mock models")
+    style = os.environ.get("COURSE_API_STYLE", "openai").lower()
+    if not os.environ.get("COURSE_API_BASE_URL") or not os.environ.get("COURSE_API_KEY"):
+        raise RuntimeError("COURSE_API_BASE_URL / COURSE_API_KEY not set (see .env.example)")
+    return (AnthropicCompatClient if style == "anthropic" else OpenAICompatClient)(model, **kw)

@@ -85,7 +85,7 @@ class DataView:
     def rt_prices(self, lookback: pd.Timedelta = pd.Timedelta(days=7)) -> pd.Series:
         """15-minute RT prices already published, most recent `lookback`."""
         s = self._p["rt_price"].iloc[: self._rt_n]
-        return s[s.index >= self.now - lookback - pd.Timedelta(hours=1)].copy()
+        return s[s.index >= self.now - lookback - pd.Timedelta(hours=1)].dropna().copy()
 
     def dam_prices(self, lookback: pd.Timedelta = pd.Timedelta(days=7)) -> pd.Series:
         """Hourly DAM prices already published (may include tomorrow after 14:00)."""
@@ -93,7 +93,8 @@ class DataView:
         return s[s.index >= self.now - lookback].copy()
 
     def last_rt_price(self) -> float | None:
-        return float(self._p["rt_price"].iloc[self._rt_n - 1]) if self._rt_n else None
+        s = self._p["rt_price"].iloc[max(0, self._rt_n - 8): self._rt_n].dropna()
+        return float(s.iloc[-1]) if len(s) else None
 
 
 @dataclass
@@ -181,7 +182,9 @@ class Simulator:
         ev.sort(key=lambda e: (e[0], e[1]))
         return ev
 
-    def run(self, op: Operator, progress: bool = False) -> RunResult:
+    def run(self, op: Operator, progress: bool = False, until: pd.Timestamp | None = None) -> RunResult:
+        """Run the operator. Intervals are simulated up to the first missing RT price (live
+        mode); decision events up to `until` still fire after that."""
         spec = self.spec
         battery = Battery(spec)
         p = self.window
@@ -201,7 +204,7 @@ class Simulator:
         hour_start = p["hour_start"].to_numpy()
         local_dates = p["local_date"].to_numpy()
         current_day = None
-        dam_hour_price = p.groupby("hour_start")["dam_price"].first()
+        dam_hour_price = self.store.dam["dam_price"].dropna()  # includes hours with no RT price yet
         t_wall = time.time()
 
         def visible_awards(now):
@@ -263,7 +266,9 @@ class Simulator:
                 "bids": {str(h): c.to_dict() for h, c in accepted.items()},
             })
 
-        for i in range(len(p)):
+        missing = np.flatnonzero(np.isnan(rt))
+        n_real = int(missing[0]) if len(missing) else len(p)
+        for i in range(n_real):
             t = idx[i]
             while ei < len(events) and events[ei][0] <= t:
                 fire(events[ei])
@@ -289,6 +294,9 @@ class Simulator:
             pnl += net
             rows.append((t, price, float(damp[i]), award, requested, r.charge_mw, r.discharge_mw,
                          r.soc_start, r.soc_end, r.curtailed_mw, rev_da, rev_rt, wear, net))
+        while until is not None and ei < len(events) and events[ei][0] <= until:
+            fire(events[ei])
+            ei += 1
         ledger = pd.DataFrame(rows, columns=[
             "interval_start", "rt_price", "dam_price", "dam_award_mw", "requested_mw", "charge_mw",
             "discharge_mw", "soc_start", "soc_end", "curtailed_mw", "rev_dam", "rev_rt", "wear_cost", "net",

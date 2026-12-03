@@ -40,3 +40,9 @@
 - 2026-12-02: Two oracles reported. On 2025-07-01..07 the two-settlement oracle earned
   2.6× the RT-only oracle, because perfect foresight of the DAM/RT spread is very valuable;
   the RT-only oracle is the physical-arbitrage bound.
+- 2026-12-02: DAM deliverability band widened to E / charge_eff (215 MWh for the default
+  battery) in both the LP and the simulator; rolling optimizer's DAM trims fell from 482 to 193.
+- 2026-12-02: LLM ladder fixed at four rungs (L0 direct, L1 data tools, L2 forecast tool, L3
+  optimizer tool); plain-JSON action protocol so any course model can play.
+- 2026-12-02: Live paper trading started for delivery from 2026-12-03 with the free baselines;
+  LLM operators join once credentials are in `.env`.

@@ -19,3 +19,10 @@ results/runs/**/ledger.parquet
 results/fetch_log.txt
 
 .DS_Store
+
+# Live trading: price cache and scratch runs
+results/live/_prices/
+results/live/test_*/
+results/live_loop.log
+results/runs/mock/
+results/leaderboard/mock/
