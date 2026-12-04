@@ -1,0 +1,277 @@
+"""Summary figures for the 2025 test weeks (tag main) and battery sizes (tag sizes).
+
+  uv run python scripts/figures.py        # writes results/figures/*.png
+
+Metric: net profit as % of the RT-only perfect-foresight profit, per week, averaged over
+repeats, then averaged over weeks (same as the leaderboard's pct_rt_oracle).
+"Normal weeks" excludes the two weeks with real-time price spikes (Jan and May 2025); this
+split was chosen after seeing the results and is labeled as such.
+"""
+
+from __future__ import annotations
+
+import glob
+import json
+from pathlib import Path
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import matplotlib.ticker
+import numpy as np
+import pandas as pd
+from matplotlib.colors import LinearSegmentedColormap
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "results" / "figures"
+SPIKE_WEEKS = ["01", "05"]
+MONTH = {"01": "Jan*", "02": "Feb", "04": "Apr", "05": "May*", "07": "Jul", "08": "Aug", "10": "Oct", "11": "Nov"}
+
+# reference palette (dataviz skill): categorical slots 1-3, ink, chrome
+BLUE, ORANGE, AQUA, RED = "#257de0", "#f47230", "#00b894", "#ec4647"
+INK, INK2, GRID, AXIS = "#191919", "#666666", "#e7e7e7", "#c2c2c2"
+MODEL_COLOR = {"luna": BLUE, "haiku": ORANGE, "sol": AQUA}
+MODEL_NAME = {"luna": "gpt-6-luna (cheap)", "haiku": "claude-haiku-5.5 (cheap)", "sol": "gpt-6.2-sol (frontier)"}
+SHORT = {"gpt-6-luna": "luna", "claude-haiku-5.5": "haiku", "gpt-6.2-sol": "sol", "claude-sonnet-5.5": "sonnet"}
+BASE_LABEL = {"opt": "Rolling optimizer (DAM+RT)", "opt_rt": "Rolling optimizer (RT only)",
+              "select": "Backtest selector (no LLM)", "rule": "Threshold rule"}
+LEVEL_LABEL = {"llm0": "L0", "llm1": "L1", "llm2": "L2", "llm3": "L3", "llm4": "L4", "chat": "Chat"}
+
+plt.rcParams.update({
+    "font.family": "sans-serif", "font.size": 10, "text.color": INK, "axes.labelcolor": INK2,
+    "xtick.color": INK2, "ytick.color": INK2, "axes.edgecolor": AXIS, "axes.spines.top": False,
+    "axes.spines.right": False, "axes.grid": False, "figure.dpi": 150, "savefig.dpi": 200,
+    "savefig.bbox": "tight", "figure.facecolor": "white", "axes.facecolor": "white",
+})
+
+
+def load(tag: str) -> pd.DataFrame:
+    rows = []
+    for f in glob.glob(str(ROOT / "results" / "runs" / tag / "*" / "summary.json")):
+        s = json.load(open(f))
+        days = s.get("days") or 1
+        cost = s.get("usage_list_cost_usd", s.get("usage_cost_usd", 0.0)) or 0.0
+        rows.append(dict(kind=s["kind"], model=SHORT.get(s.get("model") or "", ""), window=s["window"],
+                         rep=s.get("rep", 0), net=s["net_profit"], battery=s.get("battery"),
+                         cost_day=cost / days, hours=s["energy_mwh"] / s["power_mw"],
+                         per_kw_year=s.get("profit_per_kw_year")))
+    return pd.DataFrame(rows)
+
+
+def op_name(kind: str, model: str) -> str:
+    if kind in BASE_LABEL:
+        return BASE_LABEL[kind]
+    if kind in LEVEL_LABEL and model:
+        return f"{LEVEL_LABEL[kind]} · {model}"
+    return kind
+
+
+def weekly_pct(df: pd.DataFrame) -> pd.DataFrame:
+    """% of RT oracle per (operator, week), averaged over repeats; plus per-rep values."""
+    df = df.copy()
+    df["week"] = df.window.str[-2:]
+    oracle = df[df.kind == "oracle_rt"].groupby("week").net.mean()
+    df["pct"] = 100 * df.net / df.week.map(oracle)
+    df["op"] = [op_name(k, m) for k, m in zip(df.kind, df.model)]
+    return df
+
+
+def style_axis(ax, xgrid=False, ygrid=True):
+    ax.tick_params(length=0)
+    if ygrid:
+        ax.yaxis.grid(True, color=GRID, lw=0.8)
+    if xgrid:
+        ax.xaxis.grid(True, color=GRID, lw=0.8)
+    ax.set_axisbelow(True)
+
+
+def fig_headline(d: pd.DataFrame):
+    ops = ["Rolling optimizer (DAM+RT)", "L3 · luna", "L4 · sol", "L4 · luna", "L3 · haiku", "L3 · sol",
+           "L4 · haiku", "Backtest selector (no LLM)", "L0 · sol", "L0 · luna", "Chat · sol", "Chat · luna",
+           "Rolling optimizer (RT only)", "Threshold rule"]
+    w = d[d.op.isin(ops)].groupby(["op", "week"]).pct.mean().unstack()
+    normal = w.drop(columns=SPIKE_WEEKS).mean(axis=1)
+    allw = w.mean(axis=1)
+    order = normal.sort_values().index
+    y = np.arange(len(order))
+    fig, ax = plt.subplots(figsize=(8, 6.2))
+    h = 0.38
+    ax.barh(y + h / 2, normal[order], h - 0.04, color=BLUE, label="6 normal weeks")
+    ax.barh(y - h / 2, allw[order], h - 0.04, color=ORANGE, label="All 8 weeks (incl. 2 spike weeks)")
+    for yi, v in zip(y, normal[order]):
+        ax.text(v + 1.5, yi + h / 2, f"{v:.0f}", va="center", fontsize=8, color=INK)
+    for yi, v in zip(y, allw[order]):
+        ax.text(max(v, 0) + 1.5, yi - h / 2, f"{v:.0f}", va="center", fontsize=8, color=INK2)
+    ax.set_yticks(y, order)
+    ax.axvline(0, color=AXIS, lw=1)
+    ax.set_xlim(0, 105)
+    ax.set_xlabel("Net profit, % of perfect-foresight real-time profit (mean over weeks)")
+    style_axis(ax, xgrid=True, ygrid=False)
+    ax.legend(loc="lower right", frameon=False)
+    ax.set_title("With the optimizer as a tool, LLM agents come close to the optimizer;\n"
+                 "plain chat and real-time-only trading stay near 55–60%", loc="left", fontsize=11, color=INK)
+    fig.text(0.0, -0.02, "2025 test weeks, HB_WEST, 100 MW / 200 MWh. LLM rows: L0 = no tools, L3 = optimizer tool, "
+             "L4 = strategy + backtest tools.\nCheap models 3 repeats; Sol L3/L4 3 repeats, Sol L0 1 repeat. "
+             "Normal/spike split chosen after seeing results.", fontsize=7.5, color=INK2)
+    fig.savefig(OUT / "1_headline.png")
+    plt.close(fig)
+
+
+def fig_ladder(d: pd.DataFrame):
+    nd = d[~d.week.isin(SPIKE_WEEKS)]
+    opt = nd[nd.kind == "opt"].groupby("week").pct.mean().mean()
+    chat_sol = nd[(nd.kind == "chat") & (nd.model == "sol")].groupby("week").pct.mean().mean()
+    levels = ["llm0", "llm1", "llm2", "llm3", "llm4"]
+    fig, ax = plt.subplots(figsize=(7, 4.6))
+    ax.axhline(opt, color=INK2, lw=1, ls="--")
+    ax.text(-0.25, opt + 0.8, "Optimizer, no LLM", va="bottom", fontsize=8, color=INK2)
+    ax.axhline(chat_sol, color=INK2, lw=1, ls=":")
+    ax.text(-0.25, chat_sol + 0.8, "Chat baseline (Sol), no tools", va="bottom", fontsize=8, color=INK2)
+    for m in ["luna", "haiku", "sol"]:
+        means, lo, hi = [], [], []
+        for lv in levels:
+            sub = nd[(nd.kind == lv) & (nd.model == m)]
+            per_rep = sub.groupby("rep").pct.mean()  # normal-week mean for each repeat
+            means.append(sub.groupby("week").pct.mean().mean())
+            lo.append(per_rep.min() if len(per_rep) > 1 else np.nan)
+            hi.append(per_rep.max() if len(per_rep) > 1 else np.nan)
+        x = np.arange(len(levels)) + {"luna": -0.08, "haiku": 0, "sol": 0.08}[m]
+        c = MODEL_COLOR[m]
+        ax.vlines(x, lo, hi, color=c, lw=1.2, alpha=0.6)
+        ax.plot(x, means, color=c, lw=2, marker="o", ms=6, mec="white", mew=1.5, label=MODEL_NAME[m])
+    ax.set_xticks(range(5), ["L0\nno tools", "L1\n+data", "L2\n+forecast", "L3\n+optimizer", "L4\n+backtest"])
+    ax.set_ylabel("% of perfect-foresight RT profit")
+    ax.set_ylim(50, 100)
+    style_axis(ax)
+    ax.legend(loc="lower right", frameon=False, fontsize=8.5)
+    ax.set_title("Tools lift the weaker model most; with the optimizer, a cheap model\nmatches the frontier model "
+                 "(6 normal weeks)", loc="left", fontsize=11)
+    fig.text(0.0, -0.04, "Dots: mean over weeks and repeats. Whiskers: range of the 3 repeats (Sol L0–L2 had 1 repeat).",
+             fontsize=7.5, color=INK2)
+    fig.savefig(OUT / "2_tool_ladder.png")
+    plt.close(fig)
+
+
+def fig_weeks(d: pd.DataFrame):
+    ops = ["Rolling optimizer (DAM+RT)", "Rolling optimizer (RT only)", "Backtest selector (no LLM)", "Chat · sol",
+           "L3 · luna", "L3 · haiku", "L3 · sol", "L4 · sol"]
+    w = d[d.op.isin(ops)].groupby(["op", "week"]).pct.mean().unstack().reindex(ops)
+    cmap = LinearSegmentedColormap.from_list("div", [RED, "#efefef", BLUE])
+    fig, ax = plt.subplots(figsize=(8, 4.2))
+    ax.imshow(w.clip(-100, 100).values, cmap=cmap, vmin=-100, vmax=100, aspect="auto")
+    for i in range(w.shape[0]):
+        for j in range(w.shape[1]):
+            v = w.values[i, j]
+            ax.text(j, i, f"{v:.0f}", ha="center", va="center", fontsize=8.5,
+                    color="white" if abs(v) > 70 else INK)
+    ax.set_xticks(range(w.shape[1]), [MONTH[c] for c in w.columns])
+    ax.set_yticks(range(w.shape[0]), w.index)
+    ax.tick_params(length=0)
+    for s in ax.spines.values():
+        s.set_visible(False)
+    ax.set_xticks(np.arange(-.5, w.shape[1]), minor=True)
+    ax.set_yticks(np.arange(-.5, w.shape[0]), minor=True)
+    ax.grid(which="minor", color="white", lw=2)
+    ax.tick_params(which="minor", length=0)
+    ax.set_title("Two spike weeks (*) decide the averages: selling day-ahead before a real-time\n"
+                 "spike loses money, and real-time-only strategies come out ahead", loc="left", fontsize=11)
+    fig.text(0.0, -0.03, "Cells: net profit as % of perfect-foresight RT profit that week (mean over repeats). "
+             "Red = loss, blue = gain; color clipped at ±100%.", fontsize=7.5, color=INK2)
+    fig.savefig(OUT / "3_by_week.png")
+    plt.close(fig)
+
+
+# label offsets (points) where labels would collide
+OFFSETS = {("luna", "llm2"): (-4, -13), ("haiku", "llm2"): (3, 6),
+           ("sol", "llm2"): (6, 4), ("sol", "llm3"): (6, -11)}
+
+
+def fig_cost(d: pd.DataFrame):
+    nd = d[~d.week.isin(SPIKE_WEEKS) & d.model.isin(["luna", "haiku", "sol"])]
+    g = nd.groupby(["model", "kind"]).agg(cost=("cost_day", "mean")).join(
+        nd.groupby(["model", "kind", "week"]).pct.mean().groupby(["model", "kind"]).mean().rename("pct"))
+    opt = d[(d.kind == "opt") & ~d.week.isin(SPIKE_WEEKS)].groupby("week").pct.mean().mean()
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(8.5, 4.6), sharey=True, gridspec_kw={"width_ratios": [1.6, 1]})
+    for ax, models in ((a1, ["luna", "haiku"]), (a2, ["sol"])):
+        ax.axhline(opt, color=INK2, lw=1, ls="--")
+        for m in models:
+            sub = g.loc[m]
+            ax.scatter(sub.cost * 100, sub.pct, s=60, color=MODEL_COLOR[m], edgecolor="white", lw=1.5,
+                       label=MODEL_NAME[m], zorder=3)
+            for k, r in sub.iterrows():
+                ax.annotate(LEVEL_LABEL[k], (r.cost * 100, r.pct), xytext=OFFSETS.get((m, k), (5, 3)),
+                            textcoords="offset points", fontsize=8, color=INK)
+        style_axis(ax, xgrid=True)
+    a1.text(0.205, opt + 0.8, "Optimizer, no LLM ($0)", fontsize=8, color=INK2, va="bottom")
+    a1.set_xlim(0.2, 0.7)
+    a1.set_title("Cheap models", loc="left", fontsize=9.5, color=INK2)
+    a2.set_xscale("log")
+    a2.xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:g}"))
+    a2.set_xlim(0.8, 30)
+    a2.set_title("Frontier model", loc="left", fontsize=9.5, color=INK2)
+    a1.set_ylim(45, 100)
+    a1.set_ylabel("% of perfect-foresight RT profit")
+    fig.supxlabel("API cost per simulated day, cents (list price; right panel log scale)",
+                  fontsize=9, color=INK2, y=0.02)
+    h1, l1 = a1.get_legend_handles_labels()
+    h2, l2 = a2.get_legend_handles_labels()
+    a2.legend(h1 + h2, l1 + l2, loc="lower right", frameon=False, fontsize=8.5)
+    ratio = g.loc[("sol", "llm3"), "cost"] / g.loc[("luna", "llm3"), "cost"]
+    fig.suptitle(f"The best agent is among the cheapest: L3 with gpt-6-luna costs about "
+                 f"${g.loc[('luna', 'llm3'), 'cost']:.3f}/day;\n"
+                 f"the frontier model at L3 costs ~{ratio:.0f}× more without doing better (6 normal weeks)",
+                 x=0.06, ha="left", fontsize=11, y=1.03)
+    fig.text(0.06, -0.06, "For scale: perfect foresight earns about $4,000/day for this battery, so API cost is "
+             "under 0.01% of profit for every configuration. Billed cost with caching is lower (Sol ~50%).",
+             fontsize=7.5, color=INK2)
+    fig.savefig(OUT / "4_cost_vs_profit.png")
+    plt.close(fig)
+
+
+def fig_sizes():
+    s = load("sizes")
+    if s.empty:
+        return
+    kinds = [("oracle_rt", "Perfect foresight (RT only)", INK2), ("opt", "Rolling optimizer (DAM+RT)", BLUE),
+             ("rule", "Threshold rule", ORANGE)]
+    fig, ax = plt.subplots(figsize=(6, 4.2))
+    for k, lbl, c in kinds:
+        r = s[s.kind == k].sort_values("hours")
+        ax.plot(r.hours, r.per_kw_year, color=c, lw=2, marker="o", ms=6, mec="white", mew=1.5,
+                ls="--" if k == "oracle_rt" else "-")
+        ax.annotate(f"{lbl}", (r.hours.iloc[-1], r.per_kw_year.iloc[-1]), xytext=(6, 0), textcoords="offset points",
+                    va="center", fontsize=8, color=INK)
+        for x, y in zip(r.hours, r.per_kw_year):
+            ax.annotate(f"${y:.0f}", (x, y), xytext=(0, 7), textcoords="offset points", ha="center", fontsize=7.5,
+                        color=INK2)
+    ax.set_xticks([1, 2, 4], ["1 h", "2 h", "4 h"])
+    ax.set_xlim(0.7, 6.4)
+    ax.set_ylim(0, None)
+    ax.set_xlabel("Battery duration (100 MW)")
+    ax.set_ylabel("Net profit, $/kW-year")
+    style_axis(ax)
+    ax.set_title("Longer batteries earn more per kW, and the optimizer\ncaptures a larger share (full year 2025)",
+                 loc="left", fontsize=11)
+    fig.savefig(OUT / "5_battery_size.png")
+    plt.close(fig)
+
+
+def main():
+    OUT.mkdir(parents=True, exist_ok=True)
+    d = weekly_pct(load("main"))
+    fig_headline(d)
+    fig_ladder(d)
+    fig_weeks(d)
+    fig_cost(d)
+    fig_sizes()
+    # numbers behind the figures
+    w = d.groupby(["op", "week"]).pct.mean().unstack()
+    t = pd.DataFrame({"normal_weeks": w.drop(columns=SPIKE_WEEKS).mean(axis=1), "all_weeks": w.mean(axis=1),
+                      "median_week": w.median(axis=1)}).round(1).sort_values("normal_weeks", ascending=False)
+    t.to_csv(OUT / "summary_table.csv")
+    print(t.to_string())
+
+
+if __name__ == "__main__":
+    main()
