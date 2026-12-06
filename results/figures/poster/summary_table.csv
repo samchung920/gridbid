@@ -1,0 +1,27 @@
+op,normal_weeks,all_weeks,median_week
+oracle,221.0,217.4,208.4
+oracle_rt,100.0,100.0,100.0
+Rolling optimizer (DAM+RT),91.0,68.8,82.9
+L3 · luna,88.6,73.9,81.2
+L4 · haiku,84.1,65.9,73.9
+L4 · sol,83.1,56.0,67.7
+L3 · haiku,79.7,66.0,75.5
+Backtest selector (no LLM),79.1,57.2,62.4
+L1 · haiku,79.0,64.7,71.1
+L0 · sol,78.1,58.9,61.9
+L2 · luna,77.7,61.0,73.9
+L2 · sol,77.6,51.4,61.7
+L3 · sol,77.5,58.4,62.4
+L2 · haiku,77.3,65.9,70.3
+L0 · haiku,76.1,63.2,69.8
+L4 · luna,76.0,61.5,69.9
+L0 · luna,72.2,50.1,59.6
+L1 · sol,72.1,49.4,59.2
+L1 · luna,68.5,50.1,52.3
+Chat · sol,59.4,58.4,64.6
+Chat · sonnet,56.2,54.8,61.0
+Rolling optimizer (RT only),55.5,55.5,57.7
+Chat · luna,53.1,50.2,59.3
+Chat · haiku,50.4,45.3,49.1
+Threshold rule,35.9,29.2,24.6
+idle,0.0,0.0,0.0

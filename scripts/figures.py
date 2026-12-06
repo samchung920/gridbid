@@ -23,8 +23,15 @@ import numpy as np
 import pandas as pd
 from matplotlib.colors import LinearSegmentedColormap
 
+import os
+
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "results" / "figures"
+POSTER = os.environ.get("POSTER") == "1"  # POSTER=1: larger text, no titles/footnotes
+OUT = ROOT / "results" / "figures" / ("poster" if POSTER else "")
+
+
+def fs(x: float) -> float:
+    return x * 1.45 if POSTER else x
 SPIKE_WEEKS = ["01", "05"]
 MONTH = {"01": "Jan*", "02": "Feb", "04": "Apr", "05": "May*", "07": "Jul", "08": "Aug", "10": "Oct", "11": "Nov"}
 
@@ -39,11 +46,16 @@ BASE_LABEL = {"opt": "Rolling optimizer (DAM+RT)", "opt_rt": "Rolling optimizer 
 LEVEL_LABEL = {"llm0": "L0", "llm1": "L1", "llm2": "L2", "llm3": "L3", "llm4": "L4", "chat": "Chat"}
 
 plt.rcParams.update({
-    "font.family": "sans-serif", "font.size": 10, "text.color": INK, "axes.labelcolor": INK2,
+    "font.family": "sans-serif", "font.size": 14.5 if POSTER else 10, "text.color": INK, "axes.labelcolor": INK2,
     "xtick.color": INK2, "ytick.color": INK2, "axes.edgecolor": AXIS, "axes.spines.top": False,
     "axes.spines.right": False, "axes.grid": False, "figure.dpi": 150, "savefig.dpi": 200,
-    "savefig.bbox": "tight", "figure.facecolor": "white", "axes.facecolor": "white",
+    "savefig.bbox": "tight", "svg.fonttype": "path", "figure.facecolor": "white", "axes.facecolor": "white",
 })
+
+
+def save(fig, name: str):
+    fig.savefig(OUT / f"{name}.png")
+    fig.savefig(OUT / f"{name}.svg")
 
 
 def load(tag: str) -> pd.DataFrame:
@@ -100,21 +112,23 @@ def fig_headline(d: pd.DataFrame):
     ax.barh(y + h / 2, normal[order], h - 0.04, color=BLUE, label="6 normal weeks")
     ax.barh(y - h / 2, allw[order], h - 0.04, color=ORANGE, label="All 8 weeks (incl. 2 spike weeks)")
     for yi, v in zip(y, normal[order]):
-        ax.text(v + 1.5, yi + h / 2, f"{v:.0f}", va="center", fontsize=8, color=INK)
+        ax.text(v + 1.5, yi + h / 2, f"{v:.0f}", va="center", fontsize=fs(8), color=INK)
     for yi, v in zip(y, allw[order]):
-        ax.text(max(v, 0) + 1.5, yi - h / 2, f"{v:.0f}", va="center", fontsize=8, color=INK2)
+        ax.text(max(v, 0) + 1.5, yi - h / 2, f"{v:.0f}", va="center", fontsize=fs(8), color=INK2)
     ax.set_yticks(y, order)
     ax.axvline(0, color=AXIS, lw=1)
     ax.set_xlim(0, 105)
     ax.set_xlabel("Net profit, % of perfect-foresight real-time profit (mean over weeks)")
     style_axis(ax, xgrid=True, ygrid=False)
-    ax.legend(loc="lower right", frameon=False)
-    ax.set_title("With the optimizer as a tool, LLM agents come close to the optimizer;\n"
-                 "plain chat and real-time-only trading stay near 55–60%", loc="left", fontsize=11, color=INK)
-    fig.text(0.0, -0.02, "2025 test weeks, HB_WEST, 100 MW / 200 MWh. LLM rows: L0 = no tools, L3 = optimizer tool, "
+    ax.legend(loc="lower left", bbox_to_anchor=(0, 1.0), ncol=2, frameon=False)
+    if not POSTER:
+        ax.set_title("With the optimizer as a tool, LLM agents come close to the optimizer;\n"
+                 "plain chat and real-time-only trading stay near 55–60%", loc="left", fontsize=fs(11), color=INK)
+    if not POSTER:
+        fig.text(0.0, -0.02, "2025 test weeks, HB_WEST, 100 MW / 200 MWh. LLM rows: L0 = no tools, L3 = optimizer tool, "
              "L4 = strategy + backtest tools.\nCheap models 3 repeats; Sol L3/L4 3 repeats, Sol L0 1 repeat. "
-             "Normal/spike split chosen after seeing results.", fontsize=7.5, color=INK2)
-    fig.savefig(OUT / "1_headline.png")
+             "Normal/spike split chosen after seeing results.", fontsize=fs(7.5), color=INK2)
+    save(fig, "1_headline")
     plt.close(fig)
 
 
@@ -125,9 +139,9 @@ def fig_ladder(d: pd.DataFrame):
     levels = ["llm0", "llm1", "llm2", "llm3", "llm4"]
     fig, ax = plt.subplots(figsize=(7, 4.6))
     ax.axhline(opt, color=INK2, lw=1, ls="--")
-    ax.text(-0.25, opt + 0.8, "Optimizer, no LLM", va="bottom", fontsize=8, color=INK2)
+    ax.text(-0.25, opt + 0.8, "Optimizer, no LLM", va="bottom", fontsize=fs(8), color=INK2)
     ax.axhline(chat_sol, color=INK2, lw=1, ls=":")
-    ax.text(-0.25, chat_sol + 0.8, "Chat baseline (Sol), no tools", va="bottom", fontsize=8, color=INK2)
+    ax.text(-0.25, chat_sol + 0.8, "Chat baseline (Sol), no tools", va="bottom", fontsize=fs(8), color=INK2)
     for m in ["luna", "haiku", "sol"]:
         means, lo, hi = [], [], []
         for lv in levels:
@@ -142,14 +156,16 @@ def fig_ladder(d: pd.DataFrame):
         ax.plot(x, means, color=c, lw=2, marker="o", ms=6, mec="white", mew=1.5, label=MODEL_NAME[m])
     ax.set_xticks(range(5), ["L0\nno tools", "L1\n+data", "L2\n+forecast", "L3\n+optimizer", "L4\n+backtest"])
     ax.set_ylabel("% of perfect-foresight RT profit")
-    ax.set_ylim(50, 100)
+    ax.set_ylim(40 if POSTER else 50, 100)
     style_axis(ax)
-    ax.legend(loc="lower right", frameon=False, fontsize=8.5)
-    ax.set_title("Tools lift the weaker model most; with the optimizer, a cheap model\nmatches the frontier model "
-                 "(6 normal weeks)", loc="left", fontsize=11)
-    fig.text(0.0, -0.04, "Dots: mean over weeks and repeats. Whiskers: range of the 3 repeats (Sol L0–L2 had 1 repeat).",
-             fontsize=7.5, color=INK2)
-    fig.savefig(OUT / "2_tool_ladder.png")
+    ax.legend(loc="lower right", frameon=False, fontsize=fs(8.5))
+    if not POSTER:
+        ax.set_title("Tools lift the weaker model most; with the optimizer, a cheap model\nmatches the frontier model "
+                 "(6 normal weeks)", loc="left", fontsize=fs(11))
+    if not POSTER:
+        fig.text(0.0, -0.04, "Dots: mean over weeks and repeats. Whiskers: range of the 3 repeats (Sol L0–L2 had 1 repeat).",
+             fontsize=fs(7.5), color=INK2)
+    save(fig, "2_tool_ladder")
     plt.close(fig)
 
 
@@ -163,7 +179,7 @@ def fig_weeks(d: pd.DataFrame):
     for i in range(w.shape[0]):
         for j in range(w.shape[1]):
             v = w.values[i, j]
-            ax.text(j, i, f"{v:.0f}", ha="center", va="center", fontsize=8.5,
+            ax.text(j, i, f"{v:.0f}", ha="center", va="center", fontsize=fs(8.5),
                     color="white" if abs(v) > 70 else INK)
     ax.set_xticks(range(w.shape[1]), [MONTH[c] for c in w.columns])
     ax.set_yticks(range(w.shape[0]), w.index)
@@ -174,11 +190,13 @@ def fig_weeks(d: pd.DataFrame):
     ax.set_yticks(np.arange(-.5, w.shape[0]), minor=True)
     ax.grid(which="minor", color="white", lw=2)
     ax.tick_params(which="minor", length=0)
-    ax.set_title("Two spike weeks (*) decide the averages: selling day-ahead before a real-time\n"
-                 "spike loses money, and real-time-only strategies come out ahead", loc="left", fontsize=11)
-    fig.text(0.0, -0.03, "Cells: net profit as % of perfect-foresight RT profit that week (mean over repeats). "
-             "Red = loss, blue = gain; color clipped at ±100%.", fontsize=7.5, color=INK2)
-    fig.savefig(OUT / "3_by_week.png")
+    if not POSTER:
+        ax.set_title("Two spike weeks (*) decide the averages: selling day-ahead before a real-time\n"
+                 "spike loses money, and real-time-only strategies come out ahead", loc="left", fontsize=fs(11))
+    if not POSTER:
+        fig.text(0.0, -0.03, "Cells: net profit as % of perfect-foresight RT profit that week (mean over repeats). "
+             "Red = loss, blue = gain; color clipped at ±100%.", fontsize=fs(7.5), color=INK2)
+    save(fig, "3_by_week")
     plt.close(fig)
 
 
@@ -201,31 +219,36 @@ def fig_cost(d: pd.DataFrame):
                        label=MODEL_NAME[m], zorder=3)
             for k, r in sub.iterrows():
                 ax.annotate(LEVEL_LABEL[k], (r.cost * 100, r.pct), xytext=OFFSETS.get((m, k), (5, 3)),
-                            textcoords="offset points", fontsize=8, color=INK)
+                            textcoords="offset points", fontsize=fs(8), color=INK)
         style_axis(ax, xgrid=True)
-    a1.text(0.205, opt + 0.8, "Optimizer, no LLM ($0)", fontsize=8, color=INK2, va="bottom")
+    a1.text(0.205, opt + 0.8, "Optimizer, no LLM ($0)", fontsize=fs(8), color=INK2, va="bottom")
     a1.set_xlim(0.2, 0.7)
-    a1.set_title("Cheap models", loc="left", fontsize=9.5, color=INK2)
+    a1.set_title("Cheap models", loc="left", fontsize=fs(9.5), color=INK2)
     a2.set_xscale("log")
     a2.xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:g}"))
     a2.set_xlim(0.8, 30)
-    a2.set_title("Frontier model", loc="left", fontsize=9.5, color=INK2)
+    a2.set_title("Frontier model", loc="left", fontsize=fs(9.5), color=INK2)
     a1.set_ylim(45, 100)
     a1.set_ylabel("% of perfect-foresight RT profit")
     fig.supxlabel("API cost per simulated day, cents (list price; right panel log scale)",
-                  fontsize=9, color=INK2, y=0.02)
+                  fontsize=fs(9), color=INK2, y=-0.04 if POSTER else 0.02)
     h1, l1 = a1.get_legend_handles_labels()
     h2, l2 = a2.get_legend_handles_labels()
-    a2.legend(h1 + h2, l1 + l2, loc="lower right", frameon=False, fontsize=8.5)
+    if POSTER:
+        fig.legend(h1 + h2, l1 + l2, loc="lower center", bbox_to_anchor=(0.5, 0.98), ncol=3, frameon=False)
+    else:
+        a2.legend(h1 + h2, l1 + l2, loc="lower right", frameon=False, fontsize=fs(8.5))
     ratio = g.loc[("sol", "llm3"), "cost"] / g.loc[("luna", "llm3"), "cost"]
-    fig.suptitle(f"The best agent is among the cheapest: L3 with gpt-6-luna costs about "
+    if not POSTER:
+        fig.suptitle(f"The best agent is among the cheapest: L3 with gpt-6-luna costs about "
                  f"${g.loc[('luna', 'llm3'), 'cost']:.3f}/day;\n"
                  f"the frontier model at L3 costs ~{ratio:.0f}× more without doing better (6 normal weeks)",
-                 x=0.06, ha="left", fontsize=11, y=1.03)
-    fig.text(0.06, -0.06, "For scale: perfect foresight earns about $4,000/day for this battery, so API cost is "
+                 x=0.06, ha="left", fontsize=fs(11), y=1.03)
+    if not POSTER:
+        fig.text(0.06, -0.06, "For scale: perfect foresight earns about $4,000/day for this battery, so API cost is "
              "under 0.01% of profit for every configuration. Billed cost with caching is lower (Sol ~50%).",
-             fontsize=7.5, color=INK2)
-    fig.savefig(OUT / "4_cost_vs_profit.png")
+             fontsize=fs(7.5), color=INK2)
+    save(fig, "4_cost_vs_profit")
     plt.close(fig)
 
 
@@ -235,15 +258,15 @@ def fig_sizes():
         return
     kinds = [("oracle_rt", "Perfect foresight (RT only)", INK2), ("opt", "Rolling optimizer (DAM+RT)", BLUE),
              ("rule", "Threshold rule", ORANGE)]
-    fig, ax = plt.subplots(figsize=(6, 4.2))
+    fig, ax = plt.subplots(figsize=(7.2, 4.0) if POSTER else (6, 4.2))
     for k, lbl, c in kinds:
         r = s[s.kind == k].sort_values("hours")
         ax.plot(r.hours, r.per_kw_year, color=c, lw=2, marker="o", ms=6, mec="white", mew=1.5,
                 ls="--" if k == "oracle_rt" else "-")
-        ax.annotate(f"{lbl}", (r.hours.iloc[-1], r.per_kw_year.iloc[-1]), xytext=(6, 0), textcoords="offset points",
-                    va="center", fontsize=8, color=INK)
+        ax.annotate(f"{lbl}", (r.hours.iloc[-1], r.per_kw_year.iloc[-1]), xytext=(24, 0), textcoords="offset points",
+                    va="center", fontsize=fs(8), color=INK)
         for x, y in zip(r.hours, r.per_kw_year):
-            ax.annotate(f"${y:.0f}", (x, y), xytext=(0, 7), textcoords="offset points", ha="center", fontsize=7.5,
+            ax.annotate(f"${y:.0f}", (x, y), xytext=(0, 7), textcoords="offset points", ha="center", fontsize=fs(7.5),
                         color=INK2)
     ax.set_xticks([1, 2, 4], ["1 h", "2 h", "4 h"])
     ax.set_xlim(0.7, 6.4)
@@ -251,9 +274,10 @@ def fig_sizes():
     ax.set_xlabel("Battery duration (100 MW)")
     ax.set_ylabel("Net profit, $/kW-year")
     style_axis(ax)
-    ax.set_title("Longer batteries earn more per kW, and the optimizer\ncaptures a larger share (full year 2025)",
-                 loc="left", fontsize=11)
-    fig.savefig(OUT / "5_battery_size.png")
+    if not POSTER:
+        ax.set_title("Longer batteries earn more per kW, and the optimizer\ncaptures a larger share (full year 2025)",
+                 loc="left", fontsize=fs(11))
+    save(fig, "5_battery_size")
     plt.close(fig)
 
 
