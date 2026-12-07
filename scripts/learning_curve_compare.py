@@ -97,7 +97,7 @@ def main():
         g = m.loc[model]
         r = rep.loc[model].reset_index()
         ax.scatter(r.week + (-0.08 if model == "luna" else 0.08), r.gap, s=22, color=c, alpha=0.35, lw=0)
-        ax.plot(g.index, g["gap"], color=c, lw=2.2, marker="o", ms=6, mec="white", mew=1.5, label=F.MODEL_NAME[model])
+        ax.plot(g.index, g["gap"], color=c, lw=2.2, ls=F.MODEL_LS[model], marker=F.MODEL_MARKER[model], ms=7, mec="white", mew=1.5, label=F.MODEL_NAME[model])
     ax.axvspan(0.5, 1.5, color=F.GRID, alpha=0.6, lw=0)
     ax.text(1, ax.get_ylim()[1], "no review\nyet", ha="center", va="top", fontsize=F.fs(8), color=F.INK2)
     ax.set_xticks(range(1, 13))

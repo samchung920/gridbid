@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-07T00:24:06.503782</dc:date>
+    <dc:date>2026-12-07T17:31:56.166549</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -639,7 +639,7 @@ L 261.042512 85.592964
 L 261.042512 48.023804 
 L 131.668516 48.023804 
 z
-" clip-path="url(#p3eed9c14e2)" style="fill: #257de0"/>
+" clip-path="url(#p1218269b1b)" style="fill: #257de0"/>
    </g>
    <g id="patch_4">
     <path d="M 131.668516 146.188384 
@@ -647,7 +647,7 @@ L 264.774455 146.188384
 L 264.774455 108.619224 
 L 131.668516 108.619224 
 z
-" clip-path="url(#p3eed9c14e2)" style="fill: #f47230"/>
+" clip-path="url(#p1218269b1b)" style="fill: #f47230"/>
    </g>
    <g id="patch_5">
     <path d="M 131.668516 206.783804 
@@ -655,7 +655,7 @@ L 131.668516 206.783804
 L 131.668516 169.214643 
 L 131.668516 169.214643 
 z
-" clip-path="url(#p3eed9c14e2)" style="fill: url(#h91c18d947f)"/>
+" clip-path="url(#p1218269b1b)" style="fill: url(#h1f325d6c17)"/>
    </g>
    <g id="patch_6">
     <path d="M 131.668516 214.721804 
@@ -1079,7 +1079,7 @@ L 523.968071 85.592964
 L 523.968071 48.023804 
 L 372.423572 48.023804 
 z
-" clip-path="url(#pdeb3dc90d5)" style="fill: #257de0"/>
+" clip-path="url(#p923f03450e)" style="fill: #257de0"/>
    </g>
    <g id="patch_12">
     <path d="M 372.423572 146.188384 
@@ -1087,7 +1087,7 @@ L 508.766928 146.188384
 L 508.766928 108.619224 
 L 372.423572 108.619224 
 z
-" clip-path="url(#pdeb3dc90d5)" style="fill: #f47230"/>
+" clip-path="url(#p923f03450e)" style="fill: #f47230"/>
    </g>
    <g id="patch_13">
     <path d="M 372.423572 206.783804 
@@ -1095,12 +1095,12 @@ L 504.882175 206.783804
 L 504.882175 169.214643 
 L 372.423572 169.214643 
 z
-" clip-path="url(#pdeb3dc90d5)" style="fill: url(#h91c18d947f)"/>
+" clip-path="url(#p923f03450e)" style="fill: url(#h1f325d6c17)"/>
    </g>
    <g id="line2d_7">
     <path d="M 528.071715 214.721804 
 L 528.071715 40.085804 
-" clip-path="url(#pdeb3dc90d5)" style="fill: none; stroke-dasharray: 4.44,1.92; stroke-dashoffset: 0; stroke: #666666; stroke-width: 1.2"/>
+" clip-path="url(#p923f03450e)" style="fill: none; stroke-dasharray: 4.44,1.92; stroke-dashoffset: 0; stroke: #666666; stroke-width: 1.2"/>
    </g>
    <g id="patch_14">
     <path d="M 372.423572 214.721804 
@@ -1466,7 +1466,7 @@ L 617.248908 85.592964
 L 617.248908 48.023804 
 L 613.178628 48.023804 
 z
-" clip-path="url(#pfbe71cd6f8)" style="fill: #257de0"/>
+" clip-path="url(#pc30f7e59cd)" style="fill: #257de0"/>
    </g>
    <g id="patch_20">
     <path d="M 613.178628 146.188384 
@@ -1474,7 +1474,7 @@ L 618.163659 146.188384
 L 618.163659 108.619224 
 L 613.178628 108.619224 
 z
-" clip-path="url(#pfbe71cd6f8)" style="fill: #f47230"/>
+" clip-path="url(#pc30f7e59cd)" style="fill: #f47230"/>
    </g>
    <g id="patch_21">
     <path d="M 613.178628 206.783804 
@@ -1482,7 +1482,7 @@ L 755.022945 206.783804
 L 755.022945 169.214643 
 L 613.178628 169.214643 
 z
-" clip-path="url(#pfbe71cd6f8)" style="fill: url(#h91c18d947f)"/>
+" clip-path="url(#pc30f7e59cd)" style="fill: url(#h1f325d6c17)"/>
    </g>
    <g id="patch_22">
     <path d="M 613.178628 214.721804 
@@ -1688,18 +1688,18 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="p3eed9c14e2">
+  <clipPath id="p1218269b1b">
    <rect x="131.668516" y="40.085804" width="188.089888" height="174.636"/>
   </clipPath>
-  <clipPath id="pdeb3dc90d5">
+  <clipPath id="p923f03450e">
    <rect x="372.423572" y="40.085804" width="188.089888" height="174.636"/>
   </clipPath>
-  <clipPath id="pfbe71cd6f8">
+  <clipPath id="pc30f7e59cd">
    <rect x="613.178628" y="40.085804" width="188.089888" height="174.636"/>
   </clipPath>
  </defs>
  <defs>
-  <pattern id="h91c18d947f" patternUnits="userSpaceOnUse" x="0" y="0" width="72" height="72">
+  <pattern id="h1f325d6c17" patternUnits="userSpaceOnUse" x="0" y="0" width="72" height="72">
    <rect x="0" y="0" width="73" height="73" fill="#00b894"/>
    <path d="M -36 36 
 L 36 -36 

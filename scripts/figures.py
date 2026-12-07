@@ -39,6 +39,9 @@ MONTH = {"01": "Jan*", "02": "Feb", "04": "Apr", "05": "May*", "07": "Jul", "08"
 BLUE, ORANGE, AQUA, RED = "#257de0", "#f47230", "#00b894", "#ec4647"
 INK, INK2, GRID, AXIS = "#191919", "#666666", "#e7e7e7", "#c2c2c2"
 MODEL_COLOR = {"luna": BLUE, "haiku": ORANGE, "sol": AQUA}
+# marker + line style per model, so series stay distinct in grayscale print
+MODEL_MARKER = {"luna": "o", "haiku": "s", "sol": "^"}
+MODEL_LS = {"luna": "-", "haiku": "--", "sol": ":"}
 MODEL_NAME = {"luna": "gpt-6-luna (cheap)", "haiku": "claude-haiku-5.5 (cheap)", "sol": "gpt-6.2-sol (frontier)"}
 SHORT = {"gpt-6-luna": "luna", "claude-haiku-5.5": "haiku", "gpt-6.2-sol": "sol", "claude-sonnet-5.5": "sonnet"}
 BASE_LABEL = {"opt": "Rolling optimizer (DAM+RT)", "opt_rt": "Rolling optimizer (RT only)",
@@ -123,7 +126,7 @@ def fig_headline(d: pd.DataFrame):
     ax.legend(loc="lower left", bbox_to_anchor=(0, 1.0), ncol=2, frameon=False)
     if not POSTER:
         ax.set_title("With the optimizer as a tool, LLM agents come close to the optimizer;\n"
-                 "plain chat and real-time-only trading stay near 55–60%", loc="left", fontsize=fs(11), color=INK)
+                 "plain chat and real-time-only trading stay near 55–60%", loc="left", fontsize=fs(11), color=INK, pad=26)
     if not POSTER:
         fig.text(0.0, -0.02, "2025 test weeks, HB_WEST, 100 MW / 200 MWh. LLM rows: L0 = no tools, L3 = optimizer tool, "
              "L4 = strategy + backtest tools.\nCheap models 3 repeats; Sol L3/L4 3 repeats, Sol L0 1 repeat. "
@@ -153,7 +156,7 @@ def fig_ladder(d: pd.DataFrame):
         x = np.arange(len(levels)) + {"luna": -0.08, "haiku": 0, "sol": 0.08}[m]
         c = MODEL_COLOR[m]
         ax.vlines(x, lo, hi, color=c, lw=1.2, alpha=0.6)
-        ax.plot(x, means, color=c, lw=2, marker="o", ms=6, mec="white", mew=1.5, label=MODEL_NAME[m])
+        ax.plot(x, means, color=c, lw=2, ls=MODEL_LS[m], marker=MODEL_MARKER[m], ms=7, mec="white", mew=1.5, label=MODEL_NAME[m])
     ax.set_xticks(range(5), ["L0\nno tools", "L1\n+data", "L2\n+forecast", "L3\n+optimizer", "L4\n+backtest"])
     ax.set_ylabel("% of perfect-foresight RT profit")
     ax.set_ylim(40 if POSTER else 50, 100)
@@ -215,7 +218,7 @@ def fig_cost(d: pd.DataFrame):
         ax.axhline(opt, color=INK2, lw=1, ls="--")
         for m in models:
             sub = g.loc[m]
-            ax.scatter(sub.cost * 100, sub.pct, s=60, color=MODEL_COLOR[m], edgecolor="white", lw=1.5,
+            ax.scatter(sub.cost * 100, sub.pct, s=60, color=MODEL_COLOR[m], marker=MODEL_MARKER[m], edgecolor="white", lw=1.5,
                        label=MODEL_NAME[m], zorder=3)
             for k, r in sub.iterrows():
                 ax.annotate(LEVEL_LABEL[k], (r.cost * 100, r.pct), xytext=OFFSETS.get((m, k), (5, 3)),
