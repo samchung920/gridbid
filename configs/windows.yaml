@@ -7,3 +7,10 @@ dev_year: {start: 2024-01-01, end: 2024-12-31}
 test_sample_months: [1, 2, 4, 5, 7, 8, 10, 11]   # 8 weeks, two per season
 dev_sample_months: [1, 3, 5, 7, 9, 11]           # 6 weeks
 pilot: {start: 2024-07-08, end: 2024-07-08}      # one day, for measuring tokens and cost
+
+# Phase 2 ("beat the optimizer"), fixed 2026-12-05 BEFORE any weather data was fetched or any
+# phase-2 run. Rule: the 7 days starting on the FOURTH Monday of the month. These weeks were never
+# used before (no overlap with the second-Monday weeks). December 2025 is excluded (RTC+B cutoff).
+# heldout = run ONCE at the end; dev2 = 2024 weeks for tuning (archived weather forecasts start 2024).
+heldout_months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]   # 2025, 11 weeks
+dev2_months: [3, 4, 5, 6, 7, 8, 9, 10, 11, 12]        # 2024, 10 weeks

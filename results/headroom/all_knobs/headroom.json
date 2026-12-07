@@ -1,0 +1,940 @@
+[
+  {
+    "window": "wk2025-01",
+    "start": "2025-01-13",
+    "opt": -153696.25743343218,
+    "perfect_forecast": 85462.38327517862,
+    "best_knobs_daily": 302340.5758175317,
+    "best_knobs_week": 252227.14884225707,
+    "week_setting": {
+      "dam_frac": 0.0,
+      "morning": 1.5,
+      "evening": 3.0,
+      "terminal": 0.25,
+      "margin": 0.0
+    },
+    "daily_settings": {
+      "2025-01-13": {
+        "dam_frac": 0.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.25,
+        "margin": 0.0
+      },
+      "2025-01-14": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.5,
+        "terminal": 0.25,
+        "margin": 15.0
+      },
+      "2025-01-15": {
+        "dam_frac": 0.0,
+        "morning": 1.5,
+        "evening": 3.0,
+        "terminal": 0.25,
+        "margin": 0.0
+      },
+      "2025-01-16": {
+        "dam_frac": 0.5,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.25,
+        "margin": 15.0
+      },
+      "2025-01-17": {
+        "dam_frac": 1.0,
+        "morning": 1.5,
+        "evening": 1.5,
+        "terminal": 0.5,
+        "margin": 0.0
+      },
+      "2025-01-18": {
+        "dam_frac": 0.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.25,
+        "margin": 0.0
+      },
+      "2025-01-19": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.25,
+        "margin": 0.0
+      }
+    },
+    "oracle_rt": 336901.3734960109
+  },
+  {
+    "window": "wk2025-02",
+    "start": "2025-02-10",
+    "opt": 43896.05891800151,
+    "perfect_forecast": 73332.10084830617,
+    "best_knobs_daily": 75988.94212926351,
+    "best_knobs_week": 48373.353294345594,
+    "week_setting": {
+      "dam_frac": 1.0,
+      "morning": 1.0,
+      "evening": 1.0,
+      "terminal": 0.25,
+      "margin": 0.0
+    },
+    "daily_settings": {
+      "2025-02-10": {
+        "dam_frac": 1.0,
+        "morning": 1.5,
+        "evening": 3.0,
+        "terminal": 0.5,
+        "margin": 0.0
+      },
+      "2025-02-11": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.5,
+        "terminal": 0.5,
+        "margin": 0.0
+      },
+      "2025-02-12": {
+        "dam_frac": 1.0,
+        "morning": 1.5,
+        "evening": 3.0,
+        "terminal": 0.25,
+        "margin": 0.0
+      },
+      "2025-02-13": {
+        "dam_frac": 1.0,
+        "morning": 1.5,
+        "evening": 1.5,
+        "terminal": 0.25,
+        "margin": 15.0
+      },
+      "2025-02-14": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.25,
+        "margin": 0.0
+      },
+      "2025-02-15": {
+        "dam_frac": 0.5,
+        "morning": 1.0,
+        "evening": 1.5,
+        "terminal": 0.75,
+        "margin": 0.0
+      },
+      "2025-02-16": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.25,
+        "margin": 0.0
+      }
+    },
+    "oracle_rt": 78109.87419868383
+  },
+  {
+    "window": "wk2025-04",
+    "start": "2025-04-14",
+    "opt": 76579.78082136664,
+    "perfect_forecast": 93684.5405702492,
+    "best_knobs_daily": 91001.0120865996,
+    "best_knobs_week": 86852.77367265002,
+    "week_setting": {
+      "dam_frac": 1.0,
+      "morning": 1.0,
+      "evening": 1.0,
+      "terminal": 0.25,
+      "margin": 15.0
+    },
+    "daily_settings": {
+      "2025-04-14": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.25,
+        "margin": 15.0
+      },
+      "2025-04-15": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.25,
+        "margin": 0.0
+      },
+      "2025-04-16": {
+        "dam_frac": 0.0,
+        "morning": 1.0,
+        "evening": 3.0,
+        "terminal": 0.25,
+        "margin": 0.0
+      },
+      "2025-04-17": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.25,
+        "margin": 0.0
+      },
+      "2025-04-18": {
+        "dam_frac": 0.0,
+        "morning": 1.5,
+        "evening": 1.0,
+        "terminal": 0.25,
+        "margin": 0.0
+      },
+      "2025-04-19": {
+        "dam_frac": 0.5,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.25,
+        "margin": 0.0
+      },
+      "2025-04-20": {
+        "dam_frac": 1.0,
+        "morning": 1.5,
+        "evening": 3.0,
+        "terminal": 0.25,
+        "margin": 0.0
+      }
+    },
+    "oracle_rt": 106376.68835913911
+  },
+  {
+    "window": "wk2025-05",
+    "start": "2025-05-12",
+    "opt": 140726.673554415,
+    "perfect_forecast": 117407.30456588508,
+    "best_knobs_daily": 308546.66141191294,
+    "best_knobs_week": 249792.14060814952,
+    "week_setting": {
+      "dam_frac": 0.0,
+      "morning": 1.5,
+      "evening": 1.0,
+      "terminal": 0.25,
+      "margin": 0.0
+    },
+    "daily_settings": {
+      "2025-05-12": {
+        "dam_frac": 1.0,
+        "morning": 1.5,
+        "evening": 1.0,
+        "terminal": 0.25,
+        "margin": 15.0
+      },
+      "2025-05-13": {
+        "dam_frac": 1.0,
+        "morning": 1.5,
+        "evening": 1.0,
+        "terminal": 0.25,
+        "margin": 0.0
+      },
+      "2025-05-14": {
+        "dam_frac": 1.0,
+        "morning": 1.5,
+        "evening": 1.0,
+        "terminal": 0.25,
+        "margin": 0.0
+      },
+      "2025-05-15": {
+        "dam_frac": 1.0,
+        "morning": 1.5,
+        "evening": 1.0,
+        "terminal": 0.25,
+        "margin": 15.0
+      },
+      "2025-05-16": {
+        "dam_frac": 0.0,
+        "morning": 1.5,
+        "evening": 1.0,
+        "terminal": 0.25,
+        "margin": 0.0
+      },
+      "2025-05-17": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 15.0
+      },
+      "2025-05-18": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.25,
+        "margin": 0.0
+      }
+    },
+    "oracle_rt": 284161.2881998108
+  },
+  {
+    "window": "wk2025-07",
+    "start": "2025-07-14",
+    "opt": 38569.418558272635,
+    "perfect_forecast": 51999.28135344086,
+    "best_knobs_daily": 46417.01088333911,
+    "best_knobs_week": 44277.63585839404,
+    "week_setting": {
+      "dam_frac": 1.0,
+      "morning": 1.0,
+      "evening": 1.0,
+      "terminal": 0.25,
+      "margin": 0.0
+    },
+    "daily_settings": {
+      "2025-07-14": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.25,
+        "margin": 15.0
+      },
+      "2025-07-15": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.25,
+        "margin": 0.0
+      },
+      "2025-07-16": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.25,
+        "margin": 0.0
+      },
+      "2025-07-17": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.25,
+        "margin": 15.0
+      },
+      "2025-07-18": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.25,
+        "margin": 0.0
+      },
+      "2025-07-19": {
+        "dam_frac": 0.0,
+        "morning": 1.5,
+        "evening": 1.0,
+        "terminal": 0.25,
+        "margin": 0.0
+      },
+      "2025-07-20": {
+        "dam_frac": 1.0,
+        "morning": 1.5,
+        "evening": 1.0,
+        "terminal": 0.25,
+        "margin": 0.0
+      }
+    },
+    "oracle_rt": 39639.06817168147
+  },
+  {
+    "window": "wk2025-08",
+    "start": "2025-08-11",
+    "opt": 106359.75922392646,
+    "perfect_forecast": 130995.61353649235,
+    "best_knobs_daily": 116611.89727774078,
+    "best_knobs_week": 111160.02765997038,
+    "week_setting": {
+      "dam_frac": 1.0,
+      "morning": 1.0,
+      "evening": 1.0,
+      "terminal": 0.25,
+      "margin": 15.0
+    },
+    "daily_settings": {
+      "2025-08-11": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 3.0,
+        "terminal": 0.75,
+        "margin": 0.0
+      },
+      "2025-08-12": {
+        "dam_frac": 1.0,
+        "morning": 1.5,
+        "evening": 1.0,
+        "terminal": 0.25,
+        "margin": 15.0
+      },
+      "2025-08-13": {
+        "dam_frac": 1.0,
+        "morning": 1.5,
+        "evening": 1.0,
+        "terminal": 0.25,
+        "margin": 15.0
+      },
+      "2025-08-14": {
+        "dam_frac": 1.0,
+        "morning": 1.5,
+        "evening": 1.0,
+        "terminal": 0.25,
+        "margin": 0.0
+      },
+      "2025-08-15": {
+        "dam_frac": 1.0,
+        "morning": 1.5,
+        "evening": 1.0,
+        "terminal": 0.75,
+        "margin": 0.0
+      },
+      "2025-08-16": {
+        "dam_frac": 0.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.25,
+        "margin": 0.0
+      },
+      "2025-08-17": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.75,
+        "margin": 0.0
+      }
+    },
+    "oracle_rt": 83028.28953192098
+  },
+  {
+    "window": "wk2025-10",
+    "start": "2025-10-13",
+    "opt": 67381.862833738,
+    "perfect_forecast": 71043.77966650741,
+    "best_knobs_daily": 74844.66433373801,
+    "best_knobs_week": 70283.160583738,
+    "week_setting": {
+      "dam_frac": 1.0,
+      "morning": 1.0,
+      "evening": 1.0,
+      "terminal": 0.25,
+      "margin": 0.0
+    },
+    "daily_settings": {
+      "2025-10-13": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.25,
+        "margin": 0.0
+      },
+      "2025-10-14": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.25,
+        "margin": 0.0
+      },
+      "2025-10-15": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.25,
+        "margin": 0.0
+      },
+      "2025-10-16": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.25,
+        "margin": 0.0
+      },
+      "2025-10-17": {
+        "dam_frac": 0.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.25,
+        "margin": 0.0
+      },
+      "2025-10-18": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.25,
+        "margin": 15.0
+      },
+      "2025-10-19": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.25,
+        "margin": 0.0
+      }
+    },
+    "oracle_rt": 68264.92776339625
+  },
+  {
+    "window": "wk2025-11",
+    "start": "2025-11-10",
+    "opt": 71252.82031081179,
+    "perfect_forecast": 85851.71786721007,
+    "best_knobs_daily": 84257.75316122803,
+    "best_knobs_week": 76418.65679474057,
+    "week_setting": {
+      "dam_frac": 1.0,
+      "morning": 1.0,
+      "evening": 1.0,
+      "terminal": 0.25,
+      "margin": 15.0
+    },
+    "daily_settings": {
+      "2025-11-10": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.25,
+        "margin": 15.0
+      },
+      "2025-11-11": {
+        "dam_frac": 0.0,
+        "morning": 1.5,
+        "evening": 1.0,
+        "terminal": 0.25,
+        "margin": 0.0
+      },
+      "2025-11-12": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.25,
+        "margin": 0.0
+      },
+      "2025-11-13": {
+        "dam_frac": 0.0,
+        "morning": 1.5,
+        "evening": 1.0,
+        "terminal": 0.25,
+        "margin": 0.0
+      },
+      "2025-11-14": {
+        "dam_frac": 1.0,
+        "morning": 1.5,
+        "evening": 1.5,
+        "terminal": 0.25,
+        "margin": 0.0
+      },
+      "2025-11-15": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.25,
+        "margin": 15.0
+      },
+      "2025-11-16": {
+        "dam_frac": 1.0,
+        "morning": 1.5,
+        "evening": 1.5,
+        "terminal": 0.25,
+        "margin": 0.0
+      }
+    },
+    "oracle_rt": 75907.83717829316
+  },
+  {
+    "window": "wk2024-01",
+    "start": "2024-01-08",
+    "opt": 57558.8399322176,
+    "perfect_forecast": 67203.62574653138,
+    "best_knobs_daily": 74754.04657552896,
+    "best_knobs_week": 65362.636617556935,
+    "week_setting": {
+      "dam_frac": 0.0,
+      "morning": 1.0,
+      "evening": 1.0,
+      "terminal": 0.25,
+      "margin": 0.0
+    },
+    "daily_settings": {
+      "2024-01-08": {
+        "dam_frac": 0.5,
+        "morning": 1.0,
+        "evening": 1.5,
+        "terminal": 0.75,
+        "margin": 15.0
+      },
+      "2024-01-09": {
+        "dam_frac": 0.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.25,
+        "margin": 0.0
+      },
+      "2024-01-10": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 0.0
+      },
+      "2024-01-11": {
+        "dam_frac": 0.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.25,
+        "margin": 0.0
+      },
+      "2024-01-12": {
+        "dam_frac": 0.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.25,
+        "margin": 0.0
+      },
+      "2024-01-13": {
+        "dam_frac": 0.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.25,
+        "margin": 0.0
+      },
+      "2024-01-14": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.5,
+        "terminal": 0.25,
+        "margin": 15.0
+      }
+    },
+    "oracle_rt": 92635.13854136236
+  },
+  {
+    "window": "wk2024-03",
+    "start": "2024-03-11",
+    "opt": 62137.82780789427,
+    "perfect_forecast": 89693.95087240895,
+    "best_knobs_daily": 80055.17631052723,
+    "best_knobs_week": 64355.525731700494,
+    "week_setting": {
+      "dam_frac": 1.0,
+      "morning": 1.0,
+      "evening": 1.0,
+      "terminal": 0.25,
+      "margin": 0.0
+    },
+    "daily_settings": {
+      "2024-03-11": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.25,
+        "margin": 0.0
+      },
+      "2024-03-12": {
+        "dam_frac": 1.0,
+        "morning": 1.5,
+        "evening": 1.0,
+        "terminal": 0.25,
+        "margin": 0.0
+      },
+      "2024-03-13": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.75,
+        "margin": 0.0
+      },
+      "2024-03-14": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.25,
+        "margin": 0.0
+      },
+      "2024-03-15": {
+        "dam_frac": 1.0,
+        "morning": 1.5,
+        "evening": 1.0,
+        "terminal": 0.75,
+        "margin": 0.0
+      },
+      "2024-03-16": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 3.0,
+        "terminal": 0.5,
+        "margin": 0.0
+      },
+      "2024-03-17": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.25,
+        "margin": 15.0
+      }
+    },
+    "oracle_rt": 84471.12373330422
+  },
+  {
+    "window": "wk2024-05",
+    "start": "2024-05-13",
+    "opt": 191807.4283519482,
+    "perfect_forecast": 279560.9618176188,
+    "best_knobs_daily": 215072.88926242918,
+    "best_knobs_week": 210426.2119344722,
+    "week_setting": {
+      "dam_frac": 1.0,
+      "morning": 1.5,
+      "evening": 1.0,
+      "terminal": 0.25,
+      "margin": 0.0
+    },
+    "daily_settings": {
+      "2024-05-13": {
+        "dam_frac": 1.0,
+        "morning": 1.5,
+        "evening": 1.0,
+        "terminal": 0.25,
+        "margin": 0.0
+      },
+      "2024-05-14": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.25,
+        "margin": 0.0
+      },
+      "2024-05-15": {
+        "dam_frac": 0.5,
+        "morning": 1.5,
+        "evening": 1.0,
+        "terminal": 0.75,
+        "margin": 0.0
+      },
+      "2024-05-16": {
+        "dam_frac": 1.0,
+        "morning": 1.5,
+        "evening": 1.0,
+        "terminal": 0.25,
+        "margin": 0.0
+      },
+      "2024-05-17": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.25,
+        "margin": 0.0
+      },
+      "2024-05-18": {
+        "dam_frac": 0.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.25,
+        "margin": 0.0
+      },
+      "2024-05-19": {
+        "dam_frac": 0.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.25,
+        "margin": 0.0
+      }
+    },
+    "oracle_rt": 95934.50399616403
+  },
+  {
+    "window": "wk2024-07",
+    "start": "2024-07-08",
+    "opt": 31093.33101413458,
+    "perfect_forecast": 37563.476067331605,
+    "best_knobs_daily": 35920.71118484796,
+    "best_knobs_week": 31093.33101413458,
+    "week_setting": {
+      "dam_frac": 1.0,
+      "morning": 1.0,
+      "evening": 1.0,
+      "terminal": 0.5,
+      "margin": 0.0
+    },
+    "daily_settings": {
+      "2024-07-08": {
+        "dam_frac": 0.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.25,
+        "margin": 0.0
+      },
+      "2024-07-09": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.25,
+        "margin": 0.0
+      },
+      "2024-07-10": {
+        "dam_frac": 1.0,
+        "morning": 1.5,
+        "evening": 1.0,
+        "terminal": 0.25,
+        "margin": 0.0
+      },
+      "2024-07-11": {
+        "dam_frac": 1.0,
+        "morning": 1.5,
+        "evening": 1.0,
+        "terminal": 0.25,
+        "margin": 0.0
+      },
+      "2024-07-12": {
+        "dam_frac": 1.0,
+        "morning": 1.5,
+        "evening": 1.0,
+        "terminal": 0.25,
+        "margin": 0.0
+      },
+      "2024-07-13": {
+        "dam_frac": 0.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.25,
+        "margin": 0.0
+      },
+      "2024-07-14": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.75,
+        "margin": 0.0
+      }
+    },
+    "oracle_rt": 29569.641538288954
+  },
+  {
+    "window": "wk2024-09",
+    "start": "2024-09-09",
+    "opt": 40503.107929066944,
+    "perfect_forecast": 45511.60716900798,
+    "best_knobs_daily": 66392.91194973406,
+    "best_knobs_week": 48744.735915626086,
+    "week_setting": {
+      "dam_frac": 0.0,
+      "morning": 1.0,
+      "evening": 1.0,
+      "terminal": 0.25,
+      "margin": 0.0
+    },
+    "daily_settings": {
+      "2024-09-09": {
+        "dam_frac": 0.0,
+        "morning": 1.5,
+        "evening": 1.0,
+        "terminal": 0.25,
+        "margin": 0.0
+      },
+      "2024-09-10": {
+        "dam_frac": 0.0,
+        "morning": 1.5,
+        "evening": 1.0,
+        "terminal": 0.25,
+        "margin": 0.0
+      },
+      "2024-09-11": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.25,
+        "margin": 0.0
+      },
+      "2024-09-12": {
+        "dam_frac": 1.0,
+        "morning": 1.5,
+        "evening": 1.0,
+        "terminal": 0.25,
+        "margin": 0.0
+      },
+      "2024-09-13": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.25,
+        "margin": 0.0
+      },
+      "2024-09-14": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.5,
+        "terminal": 0.75,
+        "margin": 0.0
+      },
+      "2024-09-15": {
+        "dam_frac": 0.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.25,
+        "margin": 0.0
+      }
+    },
+    "oracle_rt": 63651.22611167657
+  },
+  {
+    "window": "wk2024-11",
+    "start": "2024-11-11",
+    "opt": 284111.920841206,
+    "perfect_forecast": 234743.22704851453,
+    "best_knobs_daily": 326570.6383676614,
+    "best_knobs_week": 308042.05518597533,
+    "week_setting": {
+      "dam_frac": 1.0,
+      "morning": 1.5,
+      "evening": 3.0,
+      "terminal": 0.25,
+      "margin": 0.0
+    },
+    "daily_settings": {
+      "2024-11-11": {
+        "dam_frac": 1.0,
+        "morning": 1.5,
+        "evening": 3.0,
+        "terminal": 0.25,
+        "margin": 0.0
+      },
+      "2024-11-12": {
+        "dam_frac": 0.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.25,
+        "margin": 0.0
+      },
+      "2024-11-13": {
+        "dam_frac": 1.0,
+        "morning": 1.5,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 0.0
+      },
+      "2024-11-14": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.75,
+        "margin": 0.0
+      },
+      "2024-11-15": {
+        "dam_frac": 1.0,
+        "morning": 1.5,
+        "evening": 1.0,
+        "terminal": 0.25,
+        "margin": 15.0
+      },
+      "2024-11-16": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.25,
+        "margin": 0.0
+      },
+      "2024-11-17": {
+        "dam_frac": 0.0,
+        "morning": 1.5,
+        "evening": 3.0,
+        "terminal": 0.25,
+        "margin": 0.0
+      }
+    },
+    "oracle_rt": 361797.48356506415
+  }
+]

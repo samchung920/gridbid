@@ -1,0 +1,4 @@
+forecast,mae,spread_abs_err,within_day_rank_corr
+optimizer (7-day mean),16.289,79.112,0.727
+"ridge, prices only",16.151,72.485,0.705
+"ridge, prices+weather",14.309,74.455,0.721

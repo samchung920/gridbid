@@ -1,0 +1,13 @@
+target,features,metric,score
+spike,prices,AUC,0.367
+spike,weather only,AUC,0.663
+spike,prices+weather,AUC,0.609
+spike,prices+shuffled weather,AUC,0.495
+dam_regret,prices,R2,-0.062
+dam_regret,weather only,R2,0.01
+dam_regret,prices+weather,R2,-0.039
+dam_regret,prices+shuffled weather,R2,-0.112
+spread_err,prices,R2,-0.062
+spread_err,weather only,R2,0.087
+spread_err,prices+weather,R2,0.023
+spread_err,prices+shuffled weather,R2,-0.085

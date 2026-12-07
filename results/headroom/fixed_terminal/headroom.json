@@ -1,0 +1,6008 @@
+[
+  {
+    "window": "wk2025-01",
+    "start": "2025-01-13",
+    "opt": -153696.25743343218,
+    "perfect_forecast": 85462.38327517862,
+    "best_knobs_daily": 300783.32442185003,
+    "best_knobs_week": 251540.17416717904,
+    "week_setting": {
+      "dam_frac": 0.0,
+      "morning": 1.5,
+      "evening": 3.0,
+      "terminal": 0.5,
+      "margin": 0.0
+    },
+    "all_constant": [
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 82313.95364990116
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 51749.29686740953
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 72426.83227728988
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 66710.56681412361
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 247497.17995904366
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 247497.17995904366
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 85482.8733014921
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 81044.27300359466
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 75608.31665922131
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 71791.35731566715
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 251540.17416717904
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 251540.17416717904
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": -35398.86590117411
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": -56717.964683665734
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": -44529.91280335529
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": -43815.288016521554
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 142389.32095904363
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 142389.32095904363
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": -32868.54077915306
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": -30976.876827050513
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": -31959.316821961496
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": -35814.533915515654
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 143654.1254467489
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 143654.1254467489
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": -153696.25743343218
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": -168426.23338527867
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": -160513.4434592693
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": -153951.79962136026
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 33761.80987302213
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 33761.80987302213
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": -151115.69387592727
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": -143477.63687274946
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": -140212.90571712283
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": -146819.04306067698
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 32497.15654621125
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 32497.15654621125
+      }
+    ],
+    "daily_settings": {
+      "2025-01-13": {
+        "dam_frac": 0.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 0.0
+      },
+      "2025-01-14": {
+        "dam_frac": 1.0,
+        "morning": 1.5,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 15.0
+      },
+      "2025-01-15": {
+        "dam_frac": 0.0,
+        "morning": 1.5,
+        "evening": 3.0,
+        "terminal": 0.5,
+        "margin": 0.0
+      },
+      "2025-01-16": {
+        "dam_frac": 0.5,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 15.0
+      },
+      "2025-01-17": {
+        "dam_frac": 1.0,
+        "morning": 1.5,
+        "evening": 1.5,
+        "terminal": 0.5,
+        "margin": 0.0
+      },
+      "2025-01-18": {
+        "dam_frac": 0.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 0.0
+      },
+      "2025-01-19": {
+        "dam_frac": 1.0,
+        "morning": 1.5,
+        "evening": 1.5,
+        "terminal": 0.5,
+        "margin": 0.0
+      }
+    },
+    "oracle_rt": 336901.3734960109
+  },
+  {
+    "window": "wk2025-02",
+    "start": "2025-02-10",
+    "opt": 43896.05891800151,
+    "perfect_forecast": 73332.10084830617,
+    "best_knobs_daily": 73184.09639808071,
+    "best_knobs_week": 47929.77420278704,
+    "week_setting": {
+      "dam_frac": 1.0,
+      "morning": 1.0,
+      "evening": 1.5,
+      "terminal": 0.5,
+      "margin": 0.0
+    },
+    "all_constant": [
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 45372.384619614415
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 24990.30390709909
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 45927.70637751822
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 39147.407304362365
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 20566.89190759048
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 17512.56407778357
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 38003.80019882704
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 33090.55931445601
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 41121.96313825443
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 38093.69610850504
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 20895.299236472434
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 18604.854023152977
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 43234.35361961441
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 21413.30515709909
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 45152.27224310962
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 35417.833304362364
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 17937.65190759048
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 15098.228077783566
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 34296.826448827036
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 29075.081814456018
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 36948.03463825443
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 31641.12882624698
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 24879.245486472435
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 22799.021773152977
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 43896.05891800151
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 20428.55350387329
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 47929.77420278704
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 35051.63799253441
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 15779.859007052846
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 12426.229010579265
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 39551.36929560123
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 33219.584999939885
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 39673.98653879207
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 34938.10778054805
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 29538.31377141867
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 27068.141141432545
+      }
+    ],
+    "daily_settings": {
+      "2025-02-10": {
+        "dam_frac": 1.0,
+        "morning": 1.5,
+        "evening": 3.0,
+        "terminal": 0.5,
+        "margin": 0.0
+      },
+      "2025-02-11": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.5,
+        "terminal": 0.5,
+        "margin": 0.0
+      },
+      "2025-02-12": {
+        "dam_frac": 1.0,
+        "morning": 1.5,
+        "evening": 3.0,
+        "terminal": 0.5,
+        "margin": 0.0
+      },
+      "2025-02-13": {
+        "dam_frac": 1.0,
+        "morning": 1.5,
+        "evening": 1.5,
+        "terminal": 0.5,
+        "margin": 15.0
+      },
+      "2025-02-14": {
+        "dam_frac": 0.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 0.0
+      },
+      "2025-02-15": {
+        "dam_frac": 0.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 0.0
+      },
+      "2025-02-16": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 0.0
+      }
+    },
+    "oracle_rt": 78109.87419868383
+  },
+  {
+    "window": "wk2025-04",
+    "start": "2025-04-14",
+    "opt": 76579.78082136664,
+    "perfect_forecast": 93684.5405702492,
+    "best_knobs_daily": 86283.370351399,
+    "best_knobs_week": 81917.61913510233,
+    "week_setting": {
+      "dam_frac": 1.0,
+      "morning": 1.0,
+      "evening": 1.0,
+      "terminal": 0.5,
+      "margin": 15.0
+    },
+    "all_constant": [
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 60926.24124072149
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 60529.57655445718
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 56430.799782778355
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 55992.75998048908
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 33910.95488316569
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 33910.95488316569
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 54692.13348482485
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 57469.27943822987
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 51284.59616392068
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 50085.39413489999
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 44565.74007558677
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 44565.74007558677
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 68216.98424072149
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 70688.14980445718
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 62954.991782778365
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 63931.87073048908
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 40251.793383165685
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 40251.793383165685
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 62098.07023482485
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 65636.09718822986
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 57920.76416392069
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 57031.04513489999
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 51118.377575586775
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 51118.377575586775
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 76579.78082136664
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 81917.61913510233
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 70550.07986342353
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 72941.87756113423
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 47895.89890198289
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 47895.89890198289
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 71080.88683697539
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 75000.35649468147
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 66688.41576607124
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 65379.0845381258
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 59202.27824762979
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 59202.27824762979
+      }
+    ],
+    "daily_settings": {
+      "2025-04-14": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 15.0
+      },
+      "2025-04-15": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 15.0
+      },
+      "2025-04-16": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 0.0
+      },
+      "2025-04-17": {
+        "dam_frac": 0.5,
+        "morning": 1.5,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 15.0
+      },
+      "2025-04-18": {
+        "dam_frac": 0.0,
+        "morning": 1.5,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 0.0
+      },
+      "2025-04-19": {
+        "dam_frac": 0.5,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 0.0
+      },
+      "2025-04-20": {
+        "dam_frac": 1.0,
+        "morning": 1.5,
+        "evening": 3.0,
+        "terminal": 0.5,
+        "margin": 0.0
+      }
+    },
+    "oracle_rt": 106376.68835913911
+  },
+  {
+    "window": "wk2025-05",
+    "start": "2025-05-12",
+    "opt": 140726.673554415,
+    "perfect_forecast": 117407.30456588508,
+    "best_knobs_daily": 305300.5400320424,
+    "best_knobs_week": 246776.9383169887,
+    "week_setting": {
+      "dam_frac": 0.0,
+      "morning": 1.5,
+      "evening": 1.0,
+      "terminal": 0.5,
+      "margin": 0.0
+    },
+    "all_constant": [
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 244724.30200065157
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 244258.61200065157
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 232303.95975154758
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 232261.36477235923
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 214583.4695427217
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 214583.4695427217
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 246776.9383169887
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 245590.24464604407
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 236921.296741373
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 236878.70176218465
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 215961.68186726788
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 215961.68186726788
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 192542.53150065156
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 195834.43150065155
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 183660.28950154758
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 183260.44452235923
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 165684.8785427217
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 165684.8785427217
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 194324.5690669887
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 196786.63289604406
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 187774.65274137302
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 187536.18276218468
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 165372.3496172679
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 165372.3496172679
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 140726.673554415
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 147423.37229097413
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 135129.65765477341
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 134372.56267558507
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 116892.4361959475
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 116892.4361959475
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 142347.89651053707
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 148098.37765142042
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 138851.55467148055
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 138417.2096922922
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 114975.64081888081
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 114975.64081888081
+      }
+    ],
+    "daily_settings": {
+      "2025-05-12": {
+        "dam_frac": 1.0,
+        "morning": 1.5,
+        "evening": 1.5,
+        "terminal": 0.5,
+        "margin": 0.0
+      },
+      "2025-05-13": {
+        "dam_frac": 1.0,
+        "morning": 1.5,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 0.0
+      },
+      "2025-05-14": {
+        "dam_frac": 1.0,
+        "morning": 1.5,
+        "evening": 1.5,
+        "terminal": 0.5,
+        "margin": 0.0
+      },
+      "2025-05-15": {
+        "dam_frac": 1.0,
+        "morning": 1.5,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 15.0
+      },
+      "2025-05-16": {
+        "dam_frac": 0.0,
+        "morning": 1.5,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 0.0
+      },
+      "2025-05-17": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 15.0
+      },
+      "2025-05-18": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 0.0
+      }
+    },
+    "oracle_rt": 284161.2881998108
+  },
+  {
+    "window": "wk2025-07",
+    "start": "2025-07-14",
+    "opt": 38569.418558272635,
+    "perfect_forecast": 51999.28135344086,
+    "best_knobs_daily": 41289.56322875477,
+    "best_knobs_week": 38569.418558272635,
+    "week_setting": {
+      "dam_frac": 1.0,
+      "morning": 1.0,
+      "evening": 1.0,
+      "terminal": 0.5,
+      "margin": 0.0
+    },
+    "all_constant": [
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 14547.483058272634
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 7475.293444039775
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": -1604.4102092727474
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": -1604.4102092727474
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": -2602.1653225806454
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": -2602.1653225806454
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 12231.193534194706
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 2884.906975922074
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": -1420.8772061799036
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": -1018.2585219389507
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": -3728.5901209677413
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": -3728.5901209677413
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 26558.450808272635
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 15559.267194039776
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 8472.084290727254
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 4190.094790727253
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": -2541.4983225806454
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": -2541.4983225806454
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 22665.530034194704
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 10156.803225922074
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 6941.316043820098
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 3170.599728061051
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": -3732.4743709677414
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": -3732.4743709677414
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 38569.418558272635
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 23643.240944039775
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 18541.849790727254
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 11105.890113307898
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": -616.6159381720445
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": -616.6159381720445
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 33049.65630838826
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 17428.699475922076
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 15608.875643282465
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 8896.138547953524
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 146.56478494623707
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 146.56478494623707
+      }
+    ],
+    "daily_settings": {
+      "2025-07-14": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 15.0
+      },
+      "2025-07-15": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 0.0
+      },
+      "2025-07-16": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 0.0
+      },
+      "2025-07-17": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 15.0
+      },
+      "2025-07-18": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 0.0
+      },
+      "2025-07-19": {
+        "dam_frac": 0.0,
+        "morning": 1.5,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 0.0
+      },
+      "2025-07-20": {
+        "dam_frac": 1.0,
+        "morning": 1.5,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 0.0
+      }
+    },
+    "oracle_rt": 39639.06817168147
+  },
+  {
+    "window": "wk2025-08",
+    "start": "2025-08-11",
+    "opt": 106359.75922392646,
+    "perfect_forecast": 130995.61353649235,
+    "best_knobs_daily": 113318.60642307551,
+    "best_knobs_week": 109381.00854393572,
+    "week_setting": {
+      "dam_frac": 1.0,
+      "morning": 1.5,
+      "evening": 1.0,
+      "terminal": 0.5,
+      "margin": 0.0
+    },
+    "all_constant": [
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 39552.08372392647
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 38816.38315915771
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 26202.210017198515
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 26202.210017198515
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 1586.5279613250086
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 1586.5279613250086
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 39833.730385333576
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 39089.111078881964
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 23797.015186668985
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 23174.67493346052
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 2184.149821222107
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 2184.149821222107
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 72955.44347392647
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 73602.93940915771
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 60686.62451719852
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 60686.62451719852
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 33548.156461325
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 33548.156461325
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 74546.66488533356
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 74300.60282888197
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 58776.506686668974
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 58281.54543346052
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 34324.5183212221
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 34324.5183212221
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 106359.75922392646
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 107932.72549786739
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 94714.1648559082
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 94714.1648559082
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 64613.121254335754
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 64613.121254335754
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 109381.00854393572
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 109069.69737726905
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 93360.56054419586
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 93025.03321303042
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 65568.36217337265
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 65568.36217337265
+      }
+    ],
+    "daily_settings": {
+      "2025-08-11": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 0.0
+      },
+      "2025-08-12": {
+        "dam_frac": 1.0,
+        "morning": 1.5,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 15.0
+      },
+      "2025-08-13": {
+        "dam_frac": 1.0,
+        "morning": 1.5,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 15.0
+      },
+      "2025-08-14": {
+        "dam_frac": 1.0,
+        "morning": 1.5,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 0.0
+      },
+      "2025-08-15": {
+        "dam_frac": 1.0,
+        "morning": 1.5,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 0.0
+      },
+      "2025-08-16": {
+        "dam_frac": 0.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 0.0
+      },
+      "2025-08-17": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 0.0
+      }
+    },
+    "oracle_rt": 83028.28953192098
+  },
+  {
+    "window": "wk2025-10",
+    "start": "2025-10-13",
+    "opt": 67381.862833738,
+    "perfect_forecast": 71043.77966650741,
+    "best_knobs_daily": 72817.71908373802,
+    "best_knobs_week": 67381.862833738,
+    "week_setting": {
+      "dam_frac": 1.0,
+      "morning": 1.0,
+      "evening": 1.0,
+      "terminal": 0.5,
+      "margin": 0.0
+    },
+    "all_constant": [
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 50537.42658373801
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 49753.17658373801
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 37879.26511692104
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 37879.26511692104
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 24.849502688174198
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 24.849502688174198
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 38627.653073332185
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 38676.66513773269
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 33874.58413848422
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 33874.58413848422
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 1590.0327816799656
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 1590.0327816799656
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 58960.61633373801
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 56820.39583373801
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 43772.92486692103
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 43772.92486692103
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 5325.439752688174
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 5325.439752688174
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 46218.79157333218
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 44865.522387732686
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 38919.49263848422
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 38919.49263848422
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 6693.1137816799655
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 6693.1137816799655
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 67381.862833738
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 64978.884822985325
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 50757.37335616835
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 50757.37335616835
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 12494.346411290326
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 12494.346411290326
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 51807.049546450464
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 50712.47298988323
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 43029.40440730142
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 43029.40440730142
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 11615.238843507923
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 11615.238843507923
+      }
+    ],
+    "daily_settings": {
+      "2025-10-13": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 15.0
+      },
+      "2025-10-14": {
+        "dam_frac": 0.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 0.0
+      },
+      "2025-10-15": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 0.0
+      },
+      "2025-10-16": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 0.0
+      },
+      "2025-10-17": {
+        "dam_frac": 0.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 0.0
+      },
+      "2025-10-18": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 15.0
+      },
+      "2025-10-19": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 0.0
+      }
+    },
+    "oracle_rt": 68264.92776339625
+  },
+  {
+    "window": "wk2025-11",
+    "start": "2025-11-10",
+    "opt": 71252.82031081179,
+    "perfect_forecast": 85851.71786721007,
+    "best_knobs_daily": 79172.3416844388,
+    "best_knobs_week": 73200.83284347453,
+    "week_setting": {
+      "dam_frac": 1.0,
+      "morning": 1.0,
+      "evening": 1.0,
+      "terminal": 0.5,
+      "margin": 15.0
+    },
+    "all_constant": [
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 45206.70442102685
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 43792.642222506794
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 34037.62867585848
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 33585.503719216096
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": -1027.1815014741587
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": -1027.1815014741587
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 40026.07940860215
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 38393.67956584576
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 36696.16527864493
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 36696.16527864493
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": -1027.1815014741587
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": -1027.1815014741587
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 57900.370969413954
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 58037.24002089389
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 47601.00322424558
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 46765.50326760319
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 9576.206998525839
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 9576.206998525839
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 53282.431658602145
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 51932.242565845765
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 49578.22002864493
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 49578.22002864493
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 10457.61449852584
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 10457.61449852584
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 71252.82031081179
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 73200.83284347453
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 62054.861546826214
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 60835.986590183835
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 23161.19105228928
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 23161.19105228928
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 67385.14443817204
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 66545.82091261997
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 63591.41521412879
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 63591.41521412879
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 24924.006052289278
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 24924.006052289278
+      }
+    ],
+    "daily_settings": {
+      "2025-11-10": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 0.0
+      },
+      "2025-11-11": {
+        "dam_frac": 0.0,
+        "morning": 1.5,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 0.0
+      },
+      "2025-11-12": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 15.0
+      },
+      "2025-11-13": {
+        "dam_frac": 0.0,
+        "morning": 1.5,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 0.0
+      },
+      "2025-11-14": {
+        "dam_frac": 1.0,
+        "morning": 1.5,
+        "evening": 1.5,
+        "terminal": 0.5,
+        "margin": 0.0
+      },
+      "2025-11-15": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 15.0
+      },
+      "2025-11-16": {
+        "dam_frac": 1.0,
+        "morning": 1.5,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 15.0
+      }
+    },
+    "oracle_rt": 75907.83717829316
+  },
+  {
+    "window": "wk2024-01",
+    "start": "2024-01-08",
+    "opt": 57558.8399322176,
+    "perfect_forecast": 67203.62574653138,
+    "best_knobs_daily": 71525.0265489941,
+    "best_knobs_week": 59518.75668490577,
+    "week_setting": {
+      "dam_frac": 0.0,
+      "morning": 1.0,
+      "evening": 1.0,
+      "terminal": 0.5,
+      "margin": 0.0
+    },
+    "all_constant": [
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 59518.75668490577
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 34619.00178517748
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 51899.64130824372
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 42595.022295352064
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 11397.013964909238
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 11397.013964909238
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 42168.506685975255
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 32725.421790380395
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 36878.18413105561
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 38103.65237822292
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 20371.729472019884
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 20371.729472019884
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 57068.203434905765
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 36731.55028517748
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 48570.124058243724
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 38840.64354535207
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 7905.232464909239
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 7905.232464909239
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 36921.602435975256
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 27328.04029038039
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 33419.451631055614
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 35845.054128222924
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 17093.878722019886
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 17093.878722019886
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 57558.8399322176
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 38844.098785177484
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 43970.07946684587
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 35708.48017169615
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 4459.2004165221415
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 4459.2004165221415
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 34923.684212856984
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 24270.97153500405
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 31134.980031593248
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 34119.62066585733
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 16434.466595675804
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 16434.466595675804
+      }
+    ],
+    "daily_settings": {
+      "2024-01-08": {
+        "dam_frac": 0.5,
+        "morning": 1.0,
+        "evening": 1.5,
+        "terminal": 0.5,
+        "margin": 15.0
+      },
+      "2024-01-09": {
+        "dam_frac": 0.0,
+        "morning": 1.5,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 0.0
+      },
+      "2024-01-10": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 0.0
+      },
+      "2024-01-11": {
+        "dam_frac": 0.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 0.0
+      },
+      "2024-01-12": {
+        "dam_frac": 0.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 0.0
+      },
+      "2024-01-13": {
+        "dam_frac": 0.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 0.0
+      },
+      "2024-01-14": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.5,
+        "terminal": 0.5,
+        "margin": 0.0
+      }
+    },
+    "oracle_rt": 92635.13854136236
+  },
+  {
+    "window": "wk2024-03",
+    "start": "2024-03-11",
+    "opt": 62137.82780789427,
+    "perfect_forecast": 89693.95087240895,
+    "best_knobs_daily": 76812.6772648283,
+    "best_knobs_week": 62137.82780789427,
+    "week_setting": {
+      "dam_frac": 1.0,
+      "morning": 1.0,
+      "evening": 1.0,
+      "terminal": 0.5,
+      "margin": 0.0
+    },
+    "all_constant": [
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 37161.30736972222
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 34785.51207697421
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 26941.414165365943
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 25985.105052889066
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 9576.392368915482
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 9576.392368915482
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 28852.21603410221
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 32193.953001777663
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 26122.88064993063
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 25975.61887978379
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 8917.371954994798
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 8917.371954994798
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 48193.233619722225
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 46061.34707697422
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 38270.991665365946
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 37383.95580288906
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 19966.76311891548
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 19966.76311891548
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 40059.3390341022
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 42039.79475177766
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 36401.57314993063
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 36254.31137978379
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 18380.215723812
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 18380.215723812
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 62137.82780789427
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 48047.93876514626
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 51482.33271375304
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 50666.44235127616
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 28428.727519453118
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 28428.727519453118
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 53435.48648571511
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 55529.76846683142
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 49189.12405046826
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 49041.86228032142
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 25713.46833133889
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 25713.46833133889
+      }
+    ],
+    "daily_settings": {
+      "2024-03-11": {
+        "dam_frac": 0.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 0.0
+      },
+      "2024-03-12": {
+        "dam_frac": 1.0,
+        "morning": 1.5,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 0.0
+      },
+      "2024-03-13": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 0.0
+      },
+      "2024-03-14": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 0.0
+      },
+      "2024-03-15": {
+        "dam_frac": 1.0,
+        "morning": 1.5,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 0.0
+      },
+      "2024-03-16": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 3.0,
+        "terminal": 0.5,
+        "margin": 0.0
+      },
+      "2024-03-17": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 15.0
+      }
+    },
+    "oracle_rt": 84471.12373330422
+  },
+  {
+    "window": "wk2024-05",
+    "start": "2024-05-13",
+    "opt": 191807.4283519482,
+    "perfect_forecast": 279560.9618176188,
+    "best_knobs_daily": 211087.4329197306,
+    "best_knobs_week": 207809.68278240258,
+    "week_setting": {
+      "dam_frac": 1.0,
+      "morning": 1.5,
+      "evening": 1.0,
+      "terminal": 0.5,
+      "margin": 0.0
+    },
+    "all_constant": [
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 17923.34967452885
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 17923.34967452885
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 17946.63717452885
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 17946.63717452885
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 9356.779869638109
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 9356.779869638109
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 23421.689747456352
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 23421.689747456352
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 12869.797063215401
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 12869.797063215401
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 4071.5159852295074
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 4071.5159852295074
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 104681.59292452884
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 104681.59292452884
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 100651.81217452885
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 100651.81217452885
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 69658.36236963811
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 69658.36236963811
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 115012.59474745636
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 115012.59474745636
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 98851.3613132154
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 98851.3613132154
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 86376.2757352295
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 86376.2757352295
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 191807.4283519482
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 191807.4283519482
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 183771.85806969015
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 183771.85806969015
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 130129.33685350907
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 130129.33685350907
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 207809.68278240258
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 207809.68278240258
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 186618.5634019251
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 186618.5634019251
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 170821.56789383164
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 170821.56789383164
+      }
+    ],
+    "daily_settings": {
+      "2024-05-13": {
+        "dam_frac": 1.0,
+        "morning": 1.5,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 0.0
+      },
+      "2024-05-14": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 0.0
+      },
+      "2024-05-15": {
+        "dam_frac": 0.5,
+        "morning": 1.5,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 0.0
+      },
+      "2024-05-16": {
+        "dam_frac": 1.0,
+        "morning": 1.5,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 0.0
+      },
+      "2024-05-17": {
+        "dam_frac": 1.0,
+        "morning": 1.5,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 0.0
+      },
+      "2024-05-18": {
+        "dam_frac": 0.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 0.0
+      },
+      "2024-05-19": {
+        "dam_frac": 0.0,
+        "morning": 1.0,
+        "evening": 1.5,
+        "terminal": 0.5,
+        "margin": 0.0
+      }
+    },
+    "oracle_rt": 95934.50399616403
+  },
+  {
+    "window": "wk2024-07",
+    "start": "2024-07-08",
+    "opt": 31093.33101413458,
+    "perfect_forecast": 37563.476067331605,
+    "best_knobs_daily": 35017.58851413458,
+    "best_knobs_week": 31093.33101413458,
+    "week_setting": {
+      "dam_frac": 1.0,
+      "morning": 1.0,
+      "evening": 1.0,
+      "terminal": 0.5,
+      "margin": 0.0
+    },
+    "all_constant": [
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 14128.344764134581
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 11133.554955486183
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 6919.553716614638
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 6235.234247311828
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 4997.1702688172045
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 4997.1702688172045
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 13160.358620938838
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 9802.785164036306
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 6827.396512313562
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 6147.922419354839
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 4905.013064516129
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 4905.013064516129
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 22611.656014134584
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 19975.663705486186
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 15363.108466614636
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 14550.254247311826
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 7540.250018817203
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 7540.250018817203
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 20381.13812093884
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 19114.26266403631
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 14719.530012313562
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 14458.946919354838
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 11024.26506451613
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 11024.26506451613
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 31093.33101413458
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 28816.728705486184
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 23803.95246661464
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 22863.251747311828
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 10080.619018817204
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 10080.619018817204
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 27381.20363706787
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 28425.74016403631
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 22370.669028442593
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 22549.25743548387
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 16901.44808064516
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 16901.44808064516
+      }
+    ],
+    "daily_settings": {
+      "2024-07-08": {
+        "dam_frac": 0.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 0.0
+      },
+      "2024-07-09": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 15.0
+      },
+      "2024-07-10": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 15.0
+      },
+      "2024-07-11": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 0.0
+      },
+      "2024-07-12": {
+        "dam_frac": 1.0,
+        "morning": 1.5,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 0.0
+      },
+      "2024-07-13": {
+        "dam_frac": 0.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 0.0
+      },
+      "2024-07-14": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 0.0
+      }
+    },
+    "oracle_rt": 29569.641538288954
+  },
+  {
+    "window": "wk2024-09",
+    "start": "2024-09-09",
+    "opt": 40503.107929066944,
+    "perfect_forecast": 45511.60716900798,
+    "best_knobs_daily": 63395.015596629666,
+    "best_knobs_week": 46856.759011157366,
+    "week_setting": {
+      "dam_frac": 0.0,
+      "morning": 1.5,
+      "evening": 1.0,
+      "terminal": 0.5,
+      "margin": 0.0
+    },
+    "all_constant": [
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 45785.87680003469
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 42214.825458954794
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 40735.99921814661
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 39930.91353228697
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 25223.260522401437
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 25223.260522401437
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 46856.759011157366
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 41954.908024338074
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 42326.957259943345
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 40229.89231197248
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 29666.773750578104
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 29666.773750578104
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 43134.08805003469
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 38928.268958954795
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 38954.146218146605
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 36516.103282286975
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 27117.268772401432
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 27117.268772401432
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 44552.37526115736
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 39016.40602433808
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 40047.58175994335
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 37402.77806197248
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 30253.4687505781
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 30253.4687505781
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 40503.107929066944
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 35641.84945895479
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 37193.73784717887
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 33101.65528228697
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 29020.580307347675
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 29020.580307347675
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 42046.30634717886
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 36077.90402433807
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 37573.730345964854
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 34468.663360359584
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 30615.988212943692
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 30615.988212943692
+      }
+    ],
+    "daily_settings": {
+      "2024-09-09": {
+        "dam_frac": 0.0,
+        "morning": 1.5,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 0.0
+      },
+      "2024-09-10": {
+        "dam_frac": 0.0,
+        "morning": 1.5,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 0.0
+      },
+      "2024-09-11": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 0.0
+      },
+      "2024-09-12": {
+        "dam_frac": 1.0,
+        "morning": 1.5,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 0.0
+      },
+      "2024-09-13": {
+        "dam_frac": 1.0,
+        "morning": 1.5,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 0.0
+      },
+      "2024-09-14": {
+        "dam_frac": 1.0,
+        "morning": 1.5,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 0.0
+      },
+      "2024-09-15": {
+        "dam_frac": 0.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 15.0
+      }
+    },
+    "oracle_rt": 63651.22611167657
+  },
+  {
+    "window": "wk2024-11",
+    "start": "2024-11-11",
+    "opt": 284111.920841206,
+    "perfect_forecast": 234743.22704851453,
+    "best_knobs_daily": 325179.14347787644,
+    "best_knobs_week": 306923.16582307214,
+    "week_setting": {
+      "dam_frac": 1.0,
+      "morning": 1.5,
+      "evening": 3.0,
+      "terminal": 0.5,
+      "margin": 0.0
+    },
+    "all_constant": [
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 274344.6212229264
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 274081.4590929114
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 269914.0420155903
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 268060.1353067222
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 282120.7821886924
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 282120.7821886924
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 60394.84481346111
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 134322.69537143034
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 258123.04807337563
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 255342.7137298099
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 291003.40732038394
+      },
+      {
+        "setting": {
+          "dam_frac": 0.0,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 291003.40732038394
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 274674.39547292644
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 275485.88184291136
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 270929.5200155903
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 269539.11330672225
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 287781.0061886924
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 287781.0061886924
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 62165.47917905251
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 135320.73073702177
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 260685.21468896698
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 258617.5978454013
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 297649.73893597536
+      },
+      {
+        "setting": {
+          "dam_frac": 0.5,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 297649.73893597536
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 284111.920841206
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 278378.3394907608
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 274067.3189188161
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 272505.81570457167
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 294891.8561779397
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.0,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 294891.8561779397
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 65391.67951776219
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 1.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 137777.90110261313
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 265539.7993099347
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 1.5,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 263553.8619018529
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 0.0
+        },
+        "net": 306923.16582307214
+      },
+      {
+        "setting": {
+          "dam_frac": 1.0,
+          "morning": 1.5,
+          "evening": 3.0,
+          "terminal": 0.5,
+          "margin": 15.0
+        },
+        "net": 306923.16582307214
+      }
+    ],
+    "daily_settings": {
+      "2024-11-11": {
+        "dam_frac": 1.0,
+        "morning": 1.5,
+        "evening": 3.0,
+        "terminal": 0.5,
+        "margin": 0.0
+      },
+      "2024-11-12": {
+        "dam_frac": 0.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 0.0
+      },
+      "2024-11-13": {
+        "dam_frac": 1.0,
+        "morning": 1.5,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 0.0
+      },
+      "2024-11-14": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 0.0
+      },
+      "2024-11-15": {
+        "dam_frac": 1.0,
+        "morning": 1.5,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 15.0
+      },
+      "2024-11-16": {
+        "dam_frac": 1.0,
+        "morning": 1.0,
+        "evening": 1.0,
+        "terminal": 0.5,
+        "margin": 0.0
+      },
+      "2024-11-17": {
+        "dam_frac": 0.0,
+        "morning": 1.5,
+        "evening": 3.0,
+        "terminal": 0.5,
+        "margin": 0.0
+      }
+    },
+    "oracle_rt": 361797.48356506415
+  }
+]
