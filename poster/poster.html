@@ -4,223 +4,253 @@
 <meta charset="utf-8">
 <title>GridBid poster</title>
 <style>
-  /* 48 x 36 in landscape. Render: bash poster/build.sh. Figures: POSTER=1 uv run python scripts/figures.py */
+  /* 48 x 36 in landscape, layout modeled on the NAPS 2026 poster (white header, lavender field,
+     white cards with navy title bars, 3 columns 13 / 19.5 / 13 in, white footer).
+     Render: bash poster/build.sh. Figures: POSTER=1 uv run python scripts/figures.py
+     Previous versions: poster_v1.html, poster_v2.html, poster_v3.html */
   @page { size: 48in 36in; margin: 0; }
   :root {
-    --ink: #191919; --ink2: #555; --line: #dcdcdc; --card: #f6f7f9;
-    --blue: #257de0; --blue-dark: #1757ac; --orange: #f47230;
+    --navy: #14154c; --field: #e4e4f5; --ink: #202334; --muted: #73758e; --tint: #f1f1fa;
+    --blue: #257de0; --aqua: #00a383; --orange: #f47230;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; background: #fff; }
   body {
     width: 48in; height: 36in; overflow: hidden; color: var(--ink);
-    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 27pt; line-height: 1.32;
+    font-family: Arial, "Helvetica Neue", Helvetica, sans-serif; font-size: 31pt; line-height: 1.3;
     -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    display: flex; flex-direction: column;
   }
-  header {
-    height: 3.8in; padding: 0.5in 0.9in 0.45in; background: var(--ink); color: #fff;
-    display: flex; justify-content: space-between; align-items: flex-end;
-  }
-  header h1 { margin: 0; font-size: 92pt; line-height: 1.02; letter-spacing: -0.5pt; font-weight: 700; }
-  header h1 span { color: #84b9f3; }
-  header .sub { margin-top: 0.22in; font-size: 33pt; color: #d6d6d6; }
-  header .who { text-align: right; font-size: 25pt; color: #d6d6d6; line-height: 1.45; flex: none; }
-  header .who b { color: #fff; font-size: 31pt; }
+
+  /* ---------- header ---------- */
+  header { height: 4.45in; position: relative; text-align: center; color: var(--navy); flex: none; }
+  header .logo { position: absolute; left: 0.5in; top: 0.75in; width: 7.2in; }
+  header .event { position: absolute; right: 0.65in; top: 0.85in; width: 6.8in; text-align: right;
+                  font-size: 30pt; font-weight: 700; line-height: 1.3; }
+  header .event span { font-weight: 400; color: var(--muted); font-size: 26pt; }
+  header h1 { margin: 0; padding-top: 0.45in; font-size: 70pt; line-height: 1.1; font-weight: 700; }
+  header .authors { font-size: 42pt; margin-top: 0.12in; }
+  header .affil { font-size: 28pt; margin-top: 0.02in; }
+  header .finding { position: absolute; left: 0.65in; right: 0.65in; bottom: 0.2in; font-size: 36pt; font-weight: 700; }
+
+  /* ---------- body field ---------- */
   main {
-    height: 32.2in; padding: 0.5in 0.9in 0.5in;
-    display: grid; grid-template-columns: 13.6in 15.2in 15.4in; gap: 0.55in;
+    flex: 1; background: var(--field); padding: 0.4in 0.65in;
+    display: grid; grid-template-columns: 13in 19.5in 13in; gap: 0.5in; min-height: 0;
   }
-  .col { display: flex; flex-direction: column; gap: 0.34in; min-height: 0; }
-  section { background: var(--card); border-radius: 0.14in; padding: 0.3in 0.36in; }
-  section.fig { background: none; padding: 0; }
-  h2 {
-    margin: 0 0 0.14in; font-size: 36pt; line-height: 1.1; color: var(--blue-dark);
-    display: flex; gap: 0.16in; align-items: baseline;
+  .col { display: flex; flex-direction: column; gap: 0.45in; min-height: 0; }
+  section { background: #fff; display: flex; flex-direction: column; }
+  section.grow { flex: 1; }
+  section > h2 {
+    margin: 0; background: var(--navy); color: #fff; font-size: 44pt; line-height: 1;
+    height: 1.1in; display: flex; align-items: center; padding: 0 0.35in; flex: none;
   }
-  h2 .n { color: #fff; background: var(--blue); border-radius: 50%; width: 0.6in; height: 0.6in;
-          display: inline-flex; align-items: center; justify-content: center; font-size: 25pt; flex: none;
-          transform: translateY(-0.04in); }
-  h3 { margin: 0 0 0.12in; font-size: 31pt; line-height: 1.15; font-weight: 700; }
-  h3 .tag { display: block; font-size: 21pt; font-weight: 400; color: var(--ink2); margin-top: 0.04in; }
+  .in { padding: 0.28in 0.35in 0.3in; flex: 1; display: flex; flex-direction: column; }
+  .grow .in > img { margin: auto 0; }
+  .cap { font-size: 25pt; color: var(--muted); margin: 0 0 0.08in; line-height: 1.25; }
   p { margin: 0 0 0.14in; }
   p:last-child { margin-bottom: 0; }
-  .small { font-size: 23pt; color: var(--ink2); line-height: 1.3; }
-  ul { margin: 0.04in 0 0; padding-left: 0.42in; }
+  .small { font-size: 28pt; line-height: 1.3; }
+  .lead { font-size: 32pt; font-weight: 700; color: var(--navy); line-height: 1.25; }
+  ul { margin: 0.04in 0 0; padding-left: 0.44in; }
   li { margin-bottom: 0.08in; }
+  li:last-child { margin-bottom: 0; }
   img { width: 100%; display: block; }
-  table { border-collapse: collapse; width: 100%; font-size: 22.5pt; line-height: 1.22; }
-  th, td { text-align: left; padding: 0.06in 0.1in; border-bottom: 1.5pt solid var(--line); vertical-align: top; }
-  th { color: var(--ink2); font-weight: 600; border-bottom: 2pt solid #bbb; }
-  td:first-child { white-space: nowrap; font-weight: 700; }
-  .flow { display: grid; grid-template-columns: 1fr 0.42in 1fr 0.42in 1fr; align-items: center; margin: 0.12in 0 0.08in; }
-  .box { background: #fff; border: 2.5pt solid var(--blue); border-radius: 0.1in; padding: 0.12in;
-         text-align: center; font-size: 21pt; line-height: 1.2; min-height: 1.4in; display: flex;
-         flex-direction: column; justify-content: center; }
-  .box b { display: block; font-size: 22pt; margin-bottom: 0.04in; }
-  .box.gray { border-color: #9a9a9a; }
-  .arrow { text-align: center; color: var(--blue); font-size: 34pt; font-weight: 700; }
-  .loopback { text-align: center; font-size: 20.5pt; color: var(--ink2); }
-  .findings { background: #eaf2fd; border: 3pt solid var(--blue); }
-  .finding { display: grid; grid-template-columns: 0.5in 1fr; gap: 0.1in; margin-bottom: 0.16in; }
-  .finding:last-child { margin-bottom: 0; }
-  .finding .k { font-size: 32pt; font-weight: 800; color: var(--blue); line-height: 1.05; }
-  .finding .t b { font-size: 28pt; }
-  .stat { font-size: 23.5pt; color: var(--ink2); line-height: 1.28; }
-  .warn { background: #fdf1ec; border-left: 0.12in solid var(--orange); }
-  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0.3in; }
-  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.16in; margin-top: 0.12in; }
-  .kpi { background: #fff; border-radius: 0.1in; padding: 0.12in 0.16in; }
-  .kpi .v { font-size: 44pt; font-weight: 800; color: var(--blue-dark); line-height: 1.05; }
-  .kpi .l { font-size: 20.5pt; color: var(--ink2); line-height: 1.2; }
-  .fill { background: #fff3a8; padding: 0 0.06in; }
+  b.n { color: var(--navy); }
+
+  /* harness loop */
+  .loop { display: grid; grid-template-columns: 1fr 0.55in 1fr; grid-template-rows: auto 0.45in auto; margin: 0.04in 0 0.06in; }
+  .node { background: var(--tint); border: 2.5pt solid var(--navy); padding: 0.1in 0.14in;
+          font-size: 22pt; line-height: 1.22; color: var(--muted); }
+  .node b { display: block; font-size: 27pt; color: var(--navy); margin-bottom: 0.03in; }
+  .node.llm { border-color: var(--aqua); }
+  .node.sim { border-color: #9a9a9a; }
+  .a { display: flex; align-items: center; justify-content: center; color: var(--navy); font-size: 34pt; font-weight: 800; }
+  .sub3 { font-size: 27pt; font-weight: 700; color: var(--navy); margin: 0.16in 0 0.04in; }
+  .knobs { display: grid; grid-template-columns: auto 1fr; gap: 0.05in 0.16in; font-size: 24pt; line-height: 1.22; align-items: baseline; }
+  .knobs .t { font-weight: 700; color: var(--navy); }
+  .meas { display: grid; grid-template-columns: 1fr 1fr; gap: 0.14in; margin-top: 0.06in; }
+  .m { background: var(--tint); padding: 0.1in 0.14in; font-size: 22pt; line-height: 1.2; color: var(--muted); }
+  .m .v { font-size: 42pt; font-weight: 800; color: var(--navy); line-height: 1.05; }
+
+  /* trust paths */
+  .paths { display: grid; grid-template-columns: 1fr 1fr; gap: 0.24in; margin-top: 0.16in; }
+  .path { background: var(--tint); padding: 0.14in 0.2in; border-top: 0.1in solid var(--blue); }
+  .path.sol { border-top-color: var(--aqua); }
+  .path .who { font-weight: 700; font-size: 28pt; color: var(--navy); }
+  .path .steps { font-family: Menlo, Consolas, monospace; font-size: 23pt; line-height: 1.4; margin: 0.04in 0; }
+  .path .res { font-size: 25pt; color: var(--ink); line-height: 1.25; }
+
+  /* conclusions */
+  .tk { display: grid; grid-template-columns: 0.6in 1fr; gap: 0.06in; }
+  .tk .k { font-size: 40pt; font-weight: 800; color: var(--blue); line-height: 1.05; }
+  .tk b { font-size: 33pt; color: var(--navy); line-height: 1.2; display: block; }
+  .tk .s { font-size: 28pt; color: var(--ink); line-height: 1.26; margin-top: 0.04in; }
+  .grow .in:has(.tk) { justify-content: space-between; }
+  .scope { background: var(--tint); padding: 0.16in 0.22in; font-size: 25pt; line-height: 1.28; }
+  .scope b { color: var(--navy); }
+
+  /* ---------- footer ---------- */
+  footer { height: 1.75in; flex: none; display: grid; grid-template-columns: 1fr 15in; gap: 1in;
+           padding: 0.18in 0.95in 0; font-size: 22pt; line-height: 1.3; }
+  footer b { color: var(--navy); font-size: 24pt; }
+  footer .r { text-align: right; color: var(--navy); font-size: 24pt; }
 </style>
 </head>
 <body>
 <header>
-  <div>
-    <h1>GridBid: can a <span>cheap</span> LLM agent run a grid battery?</h1>
-    <div class="sub">LLM agents bid a 100 MW battery into ERCOT's day-ahead and real-time markets.
-      We compare agent designs and models by profit on held-out 2025 prices.</div>
-  </div>
-  <div class="who"><b>Sam Chung</b><br>CS2680 · Fall 2026 · Product track<br>Harvard University</div>
+  <img class="logo" src="seas_logo.png" alt="Harvard John A. Paulson School of Engineering and Applied Sciences">
+  <div class="event">CS2680 · Fall 2026<br>Product track<br><span>Poster session · Dec 7</span></div>
+  <h1>Can an LLM agent beat a battery-trading optimizer?</h1>
+  <div class="authors">Samuel Chung</div>
+  <div class="affil">Harvard SEAS</div>
+  <div class="finding">No agent reliably beat the optimizer. The best one tied it by trusting it; the biggest model didn't, and earned less.</div>
 </header>
 
 <main>
-  <!-- ============ column 1: problem, setup, battery size ============ -->
+  <!-- ============ column 1: question, harness, attempt 1 ============ -->
   <div class="col">
     <section>
-      <h2><span class="n">1</span>The job</h2>
-      <p>A battery operator earns by buying power when it is cheap and selling it when it is expensive.
-        Each day it must <b>commit day-ahead</b> (bids for every hour of tomorrow, due 10:00 today), then
-        <b>trade in real time</b>, where prices can spike far above the day-ahead price.</p>
-      <p>Optimization software and analysts do this today. Can an LLM agent do the analyst's part,
-        and which design and model does it need?</p>
-    </section>
-
-    <section>
-      <h2><span class="n">2</span>The simulator</h2>
-      <div class="flow">
-        <div class="box gray"><b>Published prices</b>only what was public at decision time</div>
-        <div class="arrow">→</div>
-        <div class="box"><b>Agent</b>LLM + tools<br>(levels L0–L4)</div>
-        <div class="arrow">→</div>
-        <div class="box"><b>Bids</b>day-ahead curves, then real-time</div>
-      </div>
-      <div class="loopback">↻ Cleared and settled at the actual 2025 prices; each day's profit is fed back to the agent</div>
-      <ul class="small" style="margin-top:0.12in">
-        <li>ERCOT HB_WEST hub. Battery: 100 MW / 200 MWh, 93% efficiency each way, $10/MWh wear.
-          The simulator enforces power and energy limits. Energy only, no hedging.</li>
-        <li><b>No peeking:</b> a test scrambles all unpublished prices and checks that every message the agent sees stays identical.
-          Dates are masked.</li>
-        <li><b>Metric:</b> net profit as % of what a perfect-foresight real-time trader earns on the same days.</li>
-      </ul>
-    </section>
-
-    <section>
-      <h2><span class="n">3</span>What we compared</h2>
-      <table>
-        <tr><th>Operator</th><th>What it gets</th></tr>
-        <tr><td>Chat</td><td>The data pasted into a plain chat once a day ("give me an hourly schedule"). The required baseline.</td></tr>
-        <tr><td>L0</td><td>7 days of prices and daily profit feedback; writes bid curves itself</td></tr>
-        <tr><td>L1</td><td>+ price lookups and a bid checker (replays bids on the last 7 days)</td></tr>
-        <tr><td>L2</td><td>+ a price forecast</td></tr>
-        <tr><td>L3</td><td>+ the optimizer as a tool, with its 7-day track record</td></tr>
-        <tr><td>L4</td><td>+ backtests; submits a strategy instead of bids</td></tr>
-        <tr><td>No LLM</td><td>Rolling optimizer (industry-style LP), backtest selector, threshold rule</td></tr>
-      </table>
-      <p class="small" style="margin-top:0.12in">Models: gpt-6-luna and claude-haiku-5.5 (cheap), gpt-6.2-sol (frontier, ~25× the token price).
-        Harness tuned on 2024 data and <b>frozen before any 2025 run</b>. Test set: 8 sampled weeks of 2025.</p>
-      <div class="kpis">
-        <div class="kpi"><div class="v">470+</div><div class="l">agent runs</div></div>
-        <div class="kpi"><div class="v">3,200</div><div class="l">simulated trading days</div></div>
-        <div class="kpi"><div class="v">$56</div><div class="l">total API cost</div></div>
+      <h2>Motivation &amp; question</h2>
+      <div class="in">
+        <p>A battery earns money by <b>charging when power is cheap and selling when it's expensive</b>.
+          Every day it bids for each hour of tomorrow (day-ahead), then trades again in real time.
+          Today an <b>optimizer</b> (price forecast + linear program) does this.</p>
+        <p class="lead">Can an LLM agent trading a 100 MW battery in Texas (ERCOT) do better?</p>
+        <p class="small" style="color:var(--muted)"><b class="n">Score:</b> profit as % of a trader who knew real-time prices
+          in advance. Tuned on 2024, frozen, tested on 8 weeks of 2025, mostly 3 repeats.</p>
       </div>
     </section>
 
     <section>
-      <h3>Longer batteries earn more, and the optimizer captures more of it
-        <span class="tag">Net profit, full year 2025 at HB_WEST, no LLM</span></h3>
-      <img src="../results/figures/poster/5_battery_size.svg" alt="Profit per kW-year by battery duration">
+      <h2>The harness we built</h2>
+      <div class="in">
+        <div class="loop">
+          <div class="node"><b>① Context</b>7 days of prices, profit vs perfect foresight, last result. Real dates hidden.</div>
+          <div class="a">→</div>
+          <div class="node llm"><b>② Agent loop</b>LLM ⇄ tools, ≤ 8 turns. Bad JSON or bids are bounced back with the error.</div>
+          <div class="a">↑</div><div></div><div class="a">↓</div>
+          <div class="node"><b>④ Feedback</b>daily profit + errors go into the next context</div>
+          <div class="a">←</div>
+          <div class="node sim"><b>③ Market simulator</b>clears bids at real 15-min ERCOT prices; enforces battery physics</div>
+        </div>
+        <div class="sub3">Each experiment changes one part of the loop:</div>
+        <div class="knobs">
+          <span class="t">Tools</span><span>L0 none → L1 data → L2 forecast → L3 optimizer → L4 backtest</span>
+          <span class="t">Trust</span><span>does the agent submit the optimizer's plan or rewrite it?</span>
+          <span class="t">Memory</span><span>weekly hindsight reviews + a notebook it rewrites</span>
+        </div>
+        <div class="sub3">Measured one level deeper:</div>
+        <div class="meas">
+          <div class="m"><div class="v">7,900</div>agent decisions: 19k LLM calls, 11k tool calls</div>
+          <div class="m"><div class="v">63%</div>of prompt tokens served from cache → <b>39% cheaper</b> ($105 vs $173)</div>
+          <div class="m"><div class="v">0.09%</div>of decisions left idle: 3% of replies were malformed, bounced back and fixed</div>
+          <div class="m"><div class="v">57</div>tests, incl. proof that no prompt changes when future prices change</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="grow">
+      <h2>Attempt 1: better tools</h2>
+      <div class="in">
+        <p class="cap">Profit, % of perfect-foresight real-time profit, 6 normal weeks. Each step adds one tool.</p>
+        <img src="../results/figures/poster/2_tool_ladder.svg" alt="Profit by tool level L0 to L4 for each model">
+        <p class="small" style="margin-top:0.1in">Tools help; the biggest jump is <b>handing the agent the optimizer</b> (L3).
+          Even then, the best agent only reaches the optimizer's level.</p>
+      </div>
     </section>
   </div>
 
-  <!-- ============ column 2: findings and main results ============ -->
+  <!-- ============ column 2: result, trust, learning ============ -->
   <div class="col">
-    <section class="findings">
-      <h2>Findings</h2>
-      <div class="finding"><div class="k">1</div><div class="t"><b>Give the agent the optimizer, not just the data.</b>
-        <div class="stat">With the optimizer tool, cheap agents beat a frontier model in plain chat in 6 of 6 normal weeks
-          (+20 to +29 points; 90% intervals exclude zero).</div></div></div>
-      <div class="finding"><div class="k">2</div><div class="t"><b>A cheap model is enough.</b>
-        <div class="stat">L3 with gpt-6-luna matched the optimizer (89% vs 91%; difference −2, interval −7 to +2) and did no worse
-          than the frontier model, at about 1/35 of the API cost.</div></div></div>
-      <div class="finding"><div class="k">3</div><div class="t"><b>Tools help the weaker model most; more tools aren't always better.</b>
-        <div class="stat">Luna gained 16 points from L0 to L3 (6/6 weeks). Sol gained none: it never submitted the
-          optimizer's plan. L4 did worse than L3 for Luna in 6/6 weeks.</div></div></div>
-      <div class="finding"><div class="k">4</div><div class="t"><b>No agent saw the price spikes coming.</b>
-        <div class="stat">In 2 of 8 weeks, selling day-ahead before a real-time spike cost up to $190k in a week.</div></div></div>
+    <section>
+      <h2>Result: nothing reliably beat the optimizer</h2>
+      <div class="in">
+        <p class="cap">Profit, % of perfect-foresight real-time profit. Dashed line: the optimizer, normal weeks.</p>
+        <img src="../results/figures/poster/8_scoreboard.svg" alt="Profit by operator, normal weeks and all weeks">
+        <p class="small" style="margin-top:0.12in">The best agent tied the optimizer in normal weeks (89 vs 91). It led over all 8 weeks
+          (74 vs 69) only by losing less in 2 price-spike weeks, where repeats swung by 64 points.</p>
+      </div>
     </section>
 
-    <section class="fig">
-      <h3>With the optimizer as a tool, LLM agents come close to the optimizer
-        <span class="tag">Net profit, % of perfect-foresight real-time profit, 2025 test weeks</span></h3>
-      <img src="../results/figures/poster/1_headline.svg" alt="Profit as % of perfect foresight by operator">
-    </section>
-
-    <section class="fig">
-      <h3>Tools lift the weaker model most
-        <span class="tag">6 normal weeks. Dots: mean; whiskers: range of 3 repeats (Sol L0–L2: 1 repeat)</span></h3>
-      <img src="../results/figures/poster/2_tool_ladder.svg" alt="Tool ladder L0 to L4 by model">
-    </section>
-  </div>
-
-  <!-- ============ column 3: spikes, cost, product ============ -->
-  <div class="col">
-    <section class="fig">
-      <h3>Two spike weeks (*) decide the averages
-        <span class="tag">% of perfect-foresight profit by week. Selling day-ahead before a real-time spike loses money (red).</span></h3>
-      <img src="../results/figures/poster/3_by_week.svg" alt="Profit by week, spike weeks marked">
-    </section>
-
-    <section class="fig">
-      <h3>The best agent is among the cheapest
-        <span class="tag">6 normal weeks. API cost is under 0.01% of trading profit (~$4,000/day) for every setup.</span></h3>
-      <img src="../results/figures/poster/4_cost_vs_profit.svg" alt="API cost vs profit">
+    <section class="grow">
+      <h2>The biggest model didn't trust the optimizer</h2>
+      <div class="in">
+        <p class="cap">L3 agents (all have the optimizer as a tool), 6 normal weeks</p>
+        <img src="../results/figures/poster/7_trust.svg" alt="Share of decisions submitting the optimizer plan, profit and cost by model">
+        <div class="paths">
+          <div class="path">
+            <div class="who">Cheap model (luna), typical day</div>
+            <div class="steps">forecast → run_optimizer → submit its plan</div>
+            <div class="res">Trusts the tool. Ties the optimizer.</div>
+          </div>
+          <div class="path sol">
+            <div class="who">Frontier model (sol), typical day</div>
+            <div class="steps">forecast → run_optimizer → test own bids ×5 → submit own bids</div>
+            <div class="res">Rewrote the optimizer's bids in 99% of hours. Earned less, cost ~35× more.</div>
+          </div>
+        </div>
+        <p class="small" style="margin-top:0.14in; color:var(--muted)">"Ego" here = over-trusting its own tests on last week's prices, which rarely repeat.</p>
+      </div>
     </section>
 
     <section>
-      <h2 style="font-size:32pt">Inside the agents: who trusts the tool?</h2>
-      <table>
-        <tr><th>L3 agent</th><th>Runs the optimizer</th><th>Submits its plan</th><th>Bid checks per decision</th></tr>
-        <tr><td>gpt-6-luna</td><td>72% of decisions</td><td>40%</td><td>0.01</td></tr>
-        <tr><td>claude-haiku-5.5</td><td>50%</td><td>41%</td><td>0.01</td></tr>
-        <tr><td>gpt-6.2-sol</td><td>39%</td><td>0%</td><td>1.2</td></tr>
-      </table>
-      <p class="small" style="margin-top:0.14in">Example (Luna, a July day): <i>forecast → run_optimizer → submit</i>, noting
-        "Use the p50 schedule, with a limited H19 sell tranche only at a higher price." The frontier model prefers to write
-        its own bids and test them, which earns about the same as having no tools at all.</p>
+      <h2>Attempt 2: learn from hindsight</h2>
+      <div class="in">
+        <p class="cap">L2 agents, no optimizer. Gray: no reviews. Color: with reviews. Dots: repeats.</p>
+        <img src="../results/figures/poster/11_learning.svg" alt="Profit without and with hindsight reviews, burn-in and 12-week runs">
+        <p class="small" style="margin-top:0.1in"><b>Seeing the best schedule made it worse:</b> notes turned cautious
+          (<i>"preserve room and stored energy for forecast peaks"</i>).</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ column 3: attempt 3, conclusions ============ -->
+  <div class="col">
+    <section>
+      <h2>Attempt 3: room above it?</h2>
+      <div class="in">
+        <p class="cap">No LLM. Hatched bars cheat on purpose: they use the real prices to pick settings.</p>
+        <img src="../results/figures/poster/6_headroom.svg" alt="Achieved profit vs hindsight upper bounds">
+        <ul class="small" style="margin-top:0.12in">
+          <li><b>Room exists only with hindsight.</b> The best fixed setting (tuned on 2024) is the optimizer's own default.</li>
+          <li><b>Weather forecasts</b> (issued 2 days ahead) don't tell which hours will be expensive.</li>
+          <li><b>ERCOT grid alerts</b> came before only 2 of 41 price-spike days.</li>
+        </ul>
+      </div>
     </section>
 
-    <div class="two">
-      <section>
-        <h2 style="font-size:30pt">For developers</h2>
-        <ul class="small">
-          <li>One command evaluates any model or agent design on real ERCOT prices, with leak-proof replay.</li>
-          <li>Change the battery, hub, dates or model with a flag: <span class="fill">[__] min</span> by hand,
-            one command with GridBid.</li>
-          <li><b>Live demo:</b> agents paper-trade today's ERCOT market (gridstatus).</li>
-        </ul>
-      </section>
-      <section class="warn">
-        <h2 style="font-size:30pt; color: var(--ink)">Limits</h2>
-        <ul class="small">
-          <li>8 test weeks, one hub, energy only; the battery doesn't move prices.</li>
-          <li>The normal/spike split was chosen after seeing the results.</li>
-          <li>One frontier model. Intervals: bootstrap over weeks.</li>
-        </ul>
-      </section>
-    </div>
+    <section class="grow">
+      <h2>Conclusions &amp; limitations</h2>
+      <div class="in">
+        <div class="tk"><div class="k">1</div><div><b>Give the LLM the optimizer; don't ask it to replace it.</b>
+          <div class="s">With the tool, a cheap model ties the optimizer for under 1¢ a day.</div></div></div>
+        <div class="tk"><div class="k">2</div><div><b>A bigger model isn't a better agent.</b>
+          <div class="s">What mattered was deferring to the tool. (With L4 tools, sol did beat luna, 83 vs 76.)</div></div></div>
+        <div class="tk"><div class="k">3</div><div><b>Hindsight lessons backfire.</b>
+          <div class="s">Seeing the perfect schedule made agents cautious, in a one-week and a 12-week test.</div></div></div>
+        <div class="tk"><div class="k">4</div><div><b>Beating the optimizer needs new information, not more reasoning.</b>
+          <div class="s">Next: an LLM that reads what the optimizer can't, like outage and congestion reports.</div></div></div>
+        <div class="scope"><b>Scope.</b> 8 test weeks, one hub (HB_WEST), energy only. One frontier model; we didn't
+          test <i>why</i> it overrides. "Spike weeks" were labeled after seeing results.
+          The 100% mark counts real-time trading only; a perfect trader in both markets earns ~2× more,
+          mostly by knowing the price gap in advance. Against it, the optimizer scores 41, not 91.</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Live demo</h2>
+      <div class="in">
+        <p class="small">Replay any 2025 test week day by day and watch each agent's bids, tool calls and profit next to the optimizer's.</p>
+      </div>
+    </section>
   </div>
 </main>
+
+<footer>
+  <div><b>Data &amp; tools</b><br>ERCOT day-ahead and real-time settlement point prices (2024–2025) via gridstatus;
+    archived weather forecasts from Open-Meteo Previous Runs; LP solved with SciPy/HiGHS.</div>
+  <div class="r">samuelchung@college.harvard.edu<br>CS2680 · Fall 2026 · Harvard University</div>
+</footer>
 </body>
 </html>

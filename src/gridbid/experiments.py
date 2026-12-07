@@ -26,8 +26,12 @@ def second_monday(year: int, month: int) -> date:
     return first_monday + timedelta(days=7)
 
 
+def fourth_monday(year: int, month: int) -> date:
+    return second_monday(year, month) + timedelta(days=14)
+
+
 def windows(name: str) -> list[tuple[str, date, date]]:
-    """'test_year' | 'dev_year' | 'test_weeks' | 'dev_weeks' | 'pilot' | 'YYYY-MM-DD:YYYY-MM-DD'."""
+    """'test_year' | 'dev_year' | 'test_weeks' | 'dev_weeks' | 'heldout_weeks' | 'dev2_weeks' | 'pilot' | 'YYYY-MM-DD:YYYY-MM-DD'."""
     cfg = yaml.safe_load((ROOT / "configs" / "windows.yaml").read_text())
     if ":" in name:
         a, b = name.split(":")
@@ -42,6 +46,14 @@ def windows(name: str) -> list[tuple[str, date, date]]:
         for m in months:
             s = second_monday(year, m)
             out.append((f"wk{year}-{m:02d}", s, s + timedelta(days=6)))
+        return out
+    if name in ("heldout_weeks", "dev2_weeks"):
+        year = 2025 if name == "heldout_weeks" else 2024
+        months = cfg["heldout_months" if name == "heldout_weeks" else "dev2_months"]
+        out = []
+        for m in months:
+            s = fourth_monday(year, m)
+            out.append((f"h4wk{year}-{m:02d}", s, s + timedelta(days=6)))
         return out
     raise ValueError(f"unknown window set {name!r}")
 

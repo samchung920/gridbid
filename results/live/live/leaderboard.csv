@@ -1,4 +1,4 @@
 operator,settled_intervals,net_profit,rev_dam,rev_rt,decisions,soc_now
-rule_threshold,0,0,0,0,2,100.0
-rolling_optimizer,0,0,0,0,2,100.0
-rolling_optimizer_rt_only,0,0,0,0,2,100.0
+rolling_optimizer,11,2062.9725,0.0,2992.9725,2,0.0
+rolling_optimizer_rt_only,11,2062.9725,0.0,2992.9725,2,0.0
+rule_threshold,11,1711.1300000000003,0.0,2641.1300000000006,2,0.0

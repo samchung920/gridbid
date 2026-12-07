@@ -137,7 +137,7 @@ def fig_ladder(d: pd.DataFrame):
     opt = nd[nd.kind == "opt"].groupby("week").pct.mean().mean()
     chat_sol = nd[(nd.kind == "chat") & (nd.model == "sol")].groupby("week").pct.mean().mean()
     levels = ["llm0", "llm1", "llm2", "llm3", "llm4"]
-    fig, ax = plt.subplots(figsize=(7, 4.6))
+    fig, ax = plt.subplots(figsize=(7, 3.75) if POSTER else (7, 4.6))
     ax.axhline(opt, color=INK2, lw=1, ls="--")
     ax.text(-0.25, opt + 0.8, "Optimizer, no LLM", va="bottom", fontsize=fs(8), color=INK2)
     ax.axhline(chat_sol, color=INK2, lw=1, ls=":")
@@ -281,14 +281,151 @@ def fig_sizes():
     plt.close(fig)
 
 
+def fig_headroom(d: pd.DataFrame):
+    """Part 2: how much room is there above the optimizer? Hindsight upper bounds (scripts/headroom.py)."""
+    hr = pd.read_csv(ROOT / "results" / "headroom" / "fixed_terminal" / "headroom_pct.csv", index_col=0)
+    skip = pd.read_csv(ROOT / "results" / "headroom" / "dam_skip_ceiling.csv", index_col=0)
+    hr = hr[hr.index.str.startswith("wk2025")]
+    hr["dam_skip"] = skip["dam_skip_ceiling"].reindex(hr.index)
+    spike = hr.index.isin([f"wk2025-{m}" for m in SPIKE_WEEKS])
+    w = d[d.op == "L3 · luna"].groupby("week").pct.mean()
+    rows = [  # label, column, achieved?
+        ("Perfect price forecast", "perfect_forecast", False),
+        ("Best settings chosen each day", "best_knobs_daily", False),
+        ("Best setting chosen each week", "best_knobs_week", False),
+        ("Skip day-ahead on the right days", "dam_skip", False),
+        ("Best fixed setting, tuned on 2024", "dev_tuned_const", True),
+        ("Best LLM agent (L3 · luna)", None, True),
+        ("Rolling optimizer", "opt", True),
+    ]
+    normal, allw = [], []
+    for _, col, _ in rows:
+        if col is None:
+            normal.append(w.drop(index=SPIKE_WEEKS, errors="ignore").mean()); allw.append(w.mean())
+        else:
+            normal.append(hr.loc[~spike, col].mean()); allw.append(hr[col].mean())
+    y = np.arange(len(rows))[::-1]
+    fig, ax = plt.subplots(figsize=(8, 5.4) if POSTER else (8, 4.4))
+    h = 0.38
+    for yi, (lab, col, real), nv, av in zip(y, rows, normal, allw):
+        kw = {} if real else dict(hatch="///", edgecolor="white", linewidth=0)
+        ax.barh(yi + h / 2, nv, h - 0.04, color=BLUE, alpha=1 if real else 0.55, **kw)
+        ax.barh(yi - h / 2, av, h - 0.04, color=ORANGE, alpha=1 if real else 0.55, **kw)
+        ax.text(nv + 1.2, yi + h / 2, f"{nv:.0f}", va="center", fontsize=fs(8), color=INK)
+        ax.text(av + 1.2, yi - h / 2, f"{av:.0f}", va="center", fontsize=fs(8), color=INK2)
+    ax.set_yticks(y, [r[0] for r in rows])
+    ax.axhline(2.5, color=AXIS, lw=1, ls="--")
+    ax.text(150, 2.6, "\u2191 upper bounds\n(hindsight, hatched)", ha="right", va="bottom", fontsize=fs(7.5), color=INK2)
+    ax.text(150, 2.4, "\u2193 achieved\n(no hindsight)", ha="right", va="top", fontsize=fs(7.5), color=INK2)
+    ax.set_xlim(0, 150)
+    ax.set_xticks([0, 20, 40, 60, 80, 100, 120])
+    ax.set_xlabel("Net profit, % of perfect-foresight real-time profit (2025 test weeks)")
+    style_axis(ax, xgrid=True, ygrid=False)
+    from matplotlib.patches import Patch
+    ax.legend(handles=[Patch(color=BLUE, label="6 normal weeks"), Patch(color=ORANGE, label="All 8 weeks")],
+              loc="lower left", bbox_to_anchor=(0, 1.0), ncol=2, frameon=False)
+    if not POSTER:
+        ax.set_title("Room above the optimizer exists only with hindsight", loc="left", fontsize=fs(11), color=INK,
+                     pad=26)
+        fig.text(0.0, -0.03, "Upper bounds use the actual prices to pick settings or forecasts. Settings: share of the "
+                 "planned day-ahead position offered, morning/evening forecast multipliers, margin. No LLM.",
+                 fontsize=fs(7.5), color=INK2)
+    save(fig, "6_headroom")
+    plt.close(fig)
+
+
+def load_trust() -> pd.DataFrame:
+    """Per L3 run: share of decisions that submitted the optimizer's plan, bid checks per decision."""
+    rows = []
+    for f in glob.glob(str(ROOT / "results" / "runs" / "main" / "llm3__*" / "summary.json")):
+        s = json.load(open(f))
+        tools = json.loads(s.get("usage_tools_by_name") or "{}")
+        dec = s["decisions"] or 1
+        rows.append(dict(model=SHORT[s["model"]], week=s["window"][-2:],
+                         submit=100 * s["usage_optimizer_submits"] / dec,
+                         checks=tools.get("check_bids", 0) / dec))
+    return pd.DataFrame(rows)
+
+
+def fig_trust(d: pd.DataFrame):
+    """L3 agents: who used the optimizer's plan, what it earned, what it cost (6 normal weeks)."""
+    t = load_trust()
+    t = t[~t.week.isin(SPIKE_WEEKS)]
+    nd = d[~d.week.isin(SPIKE_WEEKS)]
+    models = ["luna", "haiku", "sol"]
+    sub = [t[t.model == m].submit.mean() for m in models]
+    pct = [nd[(nd.kind == "llm3") & (nd.model == m)].groupby("week").pct.mean().mean() for m in models]
+    cost = [nd[(nd.kind == "llm3") & (nd.model == m)].cost_day.mean() * 100 for m in models]  # cents/day
+    opt = nd[nd.kind == "opt"].groupby("week").pct.mean().mean()
+    names = {"luna": "gpt-6-luna\n(cheap)", "haiku": "claude-haiku-5.5\n(cheap)", "sol": "gpt-6.2-sol\n(frontier)"}
+    y = np.arange(len(models))[::-1]
+    fig, axes = plt.subplots(1, 3, figsize=(12, 3.15) if POSTER else (10.5, 3.6), sharey=True, gridspec_kw={"wspace": 0.28})
+    panels = [(sub, "Submitted the optimizer's\nplan (% of decisions)", "{:.0f}%", 60),
+              (pct, "Profit (% of perfect-\nforesight RT profit)", "{:.0f}", 110),
+              (cost, "API cost\n(cents per day)", "{:.1f}¢", 20)]
+    for ax, (vals, title, fmt, xmax) in zip(axes, panels):
+        for yi, m, v in zip(y, models, vals):
+            ax.barh(yi, v, 0.62, color=MODEL_COLOR[m], hatch="///" if m == "sol" else None,
+                    edgecolor="white", linewidth=0)
+            ax.text(v + xmax * 0.025, yi, fmt.format(v), va="center", fontsize=fs(9.5), color=INK, fontweight="bold",
+                    bbox=dict(facecolor="white", edgecolor="none", pad=1.5), zorder=3)
+        ax.set_xlim(0, xmax)
+        ax.set_title(title, loc="left", fontsize=fs(9), color=INK2)
+        ax.set_xticks([])
+        ax.spines["bottom"].set_visible(False)
+        style_axis(ax, ygrid=False)
+    axes[1].axvline(opt, color=INK2, lw=1.2, ls="--", zorder=1)
+    axes[1].text(opt, -0.45, f"optimizer {opt:.0f}", ha="center", va="top", fontsize=fs(8), color=INK2)
+    axes[0].set_yticks(y, [names[m] for m in models])
+    save(fig, "7_trust")
+    plt.close(fig)
+
+
+def fig_scoreboard(d: pd.DataFrame):
+    """Simplified headline for the poster: a few operators, normal vs all weeks."""
+    rows = [("Rolling optimizer (no LLM)", "Rolling optimizer (DAM+RT)"),
+            ("L3 · luna (cheap) + optimizer tool", "L3 · luna"),
+            ("L3 · haiku (cheap) + optimizer tool", "L3 · haiku"),
+            ("L3 · sol (frontier) + optimizer tool", "L3 · sol"),
+            ("L0 · luna, no tools", "L0 · luna"),
+            ("Frontier model in plain chat (sol)", "Chat · sol"),
+            ("Simple threshold rule", "Threshold rule")]
+    w = d.groupby(["op", "week"]).pct.mean().unstack()
+    normal = w.drop(columns=SPIKE_WEEKS).mean(axis=1)
+    allw = w.mean(axis=1)
+    y = np.arange(len(rows))[::-1]
+    fig, ax = plt.subplots(figsize=(12, 3.05) if POSTER else (8, 4.8))
+    h = 0.38
+    for yi, (lab, op) in zip(y, rows):
+        ax.barh(yi + h / 2, normal[op], h - 0.04, color=BLUE)
+        ax.barh(yi - h / 2, allw[op], h - 0.04, color=ORANGE, hatch="///", edgecolor="white", linewidth=0)
+        ax.text(normal[op] + 1.2, yi + h / 2, f"{normal[op]:.0f}", va="center", fontsize=fs(8.5), color=INK,
+                fontweight="bold")
+        ax.text(allw[op] + 1.2, yi - h / 2, f"{allw[op]:.0f}", va="center", fontsize=fs(8.5), color=INK2)
+    ax.axvline(normal[rows[0][1]], color=INK2, lw=1, ls="--")
+    ax.set_yticks(y, [r[0] for r in rows])
+    ax.set_xlim(0, 100)
+    ax.set_xlabel("Net profit, % of perfect-foresight real-time profit")
+    style_axis(ax, xgrid=True, ygrid=False)
+    from matplotlib.patches import Patch
+    ax.legend(handles=[Patch(color=BLUE, label="6 normal weeks"),
+                       Patch(facecolor=ORANGE, hatch="///", edgecolor="white", label="All 8 weeks (incl. 2 spike weeks)")],
+              loc="lower left", bbox_to_anchor=(0, 1.0), ncol=2, frameon=False)
+    save(fig, "8_scoreboard")
+    plt.close(fig)
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     d = weekly_pct(load("main"))
+    fig_trust(d)
+    fig_scoreboard(d)
     fig_headline(d)
     fig_ladder(d)
     fig_weeks(d)
     fig_cost(d)
     fig_sizes()
+    fig_headroom(d)
     # numbers behind the figures
     w = d.groupby(["op", "week"]).pct.mean().unstack()
     t = pd.DataFrame({"normal_weeks": w.drop(columns=SPIKE_WEEKS).mean(axis=1), "all_weeks": w.mean(axis=1),
