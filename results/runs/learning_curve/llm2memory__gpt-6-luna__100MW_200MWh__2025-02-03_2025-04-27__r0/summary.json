@@ -1,0 +1,97 @@
+{
+  "days": 83.96,
+  "net_profit": 557155.6103980056,
+  "rev_dam": 752454.6453763441,
+  "rev_rt": -128439.33497833845,
+  "wear_cost": 66859.70000000001,
+  "profit_per_kw_year": 24.221752591000143,
+  "charged_mwh": 7622.81188576714,
+  "discharged_mwh": 6685.97,
+  "cycles": 33.42985,
+  "cycles_per_day": 0.3981719106699752,
+  "curtailed_mwh": 21896.218114232863,
+  "dam_abs_award_mwh": 15907.71505376344,
+  "dam_trimmed_hours": 20,
+  "rejected_bids": 0,
+  "operator_errors": 0,
+  "decisions": 168,
+  "usage_calls": 400,
+  "usage_input_tokens": 1334591,
+  "usage_output_tokens": 531553,
+  "usage_cost_usd": 0.3381599799999999,
+  "usage_seconds": 4776.4458067417145,
+  "usage_tool_calls": 210,
+  "usage_tool_errors": 0,
+  "usage_invalid_replies": 11,
+  "usage_fallbacks": 0,
+  "usage_api_errors": 0,
+  "usage_optimizer_submits": 0,
+  "usage_override_hours": 0,
+  "usage_optimizer_hours": 0,
+  "usage_strategy_submits": 0,
+  "usage_override_rate": null,
+  "usage_tools_by_name": "{\"forecast\": 162, \"check_bids\": 32, \"price_stats\": 16}",
+  "usage_strategies": "{}",
+  "usage_empty_replies": 0,
+  "usage_api_retries": 0,
+  "usage_cached_input_tokens": 678618,
+  "usage_list_cost_usd": 0.399236,
+  "net_profit_after_api": 557155.2722380256,
+  "operator": "llm_forecast[gpt-6-luna]",
+  "wall_seconds": 4787.594681024551,
+  "run_id": "llm2memory__gpt-6-luna__100MW_200MWh__2025-02-03_2025-04-27__r0",
+  "kind": "llm2memory",
+  "arm": "memory",
+  "model": "gpt-6-luna",
+  "rep": 0,
+  "start": "2025-02-03",
+  "end": "2025-04-27",
+  "battery": "100MW_200MWh",
+  "n_reviews": 11,
+  "notebooks": [
+    {
+      "day": "2025-02-10",
+      "notebook": "Past week confirms that evening hours 17\u201320 often offer the strongest sell opportunity, but not reliably: several days also had valuable morning hours, and prices varied sharply by day. Use the current forecast and DAM results; do not blindly repeat a fixed hourly schedule. Bid charging only when forecast prices are low enough to beat expected discharge value after 93% efficiency and $10/MWh wear (rough guide: sell price must exceed buy price / 0.865 + $10). Avoid cycling on small spreads. Favor cheap overnight or midday charging, but preserve room and stored energy for forecast peaks. Sell in forecast high-price hours, including morning peaks when warranted; use stepped curves to reserve most discharge for higher prices and avoid selling merely because an hour is usually an evening peak. Do not use always-clear bids except when prices make the trade clearly profitable. Check that planned charging/discharging respects power, energy, and DAM swing limits; avoid overlapping buy and sell curves. Review simulated SOC and historical replay before submitting, but treat the past week and median forecasts as guidance, not guarantees."
+    },
+    {
+      "day": "2025-02-17",
+      "notebook": "The week disproved a fixed evening-peak schedule: valuable hours shifted between morning and afternoon, and some days had almost no useful spread. Use the current forecast and DAM results hour by hour; treat historical hourly patterns only as weak context. Charge only in forecast-cheap hours and sell only where expected prices clear the efficiency-and-wear hurdle (roughly sell price > buy price / 0.865 + $10/MWh). Avoid small spreads and speculative cycling: Day 9 lost money, while Days 12\u201313 show that a seemingly cheap charging opportunity does not guarantee a profitable outlet. Preserve SOC and headroom for stronger forecast peaks; prioritize the best opportunities rather than filling or emptying the battery on a fixed schedule. Use stepped bid curves to charge at genuinely low prices and reserve most discharge for higher prices; don\u2019t always-clear unless the trade is clearly profitable. Check simulated SOC, power limits, and DAM swing before submitting, and use historical replay as a warning rather than a forecast. Compare outcomes with perfect-foresight schedules to identify missed peaks, but don\u2019t copy their hindsight-only hours."
+    },
+    {
+      "day": "2025-02-24",
+      "notebook": "Keep: no fixed evening-peak schedule; use current hour-by-hour forecasts and DAM results. Preserve SOC for the strongest expected opportunities, and check SOC, power limits, and DAM swing before submitting. Charge and sell only when expected prices justify the full efficiency loss and $10/MWh discharge wear; don\u2019t force cycles on low-spread days. Correct: overly cautious bids can miss exceptional, shifting spikes. Day 17\u201318 hindsight shows valuable morning and overnight discharge as well as evening peaks; when forecasts support a spike, reserve enough energy and use stepped sell bids to capture it rather than waiting for a traditional peak. Day 20\u2019s zero profit despite useful hindsight opportunities is a warning to check that bids actually deploy. Use stepped buy bids only at forecast-cheap prices and sell bids concentrated in forecast-expensive hours; avoid always-clear orders unless the trade is clearly profitable. Treat historical patterns and replay as weak context, not a forecast. Compare each day\u2019s outcome with hindsight to identify missed opportunities, but never copy hindsight-only schedules. Account for DAM as a financial award with RT deviations settled at RT prices; evaluate total expected DAM-plus-RT value, not DAM price alone."
+    },
+    {
+      "day": "2025-03-03",
+      "notebook": "Keep: no fixed evening-peak schedule. Use current hourly forecasts and published DAM results; treat history and replay as weak context, not forecasts. DAM awards are financial, so assess expected DAM revenue plus RT settlement, not DAM prices alone. Correct: being cautious or waiting for a traditional peak can miss major value. Recent best schedules included morning and overnight discharge as well as evening spikes, with opportunities shifting by day. When forecasts support high prices, preserve enough SOC and use stepped sell bids to capture likely spikes without requiring every segment to clear at the highest price. Do not copy hindsight schedules. Apply: charge only at forecast-cheap prices and sell only when expected prices cover charging losses, discharge efficiency loss, and $10/MWh wear. Don\u2019t force cycles on low-spread days. Avoid always-clear bids unless the trade is clearly profitable. Before submitting, verify SOC, charge/discharge power, no simultaneous operation, and DAM swing; use check_bids to catch deployment or limit problems, not as a price forecast. Compare outcomes with hindsight to spot missed opportunities, but distinguish forecast error from bad execution."
+    },
+    {
+      "day": "2025-03-10",
+      "notebook": "Keep: No fixed evening-peak schedule. Use current hourly forecasts and published DAM results; history and replay are weak context, not forecasts. DAM awards are financial: judge expected DAM revenue plus RT settlement, not DAM prices alone. Compare outcomes with hindsight, but separate forecast error from execution. Correct: Waiting for a traditional peak can miss overnight and morning value. Days 29\u201330 and 34 had substantial opportunities outside the evening, while day 32 shows that forcing trades on a weak-spread day can lose money. Day 33 outperforming the hindsight schedule also reinforces that the schedule benchmark is not a complete measure of financial DAM value. Apply: For every open hour, compare forecast prices across the whole day. Charge only at forecast-cheap prices and sell only when expected revenue covers charging losses, discharge-efficiency losses, and $10/MWh wear. Skip cycles when the expected spread is insufficient. When forecasts support a spike, use stepped sell bids so some volume can clear at likely prices and some can capture higher prices; preserve enough SOC for the best remaining opportunities. Avoid always-clear bids unless clearly profitable. Before submitting, check SOC, power, simultaneous operation, and DAM swing. Use check_bids to catch deployment or limit problems, not as a price forecast."
+    },
+    {
+      "day": "2025-03-17",
+      "notebook": "Keep: Do not impose a fixed evening-peak schedule. Compare forecasts across all open hours, and treat DAM awards as financial positions: evaluate expected DAM revenue together with RT settlement, not DAM prices alone. History and hindsight schedules are context, not forecasts. Correct: Valuable hours can occur overnight, in the morning, or late evening, and cheap charging can be midday. This week\u2019s best schedules varied sharply: Day 37 had broad negative-price hours, Day 41 had both overnight value and midday charging, while Day 40 was weak. Do not force a cycle on weak-spread days. Hindsight schedules are imperfect benchmarks, not instructions or proof that forecast execution was wrong. Apply: For each hour, rank forecast prices across the whole day and preserve SOC for the best remaining sell opportunities. Charge only when expected later sale value covers charging cost, 0.93 charging and discharging efficiencies, and $10/MWh discharged wear; skip marginal cycles. Sell only when expected value justifies using stored energy. For plausible spikes, use stepped sell bids to balance likely clearing with upside; do not use always-clear bids unless clearly profitable. Account for forecast uncertainty and avoid treating hourly historical averages as reliable forecasts. Check SOC, power, mutually exclusive operation, and DAM swing before submitting; use check_bids to catch limits, not predict prices."
+    },
+    {
+      "day": "2025-03-24",
+      "notebook": "Keep: Do not impose a fixed evening-peak schedule. Compare forecasts across all open hours, preserve SOC for the best remaining opportunities, and treat DAM awards as financial positions: evaluate expected DAM revenue together with RT settlement, not DAM prices alone. History and hindsight schedules are context, not forecasts or instructions. Correct: This week ranged from strong profits (Days 42 and 47) to losses (Days 43 and 44) and near-zero returns (Day 48). Price regimes shifted sharply, including sustained negative-price periods and valuable overnight or evening hours. Do not assume a spread or cycle will recur; avoid forcing trades on weak or uncertain forecasts. A hindsight schedule is an imperfect benchmark, not proof that forecast execution was wrong. Apply: Rank forecast prices across every open hour and evaluate expected buy/sell pairs, including uncertainty, SOC, remaining horizon, 0.93 efficiencies, and $10/MWh discharged wear. Charge only when expected sale value clears the full efficiency-and-wear hurdle; skip marginal cycles. Sell only when the value justifies using stored energy, while reserving SOC for better later opportunities. Use stepped bids for plausible spikes, not always-clear bids without a clear edge. Before submitting, check power, SOC, mutually exclusive charging/discharging, and DAM swing; use check_bids to catch constraints, not to forecast prices."
+    },
+    {
+      "day": "2025-03-31",
+      "notebook": "Keep: Do not impose a fixed evening-peak schedule. Compare forecasts across all open hours, preserve SOC for stronger later opportunities, and evaluate DAM awards together with expected RT settlement. Charge only when expected sale value clears charging/discharging losses, the $10/MWh discharge wear cost, and uncertainty; skip marginal cycles. Sell when expected value justifies using stored energy, not simply because it is evening. Correct: Recent outcomes varied sharply. Day 49 lost $1,638 despite a $12,283 hindsight opportunity, and Day 55 earned only $2,185 versus $27,792 hindsight; these gaps warrant checking forecast ranking, bid execution, and SOC availability, but do not prove a particular strategy caused the miss. Day 50 exceeded its hindsight benchmark, so a benchmark gap is not a reliable standalone score of bidding quality. Hourly average prices and hindsight schedules do not capture 15-minute variability or financial DAM/RT settlement. Apply: Rank plausible buy/sell opportunities over every open hour, accounting for SOC, power, efficiency, wear, uncertainty, and remaining horizon. Use stepped bids for forecast-supported price ranges; avoid always-clear orders absent a clear edge. Do not force cycles or chase isolated spikes without forecast support. Before submitting, use check_bids to catch feasibility and battery-limit issues, not as a price forecast."
+    },
+    {
+      "day": "2025-04-07",
+      "notebook": "Keep: Do not impose a fixed evening-peak schedule. Rank all open hours by forecast value, preserve SOC for stronger later opportunities, and evaluate DAM awards together with expected RT settlement. Charge only when expected sale revenue clears charging/discharging losses, the $10/MWh discharge wear cost, and an uncertainty margin; skip marginal cycles. Sell when the expected value justifies using stored energy, not merely because it is evening. Correct: The past week reinforces that useful price windows vary sharply: strong evening opportunities appeared on Days 56\u201359, while Day 60\u2019s best schedule favored morning discharge and Day 62 offered little value. Treat these patterns as evidence to compare hours, not as a new schedule. Actual profit exceeded the stated hindsight benchmark on Day 60, so that benchmark is not a dependable score of bidding quality. Losses and large benchmark gaps justify reviewing forecasts, execution, and SOC availability, but do not identify a single cause. Hourly averages and hindsight schedules omit 15-minute variability and DAM/RT settlement. Apply: Compare forecast-supported buy and sell opportunities across every open hour, accounting for SOC, power, efficiency, wear, uncertainty, and the remaining horizon. Use stepped bids around plausible price ranges; avoid always-clear orders without a clear edge. Do not force cycles or chase isolated spikes. Use check_bids to catch feasibility and battery-limit issues, not as a price forecast."
+    },
+    {
+      "day": "2025-04-14",
+      "notebook": "Keep: Do not impose a fixed charge or evening-discharge schedule. Rank all open hours by forecast value, preserve SOC for stronger later opportunities, and evaluate DAM awards together with expected RT settlement. Charge only when expected sale value covers round-trip losses, $10/MWh discharge wear, and an uncertainty margin; skip marginal cycles. Sell only when the expected value justifies using stored energy. Correct: This week\u2019s useful windows varied sharply: low/negative prices offered charge opportunities on some days, while valuable discharges ranged from morning to evening. Day 64\u2019s hour-6 spike shows how costly a missed rare event can be, but one spike does not justify always-clear bids. Day 68 profit exceeded its stated hindsight benchmark; these benchmarks are not reliable measures of bidding quality. Large gaps do not by themselves diagnose the cause. Hourly averages and hindsight schedules omit 15-minute variability and DAM/RT settlement. Apply: Compare forecast-supported opportunities across every open hour, accounting for SOC, power, efficiency, wear, uncertainty, and the remaining horizon. Use stepped bids around plausible price ranges; avoid always-clear orders without a clear edge. Do not force cycles or chase isolated spikes. Use check_bids to catch feasibility and battery-limit issues, not as a price forecast."
+    },
+    {
+      "day": "2025-04-21",
+      "notebook": "Keep: Use forecasts to rank all open hours, preserve SOC for stronger later opportunities, and account for efficiency, $10/MWh discharge wear, uncertainty, and DAM/RT settlement. Do not force a fixed daily schedule or always-clear bids; use stepped bids and check feasibility. Correct: This week\u2019s best opportunities varied by day and included both overnight/morning and evening discharges. Low prices were not confined to midday, and high-value sales were not always in the evening. Treat the hindsight schedules as evidence to compare opportunities across the full day\u2014not as a repeatable hour-of-day template. The large gaps between actual profit and hindsight profit flag room to improve, but do not identify whether forecasting, bidding, settlement, or dispatch caused it. Hourly averages also hide 15-minute variation. Apply: For each open hour, compare forecast price distributions and expected net value after losses and wear; charge only when expected later sale value clears costs plus an uncertainty margin. Reserve energy for stronger forecast-supported sales, while considering the value of saving it for later hours. Avoid marginal cycles and speculative spike-chasing. Review outcomes against both realized prices and the feasible battery path; use check_bids to catch limit or SOC problems, not as a forecast."
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "days": 83.96,
+  "net_profit": 763206.0491062093,
+  "rev_dam": 509526.94000000006,
+  "rev_rt": 387142.5106062093,
+  "wear_cost": 133463.40150000004,
+  "profit_per_kw_year": 33.179578114989546,
+  "charged_mwh": 15528.489016071222,
+  "discharged_mwh": 13346.340150000002,
+  "cycles": 66.73170075000002,
+  "cycles_per_day": 0.7948192645161293,
+  "curtailed_mwh": 42130.17083392877,
+  "dam_abs_award_mwh": 9173.0,
+  "dam_trimmed_hours": 0,
+  "rejected_bids": 0,
+  "operator_errors": 0,
+  "decisions": 168,
+  "usage_calls": 698,
+  "usage_input_tokens": 3525725,
+  "usage_output_tokens": 457814,
+  "usage_cost_usd": 8.052592750000004,
+  "usage_seconds": 7310.662693738937,
+  "usage_tool_calls": 519,
+  "usage_tool_errors": 2,
+  "usage_invalid_replies": 1,
+  "usage_fallbacks": 1,
+  "usage_api_errors": 1,
+  "usage_optimizer_submits": 0,
+  "usage_override_hours": 0,
+  "usage_optimizer_hours": 0,
+  "usage_strategy_submits": 0,
+  "usage_override_rate": null,
+  "usage_tools_by_name": "{\"forecast\": 158, \"get_prices\": 145, \"check_bids\": 199, \"price_stats\": 17}",
+  "usage_strategies": "{}",
+  "usage_empty_replies": 0,
+  "usage_api_retries": 0,
+  "usage_cached_input_tokens": 2373271,
+  "usage_list_cost_usd": 13.392452,
+  "net_profit_after_api": 763197.9965134592,
+  "operator": "llm_forecast[gpt-6.2-sol]",
+  "wall_seconds": 7346.233090162277,
+  "run_id": "llm2memory__gpt-6.2-sol__100MW_200MWh__2025-02-03_2025-04-27__r0",
+  "kind": "llm2memory",
+  "arm": "memory",
+  "model": "gpt-6.2-sol",
+  "rep": 0,
+  "start": "2025-02-03",
+  "end": "2025-04-27",
+  "battery": "100MW_200MWh",
+  "n_reviews": 11,
+  "notebooks": [
+    {
+      "day": "2025-02-10",
+      "notebook": "Week 1: $9,976 earned vs. $75,769 with perfect foresight. D1 nearly matched the benchmark; D2\u2013D4 accounted for $56,959 of the gap. Treat the best schedules as evidence of changing price patterns, not fixed dispatch hours. - In RT, target cheap overnight or midday intervals; don't fill overnight at mediocre prices if a cheaper solar trough is likely. For a charge at price c, require an expected exit above $10 + c/0.865 per MWh sold, plus a margin for forecast risk and the value of keeping energy for later. - Prepare for both morning and evening peaks. Sell into strong morning prices when a cheap refill is likely (D3\u2013D4), then rebuild before the evening. Favor H17\u2013H19, but don't empty at H17 if later hours look stronger; D2's best sales extended through H23. Don't reserve everything for evening when morning prices are stronger (D5). - Use tiered RT curves: sell a partial tranche at a solid margin, reserve the rest for higher prices, and bid more charging MW at deeper discounts. Use forecasts and recent replays to check whether bids fill too soon, leave too little energy for peaks, or strand inventory. Hourly averages can hide valuable quarter-hours. - Treat DAM as a separate financial position, not a dispatch instruction. Bid only where the DAM\u2013RT spread looks robust after considering RT tail prices; size awards conservatively when shortfalls could settle at scarcity prices."
+    },
+    {
+      "day": "2025-02-17",
+      "notebook": "Week 2: earned $17,649 vs. $83,974 with perfect foresight. D8 and D10 accounted for $46,990 of the gap; D11 was close. D8 peaked in the afternoon, D10 had a much stronger morning peak and a second evening opportunity, and D7/D9 rewarded waiting until late evening. Don't anchor to H17\u2013H19. RT: Each day, rank morning, afternoon, and late-evening selling windows against the next credible refill. Carry energy into a likely morning spike; sell a tranche there when a cheap refill is likely. If the evening is stronger, reserve energy for its best hours rather than emptying at the first profitable price. Recheck inventory entering H0 and leaving H23: a cheap late charge can serve tomorrow, but don't assume tomorrow will bail out an expensive charge. Set ordinary sell thresholds above $10 + charge price/0.865, plus a forecast-risk margin; raise them when later sales look better. Buy modestly at acceptable prices and add MW at deeper discounts. Leave room for likely midday troughs, especially negative prices. On flat days like D12, don't force a cycle. Use tiered bids to catch profitable quarter-hours hidden by hourly averages; replay bids to catch premature fills, missed peaks, and stranded energy. DAM: Bid only on robust DAM\u2013RT spreads. Size awards for adverse RT tails and likely physical delivery; skip positions whose expected edge disappears under plausible shortfall costs."
+    },
+    {
+      "day": "2025-02-24",
+      "notebook": "Week 3: $66,102 earned vs. $204,533 with perfect foresight. D18 earned $53,553 of $65,000, but D17 alone left $86,927 uncaptured and D19 left $19,922. The best schedules on all seven days sold before H9 and again at H16 or later; don't treat morning and evening as competing uses of one charge when a refill is likely. RT: Rank overnight, morning, afternoon, and late-evening sales against the next credible refill. Carry energy across midnight when early prices justify it; start checking for spikes at H0, not H6. If a cheap midday refill is likely, sell a morning tranche and reload for evening. If refill is doubtful, protect inventory for the stronger window. In volatile hours, offer some MW at an attainable price and reserve the rest for higher thresholds; don't let ordinary clears exhaust inventory before a spike. Use quarter-hour replays to test this, not hourly averages alone. Leave headroom for midday discounts and negative prices. Bid modestly at acceptable buy prices and add MW at deeper discounts. For routine cycling, require a sale price above $10 + expected refill price/0.865 plus a risk margin; demand more if selling sacrifices a stronger later opportunity. On flat days, skip marginal cycles and don't buy expensive energy just to finish full. DAM: Bid only on robust DAM\u2013RT spreads. Stress-test adverse RT prices and inventory shortfalls before sizing awards; skip trades whose edge disappears under plausible imbalance costs."
+    },
+    {
+      "day": "2025-03-03",
+      "notebook": "Week 4: earned $63,771 vs. $117,297 with perfect foresight. D27 left $22,190 uncaptured; D21 lost $1,737 against a $9,509 opportunity. The best schedule sold both before H10 and at H17 or later every day, but the best hours shifted: D27 sold as early as H4 and refilled from H8; D25 sold through H20. RT: Check H0\u2013H9 for sale opportunities and carry energy overnight when the early window beats selling late. Size morning sales against a conservative refill estimate: if cheap refill looks likely, sell a tranche and reload for evening; otherwise preserve inventory for the stronger window. Start checking for refill after the morning peak, not at a fixed noon hour. Leave headroom for deep discounts and negative prices. Buy modestly at acceptable prices and add MW at deeper discounts. For routine sales, require $10 + expected refill price/0.865 plus a risk margin; raise the floor if the sale displaces a better later opportunity. On flat days, skip marginal cycles and don't buy just to finish full. Offer some MW at attainable peak prices and reserve the rest for spikes. Replay at 15-minute resolution to check whether ordinary clears drain inventory too early or high thresholds miss the whole window; hourly averages can hide both failures. DAM: Bid only on robust DAM\u2013RT spreads. Stress-test adverse imbalance prices and inventory shortfalls; cut or skip awards whose edge vanishes under plausible scenarios."
+    },
+    {
+      "day": "2025-03-10",
+      "notebook": "Week 5: earned $50,580 vs. $85,868 with perfect foresight (59%). D31 was within $709; the largest gaps were D33 ($12,318), D34 ($7,603), and D30 ($6,876). Benchmark schedules show where to look, not which of our bids failed. RT: Re-rank sale and refill windows daily; don\u2019t assume an evening peak. On D29 and D32 the best sales were before H10; D33 rewarded both H5\u20137 and H17\u201319; D34 rewarded H14\u201315 and H23. Carry energy overnight when the early window looks better than selling late. Size morning sales against conservative refill estimates so a weak refill doesn\u2019t strand the next peak. Check for refill as soon as prices soften, including overnight and between peaks. Stage purchases: modest MW at acceptable prices, more at deep discounts, and keep headroom for negative prices. Don\u2019t fill just to finish full. For routine cycles, require a sale price above $10 + expected refill price/0.865 plus a forecast-risk margin. Raise the floor if selling now displaces a better later sale. Skip thin spreads on flat days, but test whether negative charging makes a low-price sale profitable. Put some MW at attainable sale prices and reserve the rest for spikes. Replay at 15-minute resolution for premature depletion, missed clears, and same-hour reversals hidden by averages. DAM: Bid only on spreads that survive adverse RT imbalance prices and plausible inventory shortfalls; cut or skip fragile awards."
+    },
+    {
+      "day": "2025-03-17",
+      "notebook": "Week 6: $87,507 vs. $122,957 with perfect foresight (71%, up from 59%). D37 was within $407; D36, D41, and D39 accounted for $28,916 of the $35,450 gap. Benchmark schedules flag windows to test, not proof of which bids failed. RT: Rank overnight, morning, and evening sale windows separately each day. D36 and D41 rewarded overnight sales as well as later peaks; D39 rewarded both morning and evening. Carry charge across midnight when the next early window is worth more than selling late. Size early sales against a conservative refill forecast so there is enough energy for the next peak. Look for refills as soon as prices soften, not just in the afternoon. Stage buys: modest MW at acceptable prices, more at deep discounts; preserve headroom for likely negative prices. Don\u2019t fill merely to end full. For routine cycles, require a sale price above $10 + expected refill price/0.865 plus a forecast-risk margin. Raise the floor if selling now would displace a better sale. On flat days like D40, skip thin cycles but test cheap overnight charging against modest late premiums. Offer some MW at attainable prices and reserve the rest for spikes. Replay at 15-minute resolution to check missed clears, premature depletion, and reversals hidden by hourly averages (D41 H6 rewarded both charging and discharging). DAM: Size awards against conservative inventory and refill estimates; cut or skip spreads that fail under adverse RT imbalance prices."
+    },
+    {
+      "day": "2025-03-24",
+      "notebook": "Week 7: $65,975 vs. $73,679 with perfect foresight (90%, up from 71%). D44 ($5,165 short), D43 ($3,115), and D48 ($2,353) are the first days to replay. D45 and D47 beat their benchmarks; check DAM and RT settlement separately before crediting physical dispatch. Benchmark schedules suggest windows to test, not which bids failed. RT: Rank overnight, morning, and evening sales separately. Carry energy across midnight if the next early sale is worth more than a late sale. Size early sales against a conservative refill forecast (D46 rewarded both morning and evening sales). Don\u2019t assume every day has an evening peak: D43 favored an early sale and late negative-price charging. On low-price days, don\u2019t use a fixed positive sell floor: deep negative refills can make modest sales profitable (test D44 and D48). For repeatable cycles, start at $10 + expected refill price/0.865 plus a risk margin; raise the floor when selling now displaces a better sale. Stage buys: modest MW at acceptable prices, more at deep discounts. Look for refills as soon as prices soften, but reserve headroom for deeper negatives. Value paid charging and next-day inventory explicitly; don\u2019t fill just to end full. Stage sells at attainable prices while reserving energy for stronger intervals. Replay 15-minute clears for missed trades, premature depletion, and reversals hidden by hourly averages. DAM: Size awards against conservative inventory and refill estimates. Cut or skip positions whose expected margin disappears under adverse RT imbalance prices."
+    },
+    {
+      "day": "2025-03-31",
+      "notebook": "Week 8: $92,917 vs. $119,253 perfect foresight (78%, down from 90%). Replay D55 first ($24,804 short), then D54 ($6,481) and D49 ($3,255). D50, D51, and D53 beat their benchmarks; separate DAM settlement from physical RT profit before crediting dispatch. Optimal schedules identify windows to test, not which bids failed. RT: Rank overnight, morning, afternoon, and late-evening sales separately. D55 favored negative overnight charging, afternoon refills, and a large H21\u201323 sale: leave MW available for late spikes and reserve inventory through modest earlier prices unless a conservative refill supports selling. D54 instead favored overnight, morning, and afternoon sales plus late negative charging; don\u2019t reserve energy for an evening peak by default. Compare late sales with next-day early sales before emptying; D54\u2019s late negatives preceded D56\u2019s early strength only after another day, so use the actual next-day forecast. For repeatable cycles, start the sell floor at $10 + expected refill price/0.865 plus a risk margin; raise it if selling displaces a better later sale. Deep negative refills can justify modest sale prices. Stage buys with limited MW at acceptable prices and more at deep discounts; reserve headroom when cheaper intervals are likely. Cap early sales by conservative refill volume. Replay 15-minute clears for missed spikes, premature depletion, and charge/discharge reversals hidden by hourly averages. DAM: Size awards against conservative deliverability and test adverse RT imbalance prices; cut positions whose margin disappears under stress."
+    },
+    {
+      "day": "2025-04-07",
+      "notebook": "Week 9: $71,915 vs. $121,842 perfect foresight (59%, down from 78%). Replay D56 first ($20,173 gap), then D57 ($9,232) and D59 ($6,986). Separate DAM settlement from physical RT margin; benchmark schedules identify windows to test, not which bids failed. RT: Rank overnight, morning, afternoon, and evening sales against each other and the next day\u2019s forecast. D56\u201357 favored early sales before cheap refills and another evening cycle; cap early sales at inventory not needed later plus conservative refill volume. D59 favored afternoon refills and sales in the same hour: use separated buy/sell thresholds and replay 15-minute clears for reversals, missed spikes, and premature depletion. Don\u2019t reserve inventory for an evening peak by default: D61\u2019s morning was stronger and D62 had no meaningful evening rally. On weak days, bid for negative charging with available headroom, but don\u2019t buy at positive prices without a plausible outlet. Compare modest sales with the value of freeing headroom and carrying energy into tomorrow. For repeatable cycles, start the sell floor at $10 + expected refill price/0.865 plus a risk margin; raise it if selling displaces a better later sale. Deep negative refills can justify modest sale prices. Stage buys with limited MW at acceptable prices and more at deep discounts; leave headroom for cheaper intervals and inventory for credible later spikes. DAM: Size awards against conservative deliverability and cut positions whose margin disappears under adverse RT imbalance prices."
+    },
+    {
+      "day": "2025-04-14",
+      "notebook": "Week 10: $83,745 vs. $313,661 perfect foresight (27%). Replay D64 first ($175,242 gap), then D63 ($30,585); D66 reached 85%. Separate DAM settlement from RT margin. Use 15-minute clears and state of charge to distinguish missed spikes, premature depletion, and unavailable inventory; hourly averages and oracle schedules cannot diagnose bid failures. RT: Treat morning scarcity as a real alternative to evening scarcity. When forecasts flag morning upside, carry energy overnight, put some MW at high scarcity thresholds, and limit earlier sales so inventory remains for the spike (D64 H6). Don\u2019t buy expensive overnight energy solely because a spike happened once. If a cheap refill is credible, sell part of inventory before it and target a second cycle; cap early sales at surplus inventory plus conservative refill volume. For extended evening peaks (D63 H19\u201323), stage sales across price levels rather than emptying at the first rally. Replay same-hour reversals using separated buy and sell thresholds. Stage charging: limited MW at acceptable prices, more at deep discounts. Leave headroom for cheaper intervals, but on sustained negative-price days (D69), fill even if the evening outlet is modest. Don\u2019t buy at positive prices without a plausible outlet. For repeat cycles, start the sell floor at $10 + expected refill price/0.865 plus a risk margin; adjust for the next best sale, overnight carry, and headroom value. DAM: Size awards against conservative deliverability and cut positions that lose their edge under adverse RT imbalance prices."
+    },
+    {
+      "day": "2025-04-21",
+      "notebook": "Week 11: $44,349 vs. $71,951 perfect foresight (62%, up from 27%). We captured 72\u201375% on D70\u201372 but only 21\u201336% on D73, D74 and D76. Replay D73 and D74 first: together they left $9,484 uncaptured despite modest evening prices. Separate DAM settlement from RT margin; use 15-minute clears and state of charge to distinguish missed bids, premature depletion and unavailable inventory. Hourly averages cannot diagnose those failures. RT: Don\u2019t reserve all inventory for scarcity. On soft days, stage some sales at attainable prices when energy was cheap and the next credible outlet is no better; keep a smaller tranche for upside. Watch for afternoon peaks (D75 H15\u201318) and late cheap refills (D73\u201374 H16\u201318), not just the usual midday-charge/evening-sell cycle. Carry energy into a forecast morning rally, but cap early sales at surplus inventory plus conservative refill volume. Don\u2019t buy expensive overnight energy on the strength of one past spike. Stage charging: limited MW at acceptable prices, more at deep discounts; leave headroom for cheaper intervals but fill during sustained negative prices. Buy at positive prices only with a plausible outlet. For repeat cycles, start the sell floor at $10 + expected refill price/0.865 plus a risk margin, then account for the next-best outlet and headroom value. Use separated buy and sell thresholds for intrahour reversals. DAM: Size awards to conservative deliverability; cut positions whose edge disappears under adverse RT imbalance prices."
+    }
+  ]
+}

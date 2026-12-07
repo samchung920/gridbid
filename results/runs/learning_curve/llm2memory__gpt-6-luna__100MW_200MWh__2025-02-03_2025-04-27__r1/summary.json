@@ -1,0 +1,97 @@
+{
+  "days": 83.96,
+  "net_profit": 594252.9843560066,
+  "rev_dam": 680040.1577419355,
+  "rev_rt": -25326.39838592893,
+  "wear_cost": 60460.77500000001,
+  "profit_per_kw_year": 25.83452180128346,
+  "charged_mwh": 7098.020002312405,
+  "discharged_mwh": 6046.0775,
+  "cycles": 30.230387500000003,
+  "cycles_per_day": 0.3600641687344914,
+  "curtailed_mwh": 24262.902497687595,
+  "dam_abs_award_mwh": 11613.053763440861,
+  "dam_trimmed_hours": 3,
+  "rejected_bids": 0,
+  "operator_errors": 0,
+  "decisions": 168,
+  "usage_calls": 396,
+  "usage_input_tokens": 1305772,
+  "usage_output_tokens": 496913,
+  "usage_cost_usd": 0.32030393000000007,
+  "usage_seconds": 4675.571948289871,
+  "usage_tool_calls": 204,
+  "usage_tool_errors": 0,
+  "usage_invalid_replies": 13,
+  "usage_fallbacks": 0,
+  "usage_api_errors": 0,
+  "usage_optimizer_submits": 0,
+  "usage_override_hours": 0,
+  "usage_optimizer_hours": 0,
+  "usage_strategy_submits": 0,
+  "usage_override_rate": null,
+  "usage_tools_by_name": "{\"forecast\": 163, \"check_bids\": 37, \"price_stats\": 4}",
+  "usage_strategies": "{}",
+  "usage_empty_replies": 0,
+  "usage_api_retries": 0,
+  "usage_cached_input_tokens": 652553,
+  "usage_list_cost_usd": 0.379034,
+  "net_profit_after_api": 594252.6640520766,
+  "operator": "llm_forecast[gpt-6-luna]",
+  "wall_seconds": 4687.246243953705,
+  "run_id": "llm2memory__gpt-6-luna__100MW_200MWh__2025-02-03_2025-04-27__r1",
+  "kind": "llm2memory",
+  "arm": "memory",
+  "model": "gpt-6-luna",
+  "rep": 1,
+  "start": "2025-02-03",
+  "end": "2025-04-27",
+  "battery": "100MW_200MWh",
+  "n_reviews": 11,
+  "notebooks": [
+    {
+      "day": "2025-02-10",
+      "notebook": "The week confirms that valuable discharge hours are not limited to evenings: sharp morning spikes can matter too, while evening prices were often strongest. Do not use a fixed charge/discharge clock. For each open hour, compare forecast prices and preserve energy for the best expected discharge opportunities across the day. Charge in the cheapest hours (especially negative or near-zero prices); avoid charging at moderate prices unless later sale forecasts justify the losses and wear. Sell only when expected revenue clears the round-trip energy loss and $10/MWh discharged wear, with extra margin for the value of saving energy for a better hour. Avoid filling or emptying the battery early based on clock time; check state of charge and leave room to charge before later peaks. Use price-responsive RT curves and limit DAM commitments when uncertain. The large gap between realized and perfect-foresight profit shows that capturing the best timing matters more than following a rigid schedule."
+    },
+    {
+      "day": "2025-02-17",
+      "notebook": "The fixed-clock lesson still holds: valuable hours included morning spikes (especially D10 H0\u20136 and D11 H6\u20137), midday peaks, and evenings. Rank forecast opportunities across the full day; do not assume evenings are best. Charge only in the cheapest forecast hours and sell when the expected spread covers charging losses, $10/MWh discharge wear, and the value of saving energy for a better opportunity. As a rough break-even for a charge at price c and later sale at s, require 0.8649 \u00d7 s > c + $9.30, with extra margin for forecast uncertainty and opportunity cost. Avoid moderate-price charging unless a clearly stronger sale is forecast. Preserve headroom for cheap charging and stored energy for the best remaining discharge hours; do not fill or empty early by habit. Use RT price-responsive curves, and keep DAM commitments conservative when forecasts are uncertain. The large gap between realized and perfect-foresight profits shows that timing and avoiding low-value dispatch matter; review state of charge and remaining opportunities before each bid."
+    },
+    {
+      "day": "2025-02-24",
+      "notebook": "Rank every hour by forecast price and uncertainty; do not assume mornings, midday, or evenings are reliably best. The week included valuable morning spikes and major evening peaks, but the strongest opportunities shifted by day. Charge only when the expected later sale clears the loss-adjusted hurdle: 0.8649 \u00d7 sale price > charge price + $9.30, with extra margin for uncertainty and the value of stored energy. Prefer the cheapest credible charging hours and reserve capacity for better remaining opportunities; avoid moderate-price charging just to fill the battery. Sell selectively at prices that justify discharging, preserving energy for higher-value hours. Use RT price-responsive curves and check state of charge and remaining opportunities before each bid; never dispatch both ways or fill/empty by habit. Large spike days can dominate returns, but a bad forecast or commitment can also cause severe losses: use wider margins and smaller exposure when forecasts are uncertain, and keep DAM awards conservative to limit RT mismatch risk. Before submitting, simulate the curves against forecast scenarios and recent days, checking for unintended charging, premature depletion, and missed high-price opportunities."
+    },
+    {
+      "day": "2025-03-03",
+      "notebook": "Rank every open hour using its forecast price and uncertainty; do not assume any time of day or day type is reliably cheap or expensive. Recent days included valuable morning spikes and evening peaks, while prices also collapsed or went negative, so avoid fixed hourly templates. Charge only when a credible later sale clears the loss-adjusted hurdle: 0.8649 \u00d7 expected sale price > charge price + $9.30; require more margin when forecasts are uncertain or stored energy has better future uses. Favor the cheapest credible charging hours, and do not charge at moderate prices just to fill. Discharge selectively only when the price justifies the lost stored energy and wear; preserve SOC for stronger remaining opportunities. Use price-responsive RT curves, never bid to charge and discharge simultaneously, and check SOC, battery limits, and remaining opportunities before each submission. Keep DAM awards conservative: awards are financial commitments and RT mismatch can be costly. Before submitting, simulate forecasts and recent actual days; check for unintended dispatch, early depletion, and missed spikes. Large spike days can dominate returns, but uncertain forecasts call for wider margins and smaller exposure."
+    },
+    {
+      "day": "2025-03-10",
+      "notebook": "This week\u2019s prices and best schedules varied sharply: valuable opportunities appeared in mornings, evenings, and overnight, while several days offered little spread. Keep ranking every open hour by forecast and uncertainty; never rely on fixed hour/day templates. Charge only at prices supported by a credible later sale: require 0.8649 \u00d7 expected sale price to exceed charge price + $9.30, with a larger margin for uncertain forecasts or valuable remaining SOC. Prioritize the cheapest credible charging hours; don\u2019t fill at merely moderate prices. Discharge selectively at forecast highs, preserving energy when stronger opportunities remain. Use price-responsive RT curves, respect SOC and power limits, and never bid both directions at once. Keep DAM awards conservative because RT mismatches can be costly. Before submitting, use forecast and check_bids to spot early depletion, unintended dispatch, and missed spikes. The $0 day and large gaps to perfect foresight show that excessive caution or poorly placed bids can miss substantial value; review outcomes and adjust thresholds, not the clock-based rules."
+    },
+    {
+      "day": "2025-03-17",
+      "notebook": "Keep the rules that held up: rank open hours by forecast, not a fixed clock template; charge only when a credible later sale covers charging cost, losses, wear, and uncertainty; reserve SOC for stronger opportunities; and use forecast plus check_bids to catch limit hits and unintended dispatch. This week confirms opportunity hours shift sharply: cheap charging ranged from overnight to midday, while valuable sales appeared in mornings, evenings, and late night. Some days had little spread; others had major spikes. Do not assume any hour is always cheap or expensive. For each prospective cycle, compare the charge price with the expected sale value after round-trip losses and wear. Demand a wider margin when forecasts are uncertain or SOC could be needed for a better later sale. Charge the cheapest credible hours first; avoid filling at merely moderate prices. Discharge selectively at forecast highs, but do not preserve energy so cautiously that likely profitable opportunities pass unused. Negative prices are attractive only when there is a plausible later sale and capacity is available. Use price-responsive RT curves and respect SOC, power, and no-simultaneous-charge/discharge limits. Keep DAM awards conservative because mismatches settle at RT, but avoid blanket caution: this week\u2019s large gaps to perfect foresight show the cost of missing strong opportunities. Review each day\u2019s forecast, dispatch, and missed spikes, then adjust price thresholds\u2014not hour-based rules."
+    },
+    {
+      "day": "2025-03-24",
+      "notebook": "Rank each open hour by the current forecast, not by a fixed clock template: this week\u2019s valuable hours shifted from morning to evening and late night, and cheap hours ranged from overnight to midday. For each planned cycle, require expected sale revenue to cover charging cost, 0.93 charging and discharging efficiencies, $10/MWh discharged wear, and an uncertainty margin. For 1 MWh bought, the break-even sale price is roughly (buy price + $8.65)/0.8649; demand a wider spread when forecasts are uncertain or a better later sale may emerge. Charge the cheapest credible hours first, and don\u2019t fill at moderate prices just because they are usually cheap. Sell selectively at forecast highs, but don\u2019t miss strong likely opportunities by hoarding SOC. Negative prices are useful only if capacity is available and a plausible later sale covers costs. Use price-responsive RT curves, keep buy and sell thresholds separated, and check bids for unintended dispatch and SOC/power limit hits. Keep DAM awards conservative because mismatches settle at RT, but pursue robust opportunities rather than blanket caution. Review missed spikes and bad cycles daily; the losses on Days 43\u201344 and weak Day 48 show that a good-looking schedule is not enough if thresholds or SOC timing are wrong. Compare results with perfect foresight, but treat it as a benchmark, not a forecast."
+    },
+    {
+      "day": "2025-03-31",
+      "notebook": "Rank each open hour by the current forecast; do not use a fixed clock template. This week\u2019s strong opportunities shifted across morning, evening, and late night, and cheap charging appeared overnight and midday. For each cycle, compare the expected sale with the charging cost, 0.93 charging and discharging efficiencies, $10/MWh discharged wear, and an uncertainty margin. For 1 MWh bought, break-even sale price is about (buy price + $8.65)/0.8649; require a wider spread when forecasts are uncertain or a better later sale may emerge. Charge the cheapest credible hours first, but do not fill at moderate prices just because they are usually cheap. Sell selectively at forecast highs, including late-night spikes, while leaving enough SOC flexibility for better opportunities. Do not hoard SOC through strong likely sales. Negative prices help only when capacity is available and a plausible later sale covers costs. Use price-responsive RT curves, keep buy and sell thresholds separated, and check bids for unintended dispatch and SOC/power-limit hits. Keep DAM awards conservative because mismatches settle at RT, but take robust opportunities. Days 49, 52, and 55 show how badly mistimed cycles can trail perfect foresight; Days 50\u201351 show strong execution can match or exceed that benchmark. Review missed spikes and bad cycles daily. Treat perfect foresight as a benchmark, not a forecast."
+    },
+    {
+      "day": "2025-04-07",
+      "notebook": "Rank each open hour using the current forecast, not a fixed clock template: strong sales shifted among morning, evening, and late night, while cheap charging appeared overnight and midday. D59\u2019s evening spike rewarded being ready to sell; D58 and D62 show that charging at negative prices is not automatically profitable if no attractive later sale is likely. For each possible cycle, include 0.93 charging and discharging efficiency and $10/MWh discharged wear; require sale price above (buy price + $8.65)/0.8649, plus a larger uncertainty margin when forecasts are weak or better opportunities may come later. Charge only the cheapest credible hours, subject to SOC and future selling needs; do not fill at merely moderate prices. Sell selectively at forecast highs, but do not hoard SOC through a strong likely sale. Keep buy and sell thresholds separated and use price-responsive RT curves. Check bids for unintended dispatch, battery limits, and whether the resulting SOC supports later opportunities. Keep DAM awards conservative unless the spread is robust, since mismatches settle at RT. Review missed spikes and losing cycles each day; use perfect foresight only to diagnose, never as a forecast."
+    },
+    {
+      "day": "2025-04-14",
+      "notebook": "Rank every open hour using its current forecast; do not use a fixed daily schedule. Prices shifted sharply across the week: morning, evening, and late-night sales could each be best, and one extreme spike can dominate results. Use layered RT sell bids to retain some SOC for plausible high-price tails, without relying on a spike or selling everything too early. Charge only in the cheapest credible hours when later sales are likely; avoid filling at moderate prices, and preserve headroom for cheaper opportunities. For each cycle, include 0.93 charging and discharging efficiency and $10/MWh wear; require sale price above (buy price + $8.65)/0.8649, with a larger margin when forecasts are uncertain or better sales may come later. Do not hoard SOC through a strong likely sale. Keep buy and sell thresholds separated, and check dispatch, SOC, and later-hour readiness before submitting. Keep DAM awards conservative: mismatches settle at RT, so award only robust spreads. After each day, compare results with the best schedule to identify missed spikes, poor charging, or premature sales; use perfect foresight for diagnosis, not as a forecast."
+    },
+    {
+      "day": "2025-04-21",
+      "notebook": "Rank every open hour by its current forecast; never use a fixed daily schedule or assume the best hours repeat. This week\u2019s profitable sales shifted between overnight, morning, afternoon, and evening; even when evenings were strong, earlier opportunities sometimes mattered. D71 nearly matched the best schedule, but the large gaps on D73\u201376 show that merely following a familiar pattern is not enough. Use forecasts, not last week\u2019s realized prices or perfect-foresight schedules. Charge only in the cheapest credible hours when later sale opportunities justify it. Preserve headroom for lower-priced hours, and do not fill at moderate prices just because the battery is empty. For each cycle, account for 0.93 efficiency each way and $10/MWh wear: require sale price above (buy price + $8.65)/0.8649, with extra margin for uncertainty or better later opportunities. Rank all likely sales and use layered RT sell bids: take some volume at attractive robust prices, retain some SOC for plausible high-price tails, but do not hoard through a strong likely sale or sell everything early. Keep buy thresholds below sell thresholds. Check simulated dispatch, SOC, and later-hour readiness before submitting. Keep DAM awards conservative and only commit to robust spreads; settle any uncertain position in RT rather than relying on a forecast spike. After each day, compare profit with the best schedule to diagnose missed high-price hours, poor charging, and premature sales\u2014not to copy that schedule."
+    }
+  ]
+}
