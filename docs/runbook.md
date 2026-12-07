@@ -8,7 +8,7 @@ Finished runs are skipped, so any interrupted command can simply be re-run.
 ```bash
 uv sync
 uv run python scripts/fetch_data.py 2024 2025
-uv run pytest -q          # 48 tests, ~6 s
+uv run pytest -q          # 57 tests, ~30 s
 ```
 
 Copy `.env.example` to `.env` and fill in the course API values yourself (never commit `.env`,
