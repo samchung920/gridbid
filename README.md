@@ -1,8 +1,10 @@
-# GridBid
+# GridBid: an agentic battery trader
 
 Can an LLM agent beat a battery-trading optimizer? GridBid is a market simulator, an LLM agent
-harness and a benchmark for running a grid battery on historical ERCOT prices
-(CS2680 final project, product track, Samuel Chung).
+harness and a benchmark for running a grid battery on historical ERCOT prices.
+
+**Context.** Final project for CS 2680, Modern AI Systems (Harvard SEAS, Fall 2026), product
+track. Sole author: Samuel Chung.
 
 GridBid replays ERCOT day-ahead (DAM) and real-time (RT) settlement point prices and lets an
 operator, either an LLM agent or a conventional optimizer, run a 100 MW / 200 MWh battery: hourly
@@ -10,11 +12,38 @@ DAM bids the day before, then RT bid curves cleared every 15 minutes and settled
 price-taking merchant battery. Every operator plays the same market under the same physics and
 the same as-of data access, so results are comparable.
 
-**Main result.** No LLM setup reliably beat the rolling optimizer (forecast + linear program).
-The best agent, a cheap model with the optimizer as a tool, tied it in normal weeks (89 vs 91% of
-perfect-foresight real-time profit). The frontier model overrode the optimizer in 99% of hours and
-earned less at about 35× the cost. Weekly hindsight reviews made agents worse. With hindsight
-there is room above the optimizer, but no public signal we tested predicts it.
+![Profit by operator on the 2025 test weeks](results/figures/1_headline.png)
+
+## Key results
+
+Scores are net profit as a percentage of the real-time perfect-foresight profit over 8 test weeks
+of 2025 (3 repeats per configuration).
+
+| Operator | Normal weeks (6) | All weeks (8) |
+|---|---|---|
+| Rolling optimizer (forecast + LP, DAM+RT) | **91.0** | 68.8 |
+| Best agent: cheap model with the optimizer as a tool (L3, `gpt-6-luna`) | 88.6 | **73.9** |
+| Frontier model with the optimizer as a tool (L3, `gpt-6.2-sol`) | 77.5 | 58.4 |
+| Best chat-only agent (no tools, `gpt-6.2-sol`) | 59.4 | 58.4 |
+| Threshold rule | 35.9 | 29.2 |
+
+- **No LLM setup reliably beat the optimizer.** The best agent tied it: 2.4 points behind in
+  normal weeks and 5.2 ahead over all 8 weeks, with both 90% bootstrap intervals spanning zero
+  (`results/figures/paired_comparisons.csv`).
+- **The frontier model trusted itself too much.** It rewrote the optimizer's bids in 99% of
+  hours and earned less, at about 35× the API cost of the cheap model.
+- **Tools mattered more than model size.** Giving the cheap model the optimizer as a tool added
+  16 points in normal weeks and 24 over all weeks, winning every one of the 8 weeks.
+- **Hindsight made agents worse.** A practice week with a review of the best possible schedule
+  cut profit by 12.4 points (`gpt-6-luna`) and 8.0 points (`gpt-6.2-sol`). A 12-week
+  notebook memory also scored below its no-memory control (6.5 and 3.2 points).
+- **There is room above the optimizer, but no public signal we tested predicts it.** With
+  hindsight, day-by-day adjustments add about 3 to 13 points in normal weeks and 20 to 34 over all
+  weeks, mostly from not selling day-ahead before a spike. Two-day weather forecasts did not
+  improve the hour ranking, and ERCOT's public alerts preceded only 5% of hub spike days.
+- Total API spend for every reported result: **$106.68**.
+
+**More:**
 
 - Poster: [`poster/gridbid_poster.pdf`](poster/gridbid_poster.pdf) (source `poster/poster.html`, build `bash poster/build.sh`)
 - Part 2 write-up (headroom, weather, alerts): [`docs/part2_beating_the_optimizer.md`](docs/part2_beating_the_optimizer.md)
