@@ -31,3 +31,6 @@ results/*.log
 # Poster drafts (only the current poster is kept)
 poster/*_v[0-9]*.html
 poster/*_v[0-9]*.pdf
+
+# Run lock written by scripts/run.py
+results/.run.lock

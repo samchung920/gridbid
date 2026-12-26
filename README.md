@@ -54,7 +54,7 @@ Requires [uv](https://docs.astral.sh/uv/). It installs Python 3.12 and the locke
 
 ```bash
 uv sync
-uv run pytest -q                                  # 57 tests, ~30 s, no API calls
+uv run pytest -q                                  # 57 tests, about 1 min, no API calls
 uv run python scripts/fetch_data.py 2024 2025     # ERCOT DAM + RT hub prices, ~2 min, no login
 uv run python scripts/fetch_weather.py            # archived weather forecasts (part 2 only)
 ```
